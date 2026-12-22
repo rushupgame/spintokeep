@@ -1,0 +1,36 @@
+name: SpinToKeep Daily SEO Agent
+
+on:
+  schedule:
+    - cron: '0 7 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  daily-seo-generation:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Récupérer le dépôt
+        uses: actions/checkout@v4
+
+      - name: Installer Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Installer les librairies Google GenAI et Pydantic
+        run: pip install google-genai pydantic
+
+      - name: Générer les pages du jour (FR + Brésil + Anglais)
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        run: python agent_seo.py
+
+      - name: Publier sur GitHub Pages
+        run: |
+          git config user.name "SpinToKeep SEO Bot"
+          git config user.email "contact@spintokeep.com"
+          git add -A
+          git diff --staged --quiet || (git pull --rebase origin main && git commit -m "feat(seo): generation quotidienne metiers + blog (FR/PT/EN)" && git push origin main)
