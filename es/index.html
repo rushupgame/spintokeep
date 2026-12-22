@@ -2092,6 +2092,113 @@ html[lang="ar"] .hero2-left, html[lang="ar"] .hero2 h1, html[lang="ar"] .hero2-d
             section { padding-left: 1.1rem; padding-right: 1.1rem; }
         }
         html, body { overflow-x: clip; }
+    
+        /* =====================================================================
+           ROUE v4 — « casino doré » : cadre biseauté, grosses ampoules, pointeur en goutte,
+           moyeu à lunette. Les couleurs restent pilotées par le configurateur :
+           --yellow-border (cadre), --bulb-color / --bulb-size (ampoules), --pointer-color (aiguille).
+           Le logo reste au centre (.wheel-hub).
+           ===================================================================== */
+        .wheel-ring { --rbw: 13px; border-width: var(--rbw) !important;
+            box-shadow: 0 0 0 2px rgba(70,35,0,.55), 0 12px 20px rgba(0,0,0,.30); }
+        #pre-wheel-ring, #hero-wheel-ring { --rbw: 13px; }
+        #client-wheel-ring { --rbw: 22px; }
+        .wheel-ring::before {
+            background:
+                radial-gradient(farthest-side, transparent calc(100% - 3px), rgba(60,30,0,.55) calc(100% - 2px)),
+                radial-gradient(farthest-side, transparent calc(100% - var(--rbw)), rgba(60,30,0,.5) calc(100% - var(--rbw) + .5px), transparent calc(100% - var(--rbw) + 3px)),
+                radial-gradient(farthest-side, transparent calc(100% - var(--rbw) * .62), rgba(255,255,255,.22) calc(100% - var(--rbw) * .5), transparent calc(100% - var(--rbw) * .3)),
+                conic-gradient(from 200deg, rgba(255,255,255,.85), rgba(255,255,255,0) 14%, rgba(0,0,0,.34) 34%, rgba(255,255,255,0) 50%, rgba(255,255,255,.6) 70%, rgba(0,0,0,.22) 86%, rgba(255,255,255,.85)); }
+        .wheel-dot { width: calc(var(--rbw) * .5 + var(--bulb-size, 10px) * .22); height: calc(var(--rbw) * .5 + var(--bulb-size, 10px) * .22);
+            background: radial-gradient(circle at 34% 30%, #fff 0, #fff 14%, var(--bulb-color) 46%, color-mix(in srgb, var(--bulb-color) 55%, #000) 100%);
+            box-shadow: 0 0 0 1.5px rgba(80,40,0,.6), 0 0 calc(var(--rbw) * .9) var(--bulb-color); animation: dot-glow 2.2s ease-in-out infinite; }
+        @keyframes dot-glow { 0%, 100% { opacity: .78; } 50% { opacity: 1; } }
+        .wheel-pointer-clean { width: max(26px, calc(var(--rbw) * 1.4)) !important; height: auto !important; aspect-ratio: 4 / 5;
+            top: calc(-1 * var(--rbw) - 15px) !important;
+            background: radial-gradient(circle at 38% 24%, rgba(255,255,255,.75) 0, rgba(255,255,255,0) 38%), linear-gradient(180deg, rgba(255,255,255,.25), rgba(0,0,0,.18)), var(--pointer-color, #ff3b30);
+            filter: drop-shadow(0 0 1.5px rgba(70,20,0,.9)) drop-shadow(0 4px 5px rgba(0,0,0,.5)); }
+        .wheel-pointer-clean::after { width: 34%; background: radial-gradient(circle at 35% 30%, #fff, #ffe27a 55%, #ffb300); box-shadow: 0 0 0 2px rgba(255,255,255,.85), 0 0 0 3.5px rgba(70,20,0,.35); }
+        .wheel-hub { box-shadow: 0 0 0 4px var(--yellow-border, #ffc21a), 0 0 0 5.5px rgba(70,35,0,.6), 0 0 0 9px var(--yellow-border, #ffc21a), 0 0 0 10.5px rgba(70,35,0,.6), 0 10px 14px 6px rgba(0,0,0,.32), inset 0 -4px 8px rgba(0,0,0,.14); }
+        /* Effet bombé : reflet spéculaire, lumière haute, ombre basse (ne tourne pas avec la roue) */
+        .wheel-ring::after {
+            background:
+                radial-gradient(ellipse 52% 30% at 36% 16%, rgba(255,255,255,.62), rgba(255,255,255,0) 72%),
+                radial-gradient(circle at 50% 36%, rgba(255,255,255,.26), rgba(255,255,255,0) 58%),
+                radial-gradient(circle at 50% 118%, rgba(0,0,0,.42), rgba(0,0,0,0) 58%);
+            box-shadow: inset 0 0 0 2px rgba(255,255,255,.5), inset 0 4px 8px rgba(255,255,255,.35), inset 0 -6px 14px rgba(0,0,0,.4), inset 0 0 22px rgba(0,0,0,.28); }
+        @media (prefers-reduced-motion: reduce) { .wheel-dot { animation: none; opacity: 1; } }
+    
+        /* =====================================================================
+           TIRAGE AU SORT (loterie) : carte de choix, panneau de réglages, ticket, tableau de bord
+           ===================================================================== */
+        .gametype-card.gt-wide { grid-column: 1 / -1; display: flex; align-items: center; gap: 12px; text-align: start; padding: 12px 14px; }
+        .gametype-card.gt-wide .ic { margin: 0; font-size: 26px; }
+        .gametype-card.gt-wide .lbl { flex: 1; font-size: 12px; }
+        .gametype-card.gt-wide .lbl small { display: block; font-weight: 500; opacity: .65; margin-top: 2px; font-size: 11px; }
+        .gt-new { font-size: 9px; font-weight: 800; letter-spacing: .06em; background: var(--ink, #111); color: #fff; padding: 3px 8px; border-radius: 99px; }
+        body.mode-lottery .prob-bar-label, body.mode-lottery .prob-bar-track, body.mode-lottery #prob-info, body.mode-lottery .input-wrapper:has(> .lp) { display: none !important; }
+        .lot-check { display: flex; gap: 10px; align-items: flex-start; margin: 4px 0 14px; font-size: 12.5px; line-height: 1.4; cursor: pointer; }
+        .lot-check input { margin-top: 2px; flex-shrink: 0; }
+        .lot-legal { background: #fff8e6; border-radius: 12px; padding: 10px 12px; color: #7a5200 !important; margin-top: 4px; }
+        #step-lottery input[type="datetime-local"], #step-lottery input[type="number"], #step-lottery textarea { width: 100%; box-sizing: border-box; margin-bottom: 12px; }
+
+        /* Ticket de participation (aperçu + téléphone du client) */
+        .lot-wrap { width: 100%; max-width: 340px; margin: 6px auto 0; filter: drop-shadow(0 12px 22px rgba(0,0,0,.2)); }
+        .lot-ticket { --perf: 128px; position: relative; background: #fff; color: #1d1d1f; border-radius: 22px; text-align: center;
+            -webkit-mask: radial-gradient(circle 11px at 0 var(--perf), #0000 98%, #000) left / 51% 100% no-repeat, radial-gradient(circle 11px at 100% var(--perf), #0000 98%, #000) right / 51% 100% no-repeat;
+            mask: radial-gradient(circle 11px at 0 var(--perf), #0000 98%, #000) left / 51% 100% no-repeat, radial-gradient(circle 11px at 100% var(--perf), #0000 98%, #000) right / 51% 100% no-repeat; }
+        .lot-top { height: var(--perf); box-sizing: border-box; padding: 16px 16px 0; background: linear-gradient(160deg, color-mix(in srgb, var(--yellow-border, #ffc21a) 34%, #fff), #fff 75%); }
+        .lot-ok { display: inline-block; background: #e5f8ec; color: #137a3d; font-weight: 800; font-size: 11px; padding: 4px 10px; border-radius: 99px; }
+        .lot-kicker { margin-top: 9px; font-size: 10.5px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; opacity: .55; }
+        .lot-code { margin-top: 2px; font: 800 32px/1.2 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; letter-spacing: .12em; }
+        .lot-perf { position: absolute; left: 16px; right: 16px; top: var(--perf); border-top: 2px dashed rgba(0,0,0,.16); }
+        .lot-bot { padding: 22px 18px 18px; }
+        .lot-info { display: flex; flex-direction: column; gap: 2px; font-size: 11.5px; opacity: .8; }
+        .lot-date { font-weight: 800; font-size: 15px; opacity: 1; }
+        .lot-count { display: inline-block; margin-top: 10px; padding: 6px 12px; border-radius: 99px; background: #f1f1f5; font-weight: 700; font-size: 12.5px; font-variant-numeric: tabular-nums; }
+        .lot-win { margin-top: 14px; font-size: 10.5px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; opacity: .55; }
+        .lot-chips { display: flex; flex-wrap: wrap; gap: 6px; justify-content: center; margin-top: 8px; }
+        .lot-chips span { background: color-mix(in srgb, var(--yellow-border, #ffc21a) 24%, #fff); border: 1px solid color-mix(in srgb, var(--yellow-border, #ffc21a) 70%, #fff); padding: 5px 10px; border-radius: 99px; font-size: 12px; font-weight: 700; }
+        .lot-note { font-size: 12.5px; line-height: 1.45; margin: 14px 6px 0; opacity: .85; }
+        .lot-already { background: rgba(255,255,255,.7); border-radius: 12px; padding: 8px 12px; margin: 0 0 12px; }
+        .lot-cal { margin-top: 12px; background: none; border: 1.5px solid currentColor; border-radius: 50px; padding: 9px 16px; font: 700 12.5px/1.2 inherit; font-family: inherit; cursor: pointer; color: inherit; }
+        .lot-mini .lot-wrap { max-width: 196px; }
+        .lot-mini .lot-ticket { --perf: 92px; border-radius: 16px; }
+        .lot-mini .lot-top { padding-top: 11px; } .lot-mini .lot-ok { font-size: 9px; padding: 3px 8px; }
+        .lot-mini .lot-kicker { font-size: 8.5px; margin-top: 6px; } .lot-mini .lot-code { font-size: 20px; }
+        .lot-mini .lot-bot { padding: 14px 12px 12px; } .lot-mini .lot-info { font-size: 9.5px; } .lot-mini .lot-date { font-size: 11.5px; }
+        .lot-mini .lot-count { font-size: 10px; padding: 4px 9px; margin-top: 7px; } .lot-mini .lot-win { font-size: 8.5px; margin-top: 9px; }
+        .lot-mini .lot-chips span { font-size: 9.5px; padding: 3px 7px; } .lot-mini .lot-note { font-size: 9px; margin-top: 8px; }
+
+        /* Tableau de bord : panneau tirage, fenêtre de tirage */
+        .lot-dash { margin-top: 12px; padding: 12px 14px; border-radius: 14px; background: #fafafc; border: 1px solid var(--line); display: flex; flex-direction: column; gap: 10px; }
+        .lot-dash-info { font-size: 12.5px; } .lot-dash-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+        .lot-chip { display: inline-block; padding: 3px 9px; border-radius: 99px; font-size: 11px; font-weight: 700; background: #f0f0f4; white-space: nowrap; }
+        .lot-modal { background: #fff; border-radius: 20px; max-width: 520px; width: 100%; max-height: 88vh; overflow: auto; padding: 22px; box-shadow: 0 24px 60px rgba(0,0,0,.3); }
+        .lot-machine { height: 72px; border-radius: 14px; background: linear-gradient(160deg, #1c1c1e, #000); color: #ffe27a; display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 24px; margin: 16px 0; box-shadow: inset 0 0 0 2px #ffc21a; }
+        .lot-win-card { display: flex; gap: 12px; align-items: center; padding: 10px 12px; border: 1px solid var(--line); border-radius: 12px; margin-top: 8px; }
+        .lot-win-card.lot-forfeit { opacity: .45; text-decoration: line-through; }
+
+        /* Éditeur de lots en mode tirage : nom + quantité seulement */
+        .lq-wrap { display: none; }
+        .lq { text-align: center; font-weight: 700; }
+        body.mode-lottery .lq-wrap { display: flex; }
+        body.mode-lottery .lot-row .input-wrapper:not(.lq-wrap):not(:first-child) { display: none; }
+        body.mode-lottery .lot-row-wrapper.lot-nowin { display: none; }
+        body.mode-lottery .labels-row { display: none !important; }
+        .lot-dash-hist { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; font-size: 11.5px; color: var(--muted); }
+    
+        /* ---- Contraste du ticket (WCAG) : couleurs explicites ----
+           Sans cela, « .client-card span » et « .screen-mockup span » imposent la couleur de texte du thème
+           (blanche par défaut) aux pastilles, dates et cadeaux du ticket, qui ont un fond clair. */
+        .lot-wrap .lot-ticket { background: #FFFFFF; color: #1D1D1F !important; }
+        .lot-wrap .lot-ticket * { color: #1D1D1F !important; opacity: 1 !important; }
+        .lot-wrap .lot-ticket .lot-top { background: linear-gradient(160deg, color-mix(in srgb, var(--yellow-border, #ffc21a) 18%, #fff), #fff 78%); }
+        .lot-wrap .lot-ticket .lot-ok { background: #DDF5E6; color: #0B5D2C !important; border: 1px solid #9ED8B4; }
+        .lot-wrap .lot-ticket .lot-kicker, .lot-wrap .lot-ticket .lot-win, .lot-wrap .lot-ticket .lot-info > span:first-child { color: #3A3D42 !important; }
+        .lot-wrap .lot-ticket .lot-count { background: #EDEFF4; border: 1px solid #D5D9E2; }
+        .lot-wrap .lot-ticket .lot-chips span { background: color-mix(in srgb, var(--yellow-border, #ffc21a) 20%, #fff); border: 1.5px solid color-mix(in srgb, var(--yellow-border, #ffc21a) 65%, #555); }
+        .client-card p.lot-already, .screen-mockup p.lot-already { background: #FFFFFF; color: #1D1D1F !important; border: 1px solid rgba(0,0,0,.12); }
     </style>
 </head>
 <body>
@@ -2293,7 +2400,23 @@ html[lang="ar"] .hero2-left, html[lang="ar"] .hero2 h1, html[lang="ar"] .hero2-d
                     <div class="gametype-card" id="gtcard-cups" onclick="setGameType('cups')">
                         <span class="ic">🥤</span><span class="lbl" id="gt-lbl-cups">Juego de los vasos</span>
                     </div>
+                    <div class="gametype-card gt-wide" id="gtcard-lottery" onclick="setGameType('lottery')"><span class="ic">🎟️</span><span class="lbl" id="gt-lbl-lottery"><b>Sorteo</b><small>Inscripción y sorteo en fecha fija</small></span><span class="gt-new">NUEVO</span></div>
                 </div>
+            </div>
+        </details>
+
+        <details class="step" id="step-lottery" style="display:none;" open>
+            <summary><span class="num">🎟️</span><span class="label">Ajustes del sorteo</span><span class="chev">▾</span></summary>
+            <div class="step-body">
+                <p class="step-help">Los clientes se inscriben con el QR. En la fecha elegida sorteas a los ganadores desde el panel. Un premio = un ganador.</p>
+                <label class="field-label" for="lot_draw_at">Fecha y hora del sorteo</label>
+                <input type="datetime-local" id="lot_draw_at" oninput="update()">
+                <label class="field-label" for="lot_reserves">Suplentes (por si alguien renuncia)</label>
+                <input type="number" id="lot_reserves" min="0" max="10" value="2" oninput="update()">
+                <label class="lot-check"><input type="checkbox" id="lot_unique" checked onchange="update()"><span>Una sola inscripción por persona (mismo correo)</span></label>
+                <label class="field-label" for="lot_done_msg">Mensaje bajo el boleto</label>
+                <textarea id="lot_done_msg" rows="2" oninput="update()" style="resize:vertical; font-family:inherit;">Si resultas elegido, te avisaremos por correo electrónico o teléfono.</textarea>
+                <p class="step-tip lot-legal">⚖️ Sorteo 100 % gratuito, sin obligación de compra (las loterías de pago están prohibidas en muchos países). Descarga las bases y muéstralas en tu punto de venta.</p>
             </div>
         </details>
 
@@ -2405,6 +2528,8 @@ html[lang="ar"] .hero2-left, html[lang="ar"] .hero2 h1, html[lang="ar"] .hero2-d
                 <input type="text" id="t_name" class="full-width" value="Nombre completo" oninput="update()" placeholder="Marcador de posición Nombre">
                 <input type="text" id="t_email" class="full-width" value="Correo electrónico" oninput="update()" placeholder="Marcador de posición Correo">
                 <input type="text" id="t_phone" class="full-width" value="Teléfono" oninput="update()" placeholder="Marcador de posición Teléfono">
+                <input type="text" id="t_form_intro" class="full-width" value="Completa tus datos para jugar." oninput="update()" placeholder="Texto de introducción del formulario" title="Texto de introducción del formulario">
+                <textarea id="t_consent" class="full-width" rows="3" oninput="update()" placeholder="Texto de consentimiento (bases del juego)" title="Texto de consentimiento (bases del juego)" style="resize:vertical; min-height:72px; font-family:inherit;">Al validar mi participación, acepto las bases del juego (disponibles en el punto de venta) y el uso de mis datos para informarme si gano.</textarea>
 
                 <label class="field-label">Campos adicionales del formulario</label>
                 <p class="step-help" style="margin-top:-6px;">Añade tus propios campos (p. ej.: fecha de nacimiento, código postal...). También aparecerán como columnas en el Dashboard.</p>
@@ -2499,7 +2624,8 @@ html[lang="ar"] .hero2-left, html[lang="ar"] .hero2 h1, html[lang="ar"] .hero2-d
             <div class="screen-mockup-wrap" id="pre-wrap2"><div class="screen-mockup" id="pre-s2">
                 <span class="screen-label" id="stp2-lbl">Paso 2: Formulario</span>
                 <div style="margin-top:30px; text-align:left; padding:0 10px;">
-                    <div class="ui-h ui-h5" id="pre-t-last" style="margin:0 0 10px 0; text-align:center;"></div>
+                    <div class="ui-h ui-h5" id="pre-t-last" style="margin:0 0 4px 0; text-align:center;"></div>
+                    <p id="pre-form-intro" style="font-size:9px; text-align:center; opacity:.8; margin:0 0 10px 0;"></p>
                     <div class="mock-form">
                         <input type="text" id="pre-ph-name" placeholder="" disabled>
                         <input type="text" id="pre-ph-email" placeholder="" disabled>
@@ -2509,7 +2635,7 @@ html[lang="ar"] .hero2-left, html[lang="ar"] .hero2 h1, html[lang="ar"] .hero2-d
                             <input type="checkbox" style="width:auto;">
                             <span id="pre-rgpd-text"></span>
                         </div>
-                        <p style="font-size:8.5px; text-align:left; opacity:.75; margin:8px 0 0 0;">Al validar mi participación, acepto las bases del juego (disponibles en el punto de venta) y el uso de mis datos para informarme si gano.</p>
+                        <p id="pre-consent" style="font-size:8.5px; text-align:left; opacity:.75; margin:8px 0 0 0; white-space:pre-line;"></p>
                         <div class="btn-black" id="pre-btn-val" style="font-size:10px; padding:10px; width:100%; margin-top:15px;"></div>
                         <p id="pre-skip-avis-link" style="display:none; font-size:9.5px; text-align:center; margin-top:8px; text-decoration:underline; color:var(--muted); cursor:pointer;">Continuar sin dejar reseña</p>
                     </div>
@@ -2566,6 +2692,7 @@ html[lang="ar"] .hero2-left, html[lang="ar"] .hero2 h1, html[lang="ar"] .hero2-d
                     <div class="cups-row" id="pre-cups-row"></div>
                     <p class="cups-hint" id="pre-cups-hint">Hay una ficha escondida bajo uno de los vasos...</p>
                 </div>
+                    <div id="pre-block-lottery" style="display:none;"><div class="lot-mini" id="pre-lot-ticket"></div></div>
 
                 <div class="btn-black" id="pre-btn-spin" onclick="spinPreview()" style="font-size:10px; padding:10px 20px; width:150px; margin-top:8px;"></div>
             </div></div>
@@ -4456,7 +4583,7 @@ if(slider) {
             const losses = plays - wins;
             const name = (cfg.data && (cfg.data.roulette_name || cfg.data.t1)) || 'Ruleta sin nombre';
             const url = (cfg.data && cfg.data.u) || '';
-            const gameTypeLabels = { wheel: '🎡 Ruleta', slot: '🎰 Tragaperras', scratch: '🎫 Rasca', boxes: '🎁 Cofres', plinko: '🔵 Plinko', cups: '🥤 Vasos' };
+            const gameTypeLabels = { wheel: '🎡 Ruleta', slot: '🎰 Tragaperras', scratch: '🎫 Rasca', boxes: '🎁 Cofres', plinko: '🔵 Plinko', cups: '🥤 Vasos', lottery: '🎟️ '+lotT().gameLabel };
             const gameLabel = gameTypeLabels[(cfg.data && cfg.data.game_type) || 'wheel'] || '🎡 Ruleta';
 
             const row = document.createElement('div');
@@ -4487,7 +4614,8 @@ if(slider) {
                 <div class="dash-participants-table-wrap" id="dash-table-${cfg.id}">
                     ${renderParticipantsTable(cfgParticipants, (cfg.data && cfg.data.ef) || [])}
                 </div>`;
-            list.appendChild(row);
+            if (cfg.data && cfg.data.game_type === 'lottery') lotDashDecorate(row, cfg, cfgParticipants);
+        list.appendChild(row);
         });
     }
 
@@ -4881,18 +5009,18 @@ if(slider) {
     };
 
     const translations = {
-        fr: { t1: "Cadeaux à gagner ! ✨", t2: "Laissez un avis pour débloquer la roue. Voir conditions* dans votre point de vente.", t3: "LAISSEZ UN AVIS", tw: "Tournez la roue et tentez de gagner* de nombreux cadeaux !", last: "Dernière étape !", name: "Nom complet", email: "Email", phone: "Téléphone", val: "VALIDER ET JOUER", spin: "LANCEZ LA ROUE", thx: "Merci pour votre participation ! 🎉", res: "Résultat :", cond: "Si vous avez gagné, présenter cet écran à l’accueil. Le jeu est ouvert à toute personne physique majeure, sans obligation d’achat. La participation est strictement limitée à un seul lancer par personne. Les gains obtenus doivent être réclamés ou consommés immédiatement et ne peuvent être reportés à une date ultérieure en fonction des conditions. Les lots gagnés ne sont pas cumulables avec d'autres offres promotionnelles, réductions en cours dans l'établissement. Les lots sont proposés dans la limite des stocks disponibles. Les gains ne sont ni échangeables, ni remboursables en espèces. Vos données sont traitées pour la gestion du jeu.", rgpd: "J'accepte de recevoir des offres promotionnelles de l'établissement par e-mail et téléphone.", qr: "Scannez-moi" },
-        en: { t1: "Gifts to win! ✨", t2: "Leave a review to unlock the wheel. See conditions* at your point of sale.", t3: "LEAVE A REVIEW", tw: "Spin the wheel and try to win* many gifts!", last: "Last step!", name: "Full Name", email: "Email", phone: "Phone", val: "VALIDATE AND PLAY", spin: "SPIN THE WHEEL", thx: "Thank you for participating! 🎉", res: "Result:", cond: "If you have won, present this screen at the reception. The game is open to any adult individual, without obligation to purchase. Participation is strictly limited to one spin per person. Winnings must be claimed or consumed immediately and cannot be postponed. Prizes cannot be combined with other ongoing promotions. Prizes are available while supplies last. Winnings are neither exchangeable nor refundable in cash. Your data is processed for game management.", rgpd: "I agree that my data will be collected to be contacted if I win. I accept the game rules and the use of my data for my participation. I also agree to receive promotional offers from the establishment by email and phone.", qr: "Scan me" },
-        es: { t1: "¡Regalos para ganar! ✨", t2: "Deja una reseña para desbloquear la rueda. Ver condiciones* en tu punto de venta.", t3: "DEJAR UNA RESEÑA", tw: "¡Gira la rueda e intenta ganar* muchos regalos!", last: "¡Último paso!", name: "Nombre completo", email: "Correo electrónico", phone: "Teléfono", val: "VALIDAR Y JUGAR", spin: "GIRAR LA RUEDA", thx: "¡Gracias por participar! 🎉", res: "Resultado:", cond: "Si ha ganado, presente esta pantalla en la recepción. El juego está abierto a cualquier persona física mayor de edad, sin obligación de compra. La participación está estrictamente limitada a un lanzamiento por persona. Las ganancias deben reclamarse o consumirse de inmediato. Los premios no son acumulables con otras promociones. Los premios están disponibles hasta agotar existencias. Las ganancias no son canjeables ni reembolsables en efectivo. Sus datos se procesan para la gestión del juego.", rgpd: "Acepto que mis datos se recopilen para ser contactado si gano. Acepto las reglas del juego y el uso de mis datos para mi participación. También acepto recibir ofertas promocionales del establecimiento por correo electrónico y teléfono.", qr: "Escanéame" },
-        de: { t1: "Geschenke zu gewinnen! ✨", t2: "Hinterlassen Sie eine Bewertung, um das Rad freizuschalten. Siehe Bedingungen* in Ihrem Geschäft.", t3: "BEWERTUNG ABGEBEN", tw: "Drehen Sie am Rad und versuchen Sie, viele Geschenke zu gewinnen!", last: "Letzter Schritt!", name: "Vollständiger Name", email: "E-Mail", phone: "Telefon", val: "BESTÄTIGEN & SPIELEN", spin: "RAD DREHEN", thx: "Vielen Dank für Ihre Teilnahme! 🎉", res: "Ergebnis:", cond: "Wenn Sie gewonnen haben, zeigen Sie diesen Bildschirm am Empfang vor. Das Spiel steht jeder volljährigen Person ohne Kaufzwang offen. Die Teilnahme ist streng auf einen Wurf pro Person begrenzt. Gewinne müssen sofort beansprucht oder verbraucht werden. Die Preise nicht kombinierbar. Gewinne sind weder umtauschbar noch in bar erstattungsfähig. Ihre Daten werden für das Spielmanagement verarbeitet.", rgpd: "Ich stimme zu, dass meine Daten gesammelt werden, um im Falle eines Gewinns kontaktiert zu werden.", qr: "Scannen" },
-        hi: { t1: "उपहार जीतने के लिए! ✨", t2: "पहिया अनलॉक करने के लिए समीक्षा छोड़ें। अपने बिक्री केंद्र पर शर्तें* देखें।", t3: "समीक्षा लिखें", tw: "पहिया घुमाएं और कई उपहार जीतने का प्रयास करें!", last: "अंतिम चरण!", name: "पूरा नाम", email: "ईमेल", phone: "फ़ोन", val: "पुष्टि करें और खेलें", spin: "पहिया घुमाएं", thx: "भाग लेने के लिए धन्यवाद! 🎉", res: "परिणाम:", cond: "यदि आपने जीत हासिल की है, तो रिसेप्शन पर यह स्क्रीन दिखाएं।", rgpd: "मैं सहमत हूँ कि जीतने पर मुझसे संपर्क करने के लिए मेरा डेटा एकत्र किया जाएगा।", qr: "मुझे स्कैन करें" },
-        ar: { t1: "هدايا للربح! ✨", t2: "اترك تقييمًا لفتح العجلة. انظر الشروط* في نقطة البيع الخاصة بك.", t3: "اترك تقييمًا", tw: "أدر العجلة وحاول ربح العديد من الهدايا!", last: "الخطوة الأخيرة!", name: "الاسم الكامل", email: "البريد الإلكتروني", phone: "الهاتف", val: "تأكيد واللعب", spin: "أدر العجلة", thx: "شكراً لمشاركتك! 🎉", res: "النتيجة:", cond: "إذا فزت، اعرض هذه الشاشة في الاستقبال.", rgpd: "أوافق على جمع بياناتي ليتم الاتصال بي في حالة فوزي.", qr: "امسح الكود" },
-        pt: { t1: "Presentes para ganhar! ✨", t2: "Deixe um comentário para desbloquear a roda.", t3: "DEIXAR UM COMENTÁRIO", tw: "Gire a roda e tente ganhar muitos presentes!", last: "Última etapa!", name: "Nome completo", email: "E-mail", phone: "Telefone", val: "VALIDAR E JOGAR", spin: "GIRAR A RODA", thx: "Obrigado pela sua participação! 🎉", res: "Resultado:", cond: "Se ganhou, apresente este ecrã na receção.", rgpd: "Concordo que os meus dados sejam recolhidos.", qr: "Digitalize-me" },
-        ru: { t1: "Подарки ждут! ✨", t2: "Оставьте отзыв, чтобы разблокировать колесо.", t3: "ОСТАВИТЬ ОТЗЫВ", tw: "Вращайте колесо и попробуйте выиграть много призов!", last: "Последний шаг!", name: "Полное имя", email: "Email", phone: "Телефон", val: "ПОДТВЕРДИТЬ И ИГРАТЬ", spin: "КРУТИТЬ КОЛЕСО", thx: "Спасибо за участие! 🎉", res: "Результат:", cond: "Если вы выиграли, предъявите этот экран на стойке регистрации.", rgpd: "Я согласен на сбор моих данных.", qr: "Сканируй" },
-        zh: { t1: "赢得礼品！ ✨", t2: "留下评论即可解锁转盘。", t3: "留下评论", tw: "转动转盘，尝试赢取多种礼品！", last: "最后一步！", name: "全名", email: "电子邮件", phone: "电话", val: "确认并开始游戏", spin: "转动转盘", thx: "感谢您的参与！ 🎉", res: "结果：", cond: "如果您中奖，请在前台出示此屏幕。", rgpd: "我同意收集我的数据。", qr: "扫描我" },
-        ja: { t1: "景品を当てよう！ ✨", t2: "レビューを投稿してルーレットを回そう。", t3: "レビューを書く", tw: "ルーレットを回して豪華景品をゲットしよう！", last: "最後のステップ！", name: "氏名", email: "メールアドレス", phone: "電話番号", val: "確認してプレイ", spin: "ルーレットを回す", thx: "ご参加ありがとうございました！ 🎉", res: "結果：", cond: "当選した場合は、受付でこの画面を提示してください。", rgpd: "当選した場合に連絡を受けるために、私のデータが収集されることに同意します。", qr: "スキャン" },
-        bn: { t1: "উপহার জিতুন! ✨", t2: "চাকাটি আনলক করতে একটি পর্যালোচনা দিন।", t3: "রিভিউ দিন", tw: "চাকাটি ঘুরান এবং অনেক উপহার জেতার চেষ্টা করুন!", last: "শেষ ধাপ!", name: "পুরো নাম", email: "ইমেল", phone: "ফোন", val: "নিশ্চিত করুন এবং খেলুন", spin: "চাকা ঘুরান", thx: "অংশগ্রহণের জন্য ধন্যবাদ! 🎉", res: "ফলাফল:", cond: "আপনি যদি জিতে থাকেন তবে রিসেপশনে এই স্ক্রিনটি দেখান।", rgpd: "আমি সম্মত যে আমি জিতলে আমার সাথে যোগাযোগ করা হবে।", qr: "স্ক্যান করুন" },
-        pa: { t1: "ਤੋਹਫ਼ੇ ਜਿੱਤਣ ਲਈ! ✨", t2: "ਪਹੀਏ ਨੂੰ ਅਨਲੌਕ ਕਰਨ ਲਈ ਇੱਕ ਸਮੀਖਿਆ ਛੱਡੋ।", t3: "ਸਮੀਖਿਆ ਛੱਡੋ", tw: "ਪਹੀਏ ਨੂੰ ਘੁਮਾਓ ਅਤੇ ਕਈ ਤੋਹਫ਼ੇ ਜਿੱਤਣ ਦੀ ਕੋਸ਼ਿਸ਼ ਕਰੋ!", last: "ਆਖਰੀ ਕਦਮ!", name: "ਪੂਰਾ ਨਾਮ", email: "ਈਮੇਲ", phone: "ਫੋਨ", val: "ਪੁਸ਼ਟੀ ਕਰੋ ਅਤੇ ਖੇਡੋ", spin: "ਪਹੀਆ ਘੁਮਾਓ", thx: "ਭਾਗ ਲੈਣ ਲਈ ਧੰਨਵਾਦ! 🎉", res: "ਨਤੀਜਾ:", cond: "ਜੇਕਰ ਤੁਸੀਂ ਜਿੱਤ ਗਏ ਹੋ, ਤਾਂ ਰਿਸੈਪਸ਼ਨ 'ਤੇ ਇਹ ਸਕ੍ਰੀਨ ਦਿਖਾਓ।", rgpd: "ਮੈਂ ਸਹਿਮਤ ਹਾਂ ਕਿ ਜੇਕਰ ਮੈਂ ਜਿੱਤਦਾ ਹਾਂ ਤਾਂ ਮੇਰਾ ਡੇਟਾ ਇਕੱਠਾ ਕੀਤਾ ਜਾਵੇਗਾ।", qr: "ਸਕੈਨ ਕਰੋ" }
+        fr: { t1: "Cadeaux à gagner ! ✨", t2: "Laissez un avis pour débloquer la roue. Voir conditions* dans votre point de vente.", t3: "LAISSEZ UN AVIS", tw: "Tournez la roue et tentez de gagner* de nombreux cadeaux !", last: "Dernière étape !", name: "Nom complet", email: "Email", phone: "Téléphone", val: "VALIDER ET JOUER", spin: "LANCEZ LA ROUE", thx: "Merci pour votre participation ! 🎉", res: "Résultat :", cond: "Si vous avez gagné, présenter cet écran à l’accueil. Le jeu est ouvert à toute personne physique majeure, sans obligation d’achat. La participation est strictement limitée à un seul lancer par personne. Les gains obtenus doivent être réclamés ou consommés immédiatement et ne peuvent être reportés à une date ultérieure en fonction des conditions. Les lots gagnés ne sont pas cumulables avec d'autres offres promotionnelles, réductions en cours dans l'établissement. Les lots sont proposés dans la limite des stocks disponibles. Les gains ne sont ni échangeables, ni remboursables en espèces. Vos données sont traitées pour la gestion du jeu.", rgpd: "J'accepte de recevoir des offres promotionnelles de l'établissement par e-mail et téléphone.", qr: "Scannez-moi", intro: "Complétez vos infos pour jouer.", consent: "En validant ma participation, j'accepte le règlement du jeu (disponible en point de vente) et l'utilisation de mes données pour m'informer si je gagne." },
+        en: { t1: "Gifts to win! ✨", t2: "Leave a review to unlock the wheel. See conditions* at your point of sale.", t3: "LEAVE A REVIEW", tw: "Spin the wheel and try to win* many gifts!", last: "Last step!", name: "Full Name", email: "Email", phone: "Phone", val: "VALIDATE AND PLAY", spin: "SPIN THE WHEEL", thx: "Thank you for participating! 🎉", res: "Result:", cond: "If you have won, present this screen at the reception. The game is open to any adult individual, without obligation to purchase. Participation is strictly limited to one spin per person. Winnings must be claimed or consumed immediately and cannot be postponed. Prizes cannot be combined with other ongoing promotions. Prizes are available while supplies last. Winnings are neither exchangeable nor refundable in cash. Your data is processed for game management.", rgpd: "I agree that my data will be collected to be contacted if I win. I accept the game rules and the use of my data for my participation. I also agree to receive promotional offers from the establishment by email and phone.", qr: "Scan me", intro: "Complete your details to play.", consent: "By confirming my participation, I accept the game rules (available at the point of sale) and the use of my data to notify me if I win." },
+        es: { t1: "¡Regalos para ganar! ✨", t2: "Deja una reseña para desbloquear la rueda. Ver condiciones* en tu punto de venta.", t3: "DEJAR UNA RESEÑA", tw: "¡Gira la rueda e intenta ganar* muchos regalos!", last: "¡Último paso!", name: "Nombre completo", email: "Correo electrónico", phone: "Teléfono", val: "VALIDAR Y JUGAR", spin: "GIRAR LA RUEDA", thx: "¡Gracias por participar! 🎉", res: "Resultado:", cond: "Si ha ganado, presente esta pantalla en la recepción. El juego está abierto a cualquier persona física mayor de edad, sin obligación de compra. La participación está estrictamente limitada a un lanzamiento por persona. Las ganancias deben reclamarse o consumirse de inmediato. Los premios no son acumulables con otras promociones. Los premios están disponibles hasta agotar existencias. Las ganancias no son canjeables ni reembolsables en efectivo. Sus datos se procesan para la gestión del juego.", rgpd: "Acepto que mis datos se recopilen para ser contactado si gano. Acepto las reglas del juego y el uso de mis datos para mi participación. También acepto recibir ofertas promocionales del establecimiento por correo electrónico y teléfono.", qr: "Escanéame", intro: "Completa tus datos para jugar.", consent: "Al validar mi participación, acepto las bases del juego (disponibles en el punto de venta) y el uso de mis datos para informarme si gano." },
+        de: { t1: "Geschenke zu gewinnen! ✨", t2: "Hinterlassen Sie eine Bewertung, um das Rad freizuschalten. Siehe Bedingungen* in Ihrem Geschäft.", t3: "BEWERTUNG ABGEBEN", tw: "Drehen Sie am Rad und versuchen Sie, viele Geschenke zu gewinnen!", last: "Letzter Schritt!", name: "Vollständiger Name", email: "E-Mail", phone: "Telefon", val: "BESTÄTIGEN & SPIELEN", spin: "RAD DREHEN", thx: "Vielen Dank für Ihre Teilnahme! 🎉", res: "Ergebnis:", cond: "Wenn Sie gewonnen haben, zeigen Sie diesen Bildschirm am Empfang vor. Das Spiel steht jeder volljährigen Person ohne Kaufzwang offen. Die Teilnahme ist streng auf einen Wurf pro Person begrenzt. Gewinne müssen sofort beansprucht oder verbraucht werden. Die Preise nicht kombinierbar. Gewinne sind weder umtauschbar noch in bar erstattungsfähig. Ihre Daten werden für das Spielmanagement verarbeitet.", rgpd: "Ich stimme zu, dass meine Daten gesammelt werden, um im Falle eines Gewinns kontaktiert zu werden.", qr: "Scannen", intro: "Vervollständigen Sie Ihre Angaben, um zu spielen.", consent: "Mit der Bestätigung meiner Teilnahme akzeptiere ich die Spielregeln (am Verkaufsort einsehbar) und die Verwendung meiner Daten, um mich im Gewinnfall zu benachrichtigen." },
+        hi: { t1: "उपहार जीतने के लिए! ✨", t2: "पहिया अनलॉक करने के लिए समीक्षा छोड़ें। अपने बिक्री केंद्र पर शर्तें* देखें।", t3: "समीक्षा लिखें", tw: "पहिया घुमाएं और कई उपहार जीतने का प्रयास करें!", last: "अंतिम चरण!", name: "पूरा नाम", email: "ईमेल", phone: "फ़ोन", val: "पुष्टि करें और खेलें", spin: "पहिया घुमाएं", thx: "भाग लेने के लिए धन्यवाद! 🎉", res: "परिणाम:", cond: "यदि आपने जीत हासिल की है, तो रिसेप्शन पर यह स्क्रीन दिखाएं।", rgpd: "मैं सहमत हूँ कि जीतने पर मुझसे संपर्क करने के लिए मेरा डेटा एकत्र किया जाएगा।", qr: "मुझे स्कैन करें", intro: "खेलने के लिए अपनी जानकारी भरें।", consent: "अपनी भागीदारी की पुष्टि करके, मैं गेम के नियमों (बिक्री केंद्र पर उपलब्ध) और जीतने पर सूचित किए जाने के लिए अपने डेटा के उपयोग को स्वीकार करता/करती हूँ।" },
+        ar: { t1: "هدايا للربح! ✨", t2: "اترك تقييمًا لفتح العجلة. انظر الشروط* في نقطة البيع الخاصة بك.", t3: "اترك تقييمًا", tw: "أدر العجلة وحاول ربح العديد من الهدايا!", last: "الخطوة الأخيرة!", name: "الاسم الكامل", email: "البريد الإلكتروني", phone: "الهاتف", val: "تأكيد واللعب", spin: "أدر العجلة", thx: "شكراً لمشاركتك! 🎉", res: "النتيجة:", cond: "إذا فزت، اعرض هذه الشاشة في الاستقبال.", rgpd: "أوافق على جمع بياناتي ليتم الاتصال بي في حالة فوزي.", qr: "امسح الكود", intro: "أكمل بياناتك للعب.", consent: "بتأكيد مشاركتي، أقبل قواعد اللعبة (متاحة في نقطة البيع) واستخدام بياناتي لإبلاغي في حال فوزي." },
+        pt: { t1: "Presentes para ganhar! ✨", t2: "Deixe um comentário para desbloquear a roda.", t3: "DEIXAR UM COMENTÁRIO", tw: "Gire a roda e tente ganhar muitos presentes!", last: "Última etapa!", name: "Nome completo", email: "E-mail", phone: "Telefone", val: "VALIDAR E JOGAR", spin: "GIRAR A RODA", thx: "Obrigado pela sua participação! 🎉", res: "Resultado:", cond: "Se ganhou, apresente este ecrã na receção.", rgpd: "Concordo que os meus dados sejam recolhidos.", qr: "Digitalize-me", intro: "Complete seus dados para jogar.", consent: "Ao validar a minha participação, aceito o regulamento do jogo (disponível no ponto de venda) e a utilização dos meus dados para me informarem se ganhar." },
+        ru: { t1: "Подарки ждут! ✨", t2: "Оставьте отзыв, чтобы разблокировать колесо.", t3: "ОСТАВИТЬ ОТЗЫВ", tw: "Вращайте колесо и попробуйте выиграть много призов!", last: "Последний шаг!", name: "Полное имя", email: "Email", phone: "Телефон", val: "ПОДТВЕРДИТЬ И ИГРАТЬ", spin: "КРУТИТЬ КОЛЕСО", thx: "Спасибо за участие! 🎉", res: "Результат:", cond: "Если вы выиграли, предъявите этот экран на стойке регистрации.", rgpd: "Я согласен на сбор моих данных.", qr: "Сканируй", intro: "Заполните данные, чтобы играть.", consent: "Подтверждая участие, я принимаю правила игры (доступны в точке продаж) и согласен на использование моих данных, чтобы меня уведомили в случае выигрыша." },
+        zh: { t1: "赢得礼品！ ✨", t2: "留下评论即可解锁转盘。", t3: "留下评论", tw: "转动转盘，尝试赢取多种礼品！", last: "最后一步！", name: "全名", email: "电子邮件", phone: "电话", val: "确认并开始游戏", spin: "转动转盘", thx: "感谢您的参与！ 🎉", res: "结果：", cond: "如果您中奖，请在前台出示此屏幕。", rgpd: "我同意收集我的数据。", qr: "扫描我", intro: "请填写您的信息以开始游戏。", consent: "提交即表示我接受游戏规则（可在门店查阅），并同意使用我的数据，以便在我中奖时通知我。" },
+        ja: { t1: "景品を当てよう！ ✨", t2: "レビューを投稿してルーレットを回そう。", t3: "レビューを書く", tw: "ルーレットを回して豪華景品をゲットしよう！", last: "最後のステップ！", name: "氏名", email: "メールアドレス", phone: "電話番号", val: "確認してプレイ", spin: "ルーレットを回す", thx: "ご参加ありがとうございました！ 🎉", res: "結果：", cond: "当選した場合は、受付でこの画面を提示してください。", rgpd: "当選した場合に連絡を受けるために、私のデータが収集されることに同意します。", qr: "スキャン", intro: "プレイするには情報を入力してください。", consent: "参加を確定することで、ゲームのルール（販売店でご覧いただけます）と、当選時にご連絡するためのデータの利用に同意します。" },
+        bn: { t1: "উপহার জিতুন! ✨", t2: "চাকাটি আনলক করতে একটি পর্যালোচনা দিন।", t3: "রিভিউ দিন", tw: "চাকাটি ঘুরান এবং অনেক উপহার জেতার চেষ্টা করুন!", last: "শেষ ধাপ!", name: "পুরো নাম", email: "ইমেল", phone: "ফোন", val: "নিশ্চিত করুন এবং খেলুন", spin: "চাকা ঘুরান", thx: "অংশগ্রহণের জন্য ধন্যবাদ! 🎉", res: "ফলাফল:", cond: "আপনি যদি জিতে থাকেন তবে রিসেপশনে এই স্ক্রিনটি দেখান।", rgpd: "আমি সম্মত যে আমি জিতলে আমার সাথে যোগাযোগ করা হবে।", qr: "স্ক্যান করুন", intro: "খেলতে আপনার তথ্য পূরণ করুন।", consent: "আমার অংশগ্রহণ নিশ্চিত করে আমি গেমের নিয়মাবলি (বিক্রয়কেন্দ্রে পাওয়া যায়) এবং জিতলে আমাকে জানানোর জন্য আমার তথ্য ব্যবহারে সম্মতি দিচ্ছি।" },
+        pa: { t1: "ਤੋਹਫ਼ੇ ਜਿੱਤਣ ਲਈ! ✨", t2: "ਪਹੀਏ ਨੂੰ ਅਨਲੌਕ ਕਰਨ ਲਈ ਇੱਕ ਸਮੀਖਿਆ ਛੱਡੋ।", t3: "ਸਮੀਖਿਆ ਛੱਡੋ", tw: "ਪਹੀਏ ਨੂੰ ਘੁਮਾਓ ਅਤੇ ਕਈ ਤੋਹਫ਼ੇ ਜਿੱਤਣ ਦੀ ਕੋਸ਼ਿਸ਼ ਕਰੋ!", last: "ਆਖਰੀ ਕਦਮ!", name: "ਪੂਰਾ ਨਾਮ", email: "ਈਮੇਲ", phone: "ਫੋਨ", val: "ਪੁਸ਼ਟੀ ਕਰੋ ਅਤੇ ਖੇਡੋ", spin: "ਪਹੀਆ ਘੁਮਾਓ", thx: "ਭਾਗ ਲੈਣ ਲਈ ਧੰਨਵਾਦ! 🎉", res: "ਨਤੀਜਾ:", cond: "ਜੇਕਰ ਤੁਸੀਂ ਜਿੱਤ ਗਏ ਹੋ, ਤਾਂ ਰਿਸੈਪਸ਼ਨ 'ਤੇ ਇਹ ਸਕ੍ਰੀਨ ਦਿਖਾਓ।", rgpd: "ਮੈਂ ਸਹਿਮਤ ਹਾਂ ਕਿ ਜੇਕਰ ਮੈਂ ਜਿੱਤਦਾ ਹਾਂ ਤਾਂ ਮੇਰਾ ਡੇਟਾ ਇਕੱਠਾ ਕੀਤਾ ਜਾਵੇਗਾ।", qr: "ਸਕੈਨ ਕਰੋ", intro: "ਖੇਡਣ ਲਈ ਆਪਣੀ ਜਾਣਕਾਰੀ ਭਰੋ।", consent: "ਆਪਣੀ ਭਾਗੀਦਾਰੀ ਦੀ ਪੁਸ਼ਟੀ ਕਰਕੇ, ਮੈਂ ਖੇਡ ਦੇ ਨਿਯਮਾਂ (ਵਿਕਰੀ ਕੇਂਦਰ 'ਤੇ ਉਪਲਬਧ) ਅਤੇ ਜਿੱਤਣ 'ਤੇ ਸੂਚਿਤ ਕਰਨ ਲਈ ਮੇਰੇ ਡੇਟਾ ਦੀ ਵਰਤੋਂ ਨੂੰ ਸਵੀਕਾਰ ਕਰਦਾ/ਕਰਦੀ ਹਾਂ।" }
     };
 
     function changeLanguage(lang) {
@@ -4906,6 +5034,9 @@ if(slider) {
         document.getElementById('t_name').value = t.name;
         document.getElementById('t_email').value = t.email;
         document.getElementById('t_phone').value = t.phone;
+        document.getElementById('t_form_intro').value = t.intro;
+        document.getElementById('t_consent').value = t.consent;
+        lotApplyWording(document.getElementById('game_lang').value);
         document.getElementById('t_btn_validate').value = t.val;
         document.getElementById('t_btn_spin').value = t.spin;
         document.getElementById('t_thanks').value = t.thx;
@@ -4974,8 +5105,8 @@ if(slider) {
             const bulb = document.createElement('div');
             bulb.className = 'wheel-dot';
             const angle = (i / count) * (Math.PI * 2);
-            bulb.style.left = `${50 + 50 * Math.cos(angle)}%`;
-            bulb.style.top = `${50 + 50 * Math.sin(angle)}%`;
+            bulb.style.left = `calc(50% + (50% + var(--rbw, 10px) / 2) * ${Math.cos(angle).toFixed(4)})`;
+            bulb.style.top = `calc(50% + (50% + var(--rbw, 10px) / 2) * ${Math.sin(angle).toFixed(4)})`;
             bulb.style.transform = 'translate(-50%, -50%)';
             bulb.style.animationDelay = `${(i % 3) * 0.4}s`;
             container.appendChild(bulb);
@@ -5261,8 +5392,431 @@ if(slider) {
     // ---------------------------------------------------------------
     // FORMAT DE JEU : roue / bandit manchot / ticket à gratter / coffres / plinko / bonneteau
     // ---------------------------------------------------------------
-    const GAME_TYPES = ['wheel', 'slot', 'scratch', 'boxes', 'plinko', 'cups'];
-    const GAME_NEEDS_BUTTON = { wheel: true, slot: true, scratch: false, boxes: false, plinko: true, cups: true };
+    // ===============================================================
+    // TIRAGE AU SORT (loterie gratuite) : inscription client → tirage depuis le tableau de bord
+    // ===============================================================
+    // ===============================================================
+    // TIRAGE AU SORT (loterie gratuite) : inscription client → tirage depuis le tableau de bord
+    // ===============================================================
+    const LOT_T = {"fr": {"header": "Inscrivez-vous au tirage au sort et tentez de gagner* de nombreux cadeaux !", "button": "JE PARTICIPE AU TIRAGE", "ticket": "Votre ticket de participation", "confirmed": "Inscription confirmée", "youAre": "Vous êtes inscrit(e) au tirage !", "drawOn": "Tirage le", "inLabel": "Tirage dans", "cdUnits": "j|h|min", "toWin": "À gagner", "notify": "Si vous êtes tiré(e) au sort, nous vous prévenons par e-mail ou par téléphone.", "already": "Vous participez déjà à ce tirage : voici votre ticket.", "calendar": "Ajouter le tirage à mon agenda", "closedTitle": "Les inscriptions sont closes", "closedText": "Le tirage au sort a eu lieu. Merci de votre intérêt !", "errEmail": "Merci d'indiquer un e-mail valide pour être prévenu(e) en cas de gain.", "errNet": "Connexion impossible. Vérifiez votre réseau puis réessayez.", "retry": "Réessayer", "registering": "Inscription en cours…", "gameLabel": "Tirage au sort", "gameDesc": "un tirage au sort", "cardSub": "Inscription, puis tirage à date fixe", "newBadge": "NOUVEAU", "panelTitle": "Paramètres du tirage au sort", "panelHelp": "Vos clients s'inscrivent via le QR code. À la date choisie, vous tirez les gagnants au sort depuis le tableau de bord. Un lot = un gagnant.", "fDate": "Date et heure du tirage", "fReserves": "Suppléants (en cas de forfait)", "fUnique": "Une seule inscription par personne (même e-mail)", "fDone": "Message sous le ticket", "legal": "⚖️ Tirage 100 % gratuit : aucune obligation d'achat (en France, une loterie payante est interdite). Téléchargez le règlement du jeu et affichez-le en point de vente.", "designHelp": "Couleur du cadre et des boutons du ticket.", "errDate": "Choisissez une date de tirage située dans le futur.", "errPrizes": "Ajoutez au moins un lot à gagner.", "dEntries": "inscriptions", "dUnique": "participants uniques", "dDrawOn": "Tirage prévu le", "dDone": "Tirage effectué le", "dDraw": "Lancer le tirage au sort", "dWinners": "Voir les gagnants", "dReport": "Procès-verbal", "dPending": "En attente du tirage", "dNotDrawn": "Non tiré", "dReserve": "Suppléant", "dForfeit": "Forfait", "dDup": "Doublon", "dNoEntries": "Aucun inscrit pour le moment.", "dConfirm": "Lancer le tirage ? Le résultat sera enregistré et définitif.", "dEarly": "La date prévue n'est pas encore passée. Lancer quand même le tirage ?", "dGo": "Tirer au sort", "dCancel": "Annuler", "dClose": "Fermer", "dRunning": "Tirage en cours…", "dPrizes": "lot(s)", "dReplace": "Forfait → suppléant", "dNoReserve": "Aucun suppléant disponible.", "dGiven": "✅ Remis", "dToGive": "⏳ À remettre", "dSaved": "Tirage enregistré ✅", "dError": "Erreur : le tirage n'a pas pu être enregistré.", "dAlready": "Le tirage a déjà été effectué.", "thDate": "Date", "thName": "Nom", "thEmail": "Email", "thPhone": "Téléphone", "thTicket": "Ticket", "thStatus": "Statut", "thGiven": "Lot remis ?", "dMailSubject": "Vous avez gagné au tirage au sort !", "dMailBody": "Bonjour {name},\n\nBonne nouvelle : vous avez été tiré(e) au sort et vous remportez : {prize}.\n\nMerci de nous répondre pour convenir de la remise de votre lot.\n\nÀ très vite !", "pvTitle": "Procès-verbal de tirage au sort", "pvOrg": "Société organisatrice", "pvMethodLabel": "Méthode", "pvMethod": "Tirage aléatoire informatique non biaisé (crypto.getRandomValues, mélange de Fisher-Yates) parmi les inscriptions valides.", "pvEntries": "Inscriptions reçues", "pvPool": "Inscriptions valides", "pvWinners": "Gagnants", "pvReserves": "Suppléants", "pvPrize": "Lot", "pvSign": "Signature de l'organisateur", "pvNote": "À conserver avec le règlement du jeu.", "rTitle": "Tirage au sort", "rText": "Participation gratuite, sans obligation d'achat, limitée à une inscription par personne. Le tirage a lieu le {date} par tirage au sort informatique aléatoire parmi les inscriptions valides ; {n} gagnant(s) et {res} suppléant(s) sont désignés. Les gagnants sont prévenus par e-mail ou téléphone ; sans réponse sous 15 jours, le lot est attribué au suppléant.", "lotsTitle": "Lots à gagner", "lotsHelp": "Chaque lot est remis à un gagnant tiré au sort. Indiquez la quantité si vous avez plusieurs exemplaires d'un même lot (ex. 3 bons d'achat). Astuce : commencez le nom par un emoji (🎁, 💸...).", "lQty": "QUANTITÉ", "dNew": "Nouveau tirage", "dNewHelp": "Les inscrits non tirés restent dans la liste et les inscriptions rouvrent jusqu'à la nouvelle date. Les lots sont ceux du configurateur : modifiez-les avant si besoin.", "dNewExcl": "Exclure les anciens gagnants du prochain tirage", "dNewGo": "Démarrer le nouveau tirage", "dHistory": "Tirages précédents", "dRound": "Tirage n°"}, "en": {"header": "Enter the prize draw and try to win* lots of gifts!", "button": "ENTER THE DRAW", "ticket": "Your entry ticket", "confirmed": "Entry confirmed", "youAre": "You're in the draw!", "drawOn": "Draw on", "inLabel": "Draw in", "cdUnits": "d|h|min", "toWin": "Prizes to win", "notify": "If you're drawn, we'll let you know by email or phone.", "already": "You're already in this draw: here's your ticket.", "calendar": "Add the draw to my calendar", "closedTitle": "Entries are closed", "closedText": "The draw has taken place. Thanks for your interest!", "errEmail": "Please enter a valid email so we can reach you if you win.", "errNet": "Can't connect. Check your network and try again.", "retry": "Try again", "registering": "Registering…", "gameLabel": "Prize draw", "gameDesc": "a prize draw", "cardSub": "Sign-up, then a draw on a set date", "newBadge": "NEW", "panelTitle": "Prize draw settings", "panelHelp": "Customers sign up via the QR code. On the chosen date you draw the winners from your dashboard. One prize = one winner.", "fDate": "Draw date and time", "fReserves": "Reserve winners (if someone doesn't claim)", "fUnique": "One entry per person (same email)", "fDone": "Message under the ticket", "legal": "⚖️ The draw must be 100% free with no purchase required (paid lotteries are prohibited in many countries, e.g. France). Download the game rules and display them at your point of sale.", "designHelp": "Colour of the ticket frame and buttons.", "errDate": "Pick a draw date in the future.", "errPrizes": "Add at least one prize.", "dEntries": "entries", "dUnique": "unique entrants", "dDrawOn": "Draw scheduled for", "dDone": "Draw held on", "dDraw": "Run the draw", "dWinners": "View winners", "dReport": "Draw report", "dPending": "Awaiting draw", "dNotDrawn": "Not drawn", "dReserve": "Reserve", "dForfeit": "Forfeited", "dDup": "Duplicate", "dNoEntries": "No entries yet.", "dConfirm": "Run the draw? The result will be saved and final.", "dEarly": "The scheduled date hasn't passed yet. Run the draw anyway?", "dGo": "Draw now", "dCancel": "Cancel", "dClose": "Close", "dRunning": "Drawing…", "dPrizes": "prize(s)", "dReplace": "Forfeit → reserve", "dNoReserve": "No reserve winner available.", "dGiven": "✅ Handed over", "dToGive": "⏳ To hand over", "dSaved": "Draw saved ✅", "dError": "Error: the draw couldn't be saved.", "dAlready": "The draw has already been held.", "thDate": "Date", "thName": "Name", "thEmail": "Email", "thPhone": "Phone", "thTicket": "Ticket", "thStatus": "Status", "thGiven": "Prize handed over?", "dMailSubject": "You won the prize draw!", "dMailBody": "Hello {name},\n\nGreat news: you were drawn and you win: {prize}.\n\nPlease reply so we can arrange handing over your prize.\n\nSee you soon!", "pvTitle": "Prize draw report", "pvOrg": "Organiser", "pvMethodLabel": "Method", "pvMethod": "Unbiased computer random draw (crypto.getRandomValues, Fisher-Yates shuffle) among valid entries.", "pvEntries": "Entries received", "pvPool": "Valid entries", "pvWinners": "Winners", "pvReserves": "Reserve winners", "pvPrize": "Prize", "pvSign": "Organiser's signature", "pvNote": "Keep with the game rules.", "rTitle": "Prize draw", "rText": "Entry is free, with no purchase necessary, limited to one entry per person. The draw takes place on {date} by random computer draw among valid entries; {n} winner(s) and {res} reserve(s) are selected. Winners are notified by email or phone; if there is no reply within 15 days, the prize goes to a reserve.", "lotsTitle": "Prizes to win", "lotsHelp": "Each prize goes to one drawn winner. Set the quantity if you have several of the same prize (e.g. 3 vouchers). Tip: start the name with an emoji (🎁, 💸...).", "lQty": "QUANTITY", "dNew": "New draw", "dNewHelp": "Entrants who weren't drawn stay in the list and sign-ups reopen until the new date. Prizes come from the configurator: edit them first if needed.", "dNewExcl": "Exclude previous winners from the next draw", "dNewGo": "Start the new draw", "dHistory": "Previous draws", "dRound": "Draw #"}, "pt": {"header": "Inscreva-se no sorteio e tente ganhar* muitos presentes!", "button": "PARTICIPAR NO SORTEIO", "ticket": "O seu bilhete de participação", "confirmed": "Inscrição confirmada", "youAre": "Está inscrito(a) no sorteio!", "drawOn": "Sorteio em", "inLabel": "Sorteio em", "cdUnits": "d|h|min", "toWin": "Para ganhar", "notify": "Se for sorteado(a), avisamos por e-mail ou telefone.", "already": "Já participa neste sorteio: aqui está o seu bilhete.", "calendar": "Adicionar o sorteio à minha agenda", "closedTitle": "As inscrições estão encerradas", "closedText": "O sorteio já foi realizado. Obrigado pelo interesse!", "errEmail": "Indique um e-mail válido para ser avisado(a) em caso de prémio.", "errNet": "Sem ligação. Verifique a rede e tente novamente.", "retry": "Tentar novamente", "registering": "A inscrever…", "gameLabel": "Sorteio", "gameDesc": "um sorteio", "cardSub": "Inscrição e sorteio em data fixa", "newBadge": "NOVO", "panelTitle": "Definições do sorteio", "panelHelp": "Os clientes inscrevem-se pelo QR code. Na data escolhida, sorteia os vencedores no painel. Um prémio = um vencedor.", "fDate": "Data e hora do sorteio", "fReserves": "Suplentes (em caso de desistência)", "fUnique": "Uma só inscrição por pessoa (mesmo e-mail)", "fDone": "Mensagem sob o bilhete", "legal": "⚖️ Sorteio 100% gratuito, sem obrigação de compra (sorteios pagos são proibidos em vários países). Descarregue o regulamento e exiba-o no ponto de venda.", "designHelp": "Cor da moldura e dos botões do bilhete.", "errDate": "Escolha uma data de sorteio futura.", "errPrizes": "Adicione pelo menos um prémio.", "dEntries": "inscrições", "dUnique": "participantes únicos", "dDrawOn": "Sorteio previsto para", "dDone": "Sorteio realizado em", "dDraw": "Realizar o sorteio", "dWinners": "Ver vencedores", "dReport": "Ata do sorteio", "dPending": "A aguardar sorteio", "dNotDrawn": "Não sorteado", "dReserve": "Suplente", "dForfeit": "Desistência", "dDup": "Duplicado", "dNoEntries": "Ainda sem inscrições.", "dConfirm": "Realizar o sorteio? O resultado ficará guardado e definitivo.", "dEarly": "A data prevista ainda não passou. Realizar o sorteio mesmo assim?", "dGo": "Sortear", "dCancel": "Cancelar", "dClose": "Fechar", "dRunning": "A sortear…", "dPrizes": "prémio(s)", "dReplace": "Desistência → suplente", "dNoReserve": "Nenhum suplente disponível.", "dGiven": "✅ Entregue", "dToGive": "⏳ A entregar", "dSaved": "Sorteio guardado ✅", "dError": "Erro: não foi possível guardar o sorteio.", "dAlready": "O sorteio já foi realizado.", "thDate": "Data", "thName": "Nome", "thEmail": "E-mail", "thPhone": "Telefone", "thTicket": "Bilhete", "thStatus": "Estado", "thGiven": "Prémio entregue?", "dMailSubject": "Ganhou o sorteio!", "dMailBody": "Olá {name},\n\nBoas notícias: foi sorteado(a) e ganhou: {prize}.\n\nResponda para combinarmos a entrega do seu prémio.\n\nAté breve!", "pvTitle": "Ata de sorteio", "pvOrg": "Entidade organizadora", "pvMethodLabel": "Método", "pvMethod": "Sorteio aleatório informático sem enviesamento (crypto.getRandomValues, Fisher-Yates) entre as inscrições válidas.", "pvEntries": "Inscrições recebidas", "pvPool": "Inscrições válidas", "pvWinners": "Vencedores", "pvReserves": "Suplentes", "pvPrize": "Prémio", "pvSign": "Assinatura do organizador", "pvNote": "Guardar com o regulamento.", "rTitle": "Sorteio", "rText": "Participação gratuita, sem obrigação de compra, limitada a uma inscrição por pessoa. O sorteio realiza-se em {date}, por sorteio informático aleatório entre as inscrições válidas; são designados {n} vencedor(es) e {res} suplente(s). Os vencedores são avisados por e-mail ou telefone; sem resposta em 15 dias, o prémio passa ao suplente.", "lotsTitle": "Prémios a ganhar", "lotsHelp": "Cada prémio é entregue a um vencedor sorteado. Indique a quantidade se tiver vários iguais (ex.: 3 vales). Dica: comece o nome com um emoji (🎁, 💸...).", "lQty": "QUANTIDADE", "dNew": "Novo sorteio", "dNewHelp": "Os inscritos não sorteados continuam na lista e as inscrições reabrem até à nova data. Os prémios são os do configurador: altere-os antes, se necessário.", "dNewExcl": "Excluir os vencedores anteriores do próximo sorteio", "dNewGo": "Iniciar o novo sorteio", "dHistory": "Sorteios anteriores", "dRound": "Sorteio n.º"}, "es": {"header": "¡Apúntate al sorteo e intenta ganar* muchos regalos!", "button": "PARTICIPAR EN EL SORTEO", "ticket": "Tu boleto de participación", "confirmed": "Inscripción confirmada", "youAre": "¡Estás inscrito en el sorteo!", "drawOn": "Sorteo el", "inLabel": "Sorteo en", "cdUnits": "d|h|min", "toWin": "Para ganar", "notify": "Si resultas elegido, te avisaremos por correo electrónico o teléfono.", "already": "Ya participas en este sorteo: aquí está tu boleto.", "calendar": "Añadir el sorteo a mi calendario", "closedTitle": "Las inscripciones están cerradas", "closedText": "El sorteo ya se ha realizado. ¡Gracias por tu interés!", "errEmail": "Indica un correo válido para avisarte si ganas.", "errNet": "No hay conexión. Revisa tu red e inténtalo de nuevo.", "retry": "Reintentar", "registering": "Inscribiendo…", "gameLabel": "Sorteo", "gameDesc": "un sorteo", "cardSub": "Inscripción y sorteo en fecha fija", "newBadge": "NUEVO", "panelTitle": "Ajustes del sorteo", "panelHelp": "Los clientes se inscriben con el QR. En la fecha elegida sorteas a los ganadores desde el panel. Un premio = un ganador.", "fDate": "Fecha y hora del sorteo", "fReserves": "Suplentes (por si alguien renuncia)", "fUnique": "Una sola inscripción por persona (mismo correo)", "fDone": "Mensaje bajo el boleto", "legal": "⚖️ Sorteo 100 % gratuito, sin obligación de compra (las loterías de pago están prohibidas en muchos países). Descarga las bases y muéstralas en tu punto de venta.", "designHelp": "Color del marco y de los botones del boleto.", "errDate": "Elige una fecha de sorteo futura.", "errPrizes": "Añade al menos un premio.", "dEntries": "inscripciones", "dUnique": "participantes únicos", "dDrawOn": "Sorteo previsto el", "dDone": "Sorteo realizado el", "dDraw": "Realizar el sorteo", "dWinners": "Ver ganadores", "dReport": "Acta del sorteo", "dPending": "Pendiente de sorteo", "dNotDrawn": "No sorteado", "dReserve": "Suplente", "dForfeit": "Renuncia", "dDup": "Duplicado", "dNoEntries": "Aún no hay inscritos.", "dConfirm": "¿Realizar el sorteo? El resultado se guardará y será definitivo.", "dEarly": "La fecha prevista aún no ha pasado. ¿Realizar el sorteo igualmente?", "dGo": "Sortear", "dCancel": "Cancelar", "dClose": "Cerrar", "dRunning": "Sorteando…", "dPrizes": "premio(s)", "dReplace": "Renuncia → suplente", "dNoReserve": "No hay suplentes disponibles.", "dGiven": "✅ Entregado", "dToGive": "⏳ Por entregar", "dSaved": "Sorteo guardado ✅", "dError": "Error: no se pudo guardar el sorteo.", "dAlready": "El sorteo ya se ha realizado.", "thDate": "Fecha", "thName": "Nombre", "thEmail": "Correo", "thPhone": "Teléfono", "thTicket": "Boleto", "thStatus": "Estado", "thGiven": "¿Premio entregado?", "dMailSubject": "¡Has ganado el sorteo!", "dMailBody": "Hola {name},\n\nBuenas noticias: has sido elegido y ganas: {prize}.\n\nResponde para acordar la entrega de tu premio.\n\n¡Hasta pronto!", "pvTitle": "Acta de sorteo", "pvOrg": "Entidad organizadora", "pvMethodLabel": "Método", "pvMethod": "Sorteo aleatorio informático sin sesgo (crypto.getRandomValues, Fisher-Yates) entre las inscripciones válidas.", "pvEntries": "Inscripciones recibidas", "pvPool": "Inscripciones válidas", "pvWinners": "Ganadores", "pvReserves": "Suplentes", "pvPrize": "Premio", "pvSign": "Firma del organizador", "pvNote": "Conservar junto a las bases.", "rTitle": "Sorteo", "rText": "Participación gratuita, sin obligación de compra, limitada a una inscripción por persona. El sorteo tiene lugar el {date} mediante sorteo informático aleatorio entre las inscripciones válidas; se designan {n} ganador(es) y {res} suplente(s). Los ganadores son avisados por correo electrónico o teléfono; sin respuesta en 15 días, el premio pasa al suplente.", "lotsTitle": "Premios a ganar", "lotsHelp": "Cada premio se entrega a un ganador sorteado. Indica la cantidad si tienes varios iguales (p. ej., 3 vales). Consejo: empieza el nombre con un emoji (🎁, 💸...).", "lQty": "CANTIDAD", "dNew": "Nuevo sorteo", "dNewHelp": "Los inscritos no elegidos siguen en la lista y las inscripciones reabren hasta la nueva fecha. Los premios son los del configurador: modifícalos antes si hace falta.", "dNewExcl": "Excluir a los ganadores anteriores del próximo sorteo", "dNewGo": "Iniciar el nuevo sorteo", "dHistory": "Sorteos anteriores", "dRound": "Sorteo n.º"}, "de": {"header": "Nehmen Sie an der Verlosung teil und gewinnen Sie* viele Geschenke!", "button": "AN DER VERLOSUNG TEILNEHMEN", "ticket": "Ihr Teilnahmeticket", "confirmed": "Teilnahme bestätigt", "youAre": "Sie sind bei der Verlosung dabei!", "drawOn": "Ziehung am", "inLabel": "Ziehung in", "cdUnits": "T|Std|Min", "toWin": "Zu gewinnen", "notify": "Wenn Sie gezogen werden, benachrichtigen wir Sie per E-Mail oder Telefon.", "already": "Sie nehmen bereits teil: hier ist Ihr Ticket.", "calendar": "Ziehung im Kalender speichern", "closedTitle": "Die Anmeldung ist beendet", "closedText": "Die Verlosung hat stattgefunden. Danke für Ihr Interesse!", "errEmail": "Bitte geben Sie eine gültige E-Mail an, um im Gewinnfall benachrichtigt zu werden.", "errNet": "Keine Verbindung. Prüfen Sie Ihr Netz und versuchen Sie es erneut.", "retry": "Erneut versuchen", "registering": "Anmeldung läuft…", "gameLabel": "Verlosung", "gameDesc": "eine Verlosung", "cardSub": "Anmeldung, Ziehung an einem festen Datum", "newBadge": "NEU", "panelTitle": "Verlosung einrichten", "panelHelp": "Kunden melden sich per QR-Code an. Am gewählten Tag losen Sie die Gewinner im Dashboard aus. Ein Preis = ein Gewinner.", "fDate": "Datum und Uhrzeit der Ziehung", "fReserves": "Nachrücker (bei Verzicht)", "fUnique": "Nur eine Teilnahme pro Person (gleiche E-Mail)", "fDone": "Nachricht unter dem Ticket", "legal": "⚖️ Die Verlosung muss kostenlos und ohne Kaufpflicht sein (Gewinnspiele mit Einsatz sind in vielen Ländern verboten). Laden Sie die Teilnahmebedingungen herunter und legen Sie sie am Verkaufsort aus.", "designHelp": "Farbe von Rahmen und Buttons des Tickets.", "errDate": "Wählen Sie ein Ziehungsdatum in der Zukunft.", "errPrizes": "Fügen Sie mindestens einen Preis hinzu.", "dEntries": "Anmeldungen", "dUnique": "einzelne Teilnehmer", "dDrawOn": "Ziehung geplant am", "dDone": "Ziehung durchgeführt am", "dDraw": "Verlosung starten", "dWinners": "Gewinner ansehen", "dReport": "Ziehungsprotokoll", "dPending": "Wartet auf Ziehung", "dNotDrawn": "Nicht gezogen", "dReserve": "Nachrücker", "dForfeit": "Verzicht", "dDup": "Doppelt", "dNoEntries": "Noch keine Anmeldungen.", "dConfirm": "Verlosung starten? Das Ergebnis wird gespeichert und ist endgültig.", "dEarly": "Das geplante Datum ist noch nicht erreicht. Trotzdem ziehen?", "dGo": "Jetzt ziehen", "dCancel": "Abbrechen", "dClose": "Schließen", "dRunning": "Ziehung läuft…", "dPrizes": "Preis(e)", "dReplace": "Verzicht → Nachrücker", "dNoReserve": "Kein Nachrücker verfügbar.", "dGiven": "✅ Übergeben", "dToGive": "⏳ Offen", "dSaved": "Ziehung gespeichert ✅", "dError": "Fehler: Die Ziehung konnte nicht gespeichert werden.", "dAlready": "Die Ziehung hat bereits stattgefunden.", "thDate": "Datum", "thName": "Name", "thEmail": "E-Mail", "thPhone": "Telefon", "thTicket": "Ticket", "thStatus": "Status", "thGiven": "Preis übergeben?", "dMailSubject": "Sie haben bei der Verlosung gewonnen!", "dMailBody": "Hallo {name},\n\ngute Nachrichten: Sie wurden gezogen und gewinnen: {prize}.\n\nBitte antworten Sie uns, damit wir die Übergabe vereinbaren können.\n\nBis bald!", "pvTitle": "Ziehungsprotokoll", "pvOrg": "Veranstalter", "pvMethodLabel": "Methode", "pvMethod": "Unverzerrte computergestützte Zufallsziehung (crypto.getRandomValues, Fisher-Yates) unter den gültigen Teilnahmen.", "pvEntries": "Eingegangene Anmeldungen", "pvPool": "Gültige Teilnahmen", "pvWinners": "Gewinner", "pvReserves": "Nachrücker", "pvPrize": "Preis", "pvSign": "Unterschrift des Veranstalters", "pvNote": "Zusammen mit den Teilnahmebedingungen aufbewahren.", "rTitle": "Verlosung", "rText": "Die Teilnahme ist kostenlos, ohne Kaufpflicht und auf eine Anmeldung pro Person beschränkt. Die Ziehung findet am {date} per computergestütztem Zufallsverfahren unter den gültigen Teilnahmen statt; es werden {n} Gewinner und {res} Nachrücker bestimmt. Gewinner werden per E-Mail oder Telefon benachrichtigt; bei fehlender Antwort binnen 15 Tagen geht der Preis an einen Nachrücker.", "lotsTitle": "Zu gewinnende Preise", "lotsHelp": "Jeder Preis geht an einen ausgelosten Gewinner. Geben Sie die Menge an, wenn Sie mehrere gleiche Preise haben (z. B. 3 Gutscheine). Tipp: Beginnen Sie den Namen mit einem Emoji (🎁, 💸...).", "lQty": "MENGE", "dNew": "Neue Verlosung", "dNewHelp": "Nicht gezogene Teilnehmer bleiben in der Liste, und die Anmeldung öffnet bis zum neuen Datum wieder. Die Preise stammen aus dem Konfigurator: ändern Sie sie vorher bei Bedarf.", "dNewExcl": "Frühere Gewinner von der nächsten Verlosung ausschließen", "dNewGo": "Neue Verlosung starten", "dHistory": "Frühere Verlosungen", "dRound": "Verlosung Nr."}, "ru": {"header": "Участвуйте в розыгрыше и выигрывайте* множество призов!", "button": "УЧАСТВОВАТЬ В РОЗЫГРЫШЕ", "ticket": "Ваш билет участника", "confirmed": "Участие подтверждено", "youAre": "Вы участвуете в розыгрыше!", "drawOn": "Розыгрыш", "inLabel": "До розыгрыша", "cdUnits": "д|ч|мин", "toWin": "Призы", "notify": "Если вам повезёт, мы сообщим по e-mail или телефону.", "already": "Вы уже участвуете: вот ваш билет.", "calendar": "Добавить розыгрыш в календарь", "closedTitle": "Регистрация закрыта", "closedText": "Розыгрыш уже состоялся. Спасибо за интерес!", "errEmail": "Укажите действующий e-mail, чтобы мы могли сообщить о выигрыше.", "errNet": "Нет соединения. Проверьте сеть и повторите попытку.", "retry": "Повторить", "registering": "Регистрация…", "gameLabel": "Розыгрыш", "gameDesc": "розыгрыш призов", "cardSub": "Регистрация и розыгрыш в назначенный день", "newBadge": "НОВОЕ", "panelTitle": "Настройки розыгрыша", "panelHelp": "Клиенты регистрируются по QR-коду. В назначенный день вы проводите розыгрыш в личном кабинете. Один приз = один победитель.", "fDate": "Дата и время розыгрыша", "fReserves": "Запасные победители (при отказе)", "fUnique": "Одно участие на человека (один e-mail)", "fDone": "Сообщение под билетом", "legal": "⚖️ Розыгрыш должен быть бесплатным и без обязательной покупки (платные лотереи запрещены во многих странах). Скачайте правила и разместите их в точке продаж.", "designHelp": "Цвет рамки и кнопок билета.", "errDate": "Выберите дату розыгрыша в будущем.", "errPrizes": "Добавьте хотя бы один приз.", "dEntries": "заявок", "dUnique": "уникальных участников", "dDrawOn": "Розыгрыш запланирован на", "dDone": "Розыгрыш проведён", "dDraw": "Провести розыгрыш", "dWinners": "Показать победителей", "dReport": "Протокол розыгрыша", "dPending": "Ждёт розыгрыша", "dNotDrawn": "Не выбран", "dReserve": "Запасной", "dForfeit": "Отказ", "dDup": "Дубликат", "dNoEntries": "Пока нет заявок.", "dConfirm": "Провести розыгрыш? Результат будет сохранён и изменению не подлежит.", "dEarly": "Назначенная дата ещё не наступила. Всё равно провести розыгрыш?", "dGo": "Выбрать", "dCancel": "Отмена", "dClose": "Закрыть", "dRunning": "Идёт розыгрыш…", "dPrizes": "приз(ов)", "dReplace": "Отказ → запасной", "dNoReserve": "Нет доступных запасных.", "dGiven": "✅ Выдан", "dToGive": "⏳ К выдаче", "dSaved": "Розыгрыш сохранён ✅", "dError": "Ошибка: не удалось сохранить розыгрыш.", "dAlready": "Розыгрыш уже проведён.", "thDate": "Дата", "thName": "Имя", "thEmail": "E-mail", "thPhone": "Телефон", "thTicket": "Билет", "thStatus": "Статус", "thGiven": "Приз выдан?", "dMailSubject": "Вы выиграли в розыгрыше!", "dMailBody": "Здравствуйте, {name}!\n\nОтличные новости: вы выиграли в розыгрыше — {prize}.\n\nОтветьте на это письмо, чтобы мы договорились о выдаче приза.\n\nДо скорой встречи!", "pvTitle": "Протокол розыгрыша призов", "pvOrg": "Организатор", "pvMethodLabel": "Метод", "pvMethod": "Непредвзятый компьютерный случайный выбор (crypto.getRandomValues, тасование Фишера—Йетса) среди действительных заявок.", "pvEntries": "Получено заявок", "pvPool": "Действительных заявок", "pvWinners": "Победители", "pvReserves": "Запасные", "pvPrize": "Приз", "pvSign": "Подпись организатора", "pvNote": "Хранить вместе с правилами игры.", "rTitle": "Розыгрыш", "rText": "Участие бесплатное, без обязательной покупки, одно участие на человека. Розыгрыш проводится {date} путём компьютерного случайного выбора среди действительных заявок; определяются победителей: {n}, запасных: {res}. Победителей уведомляют по e-mail или телефону; при отсутствии ответа в течение 15 дней приз переходит запасному.", "lotsTitle": "Призы", "lotsHelp": "Каждый приз достаётся одному выбранному победителю. Укажите количество, если одинаковых призов несколько (например, 3 сертификата). Совет: начните название со смайлика (🎁, 💸...).", "lQty": "КОЛИЧЕСТВО", "dNew": "Новый розыгрыш", "dNewHelp": "Не выбранные участники остаются в списке, а регистрация снова открывается до новой даты. Призы берутся из конфигуратора: при необходимости измените их заранее.", "dNewExcl": "Исключить прежних победителей из следующего розыгрыша", "dNewGo": "Начать новый розыгрыш", "dHistory": "Прошлые розыгрыши", "dRound": "Розыгрыш №"}, "zh": {"header": "报名参加抽奖，赢取* 多份好礼！", "button": "参加抽奖", "ticket": "您的参与券", "confirmed": "报名成功", "youAre": "您已成功报名抽奖！", "drawOn": "开奖时间", "inLabel": "距离开奖", "cdUnits": "天|小时|分", "toWin": "奖品", "notify": "如果您中签，我们会通过电子邮件或电话通知您。", "already": "您已参加本次抽奖，这是您的参与券。", "calendar": "添加到日历", "closedTitle": "报名已截止", "closedText": "抽奖已经结束，感谢您的关注！", "errEmail": "请填写有效的电子邮件，以便中奖时通知您。", "errNet": "无法连接，请检查网络后重试。", "retry": "重试", "registering": "正在报名…", "gameLabel": "抽奖", "gameDesc": "一场抽奖", "cardSub": "报名后在固定日期开奖", "newBadge": "新", "panelTitle": "抽奖设置", "panelHelp": "客户通过二维码报名。到约定日期，您在后台抽出获奖者。一个奖品对应一位获奖者。", "fDate": "开奖日期和时间", "fReserves": "候补获奖者（弃奖时）", "fUnique": "每人仅限报名一次（同一邮箱）", "fDone": "券下方的提示语", "legal": "⚖️ 抽奖必须完全免费、无需购买（许多国家禁止收费抽奖）。请下载活动规则并在门店展示。", "designHelp": "券边框和按钮的颜色。", "errDate": "请选择未来的开奖日期。", "errPrizes": "请至少添加一个奖品。", "dEntries": "报名", "dUnique": "独立参与者", "dDrawOn": "开奖时间", "dDone": "已于以下时间开奖", "dDraw": "开始抽奖", "dWinners": "查看获奖者", "dReport": "抽奖记录", "dPending": "等待开奖", "dNotDrawn": "未中签", "dReserve": "候补", "dForfeit": "弃奖", "dDup": "重复", "dNoEntries": "暂无报名。", "dConfirm": "开始抽奖？结果将被保存且不可更改。", "dEarly": "预定日期尚未到，仍要开奖吗？", "dGo": "立即抽取", "dCancel": "取消", "dClose": "关闭", "dRunning": "正在抽取…", "dPrizes": "个奖品", "dReplace": "弃奖→候补", "dNoReserve": "没有可用的候补。", "dGiven": "✅ 已发放", "dToGive": "⏳ 待发放", "dSaved": "抽奖结果已保存 ✅", "dError": "错误：无法保存抽奖结果。", "dAlready": "已开奖。", "thDate": "日期", "thName": "姓名", "thEmail": "邮箱", "thPhone": "电话", "thTicket": "参与券", "thStatus": "状态", "thGiven": "奖品已发放？", "dMailSubject": "恭喜您中奖！", "dMailBody": "您好 {name}，\n\n好消息：您已中奖，奖品是：{prize}。\n\n请回复本邮件，以便我们安排领奖。\n\n期待与您见面！", "pvTitle": "抽奖记录", "pvOrg": "主办方", "pvMethodLabel": "方法", "pvMethod": "在有效报名中进行无偏计算机随机抽取（crypto.getRandomValues，Fisher-Yates 洗牌）。", "pvEntries": "收到的报名", "pvPool": "有效报名", "pvWinners": "获奖者", "pvReserves": "候补", "pvPrize": "奖品", "pvSign": "主办方签名", "pvNote": "请与活动规则一并保存。", "rTitle": "抽奖", "rText": "参与免费，无需购买，每人限报名一次。开奖时间为 {date}，由计算机在有效报名中随机抽取；产生 {n} 名获奖者和 {res} 名候补。获奖者将通过电子邮件或电话通知；15 天内未回复的，奖品将转给候补者。", "lotsTitle": "奖品", "lotsHelp": "每个奖品由抽中的获奖者获得。如果同一奖品有多份（如 3 张代金券），请填写数量。提示：奖品名称可以以表情符号开头（🎁、💸……）。", "lQty": "数量", "dNew": "新一轮抽奖", "dNewHelp": "未中签的报名者将保留在名单中，报名会重新开放至新日期。奖品沿用配置器中的设置，如需更改请先修改。", "dNewExcl": "下次抽奖排除之前的获奖者", "dNewGo": "开始新一轮抽奖", "dHistory": "历史抽奖", "dRound": "抽奖 #"}, "ar": {"header": "سجّل في السحب وجرّب حظك* في ربح العديد من الهدايا!", "button": "المشاركة في السحب", "ticket": "تذكرة مشاركتك", "confirmed": "تم تأكيد التسجيل", "youAre": "أنت مسجَّل في السحب!", "drawOn": "موعد السحب", "inLabel": "يبدأ السحب بعد", "cdUnits": "يوم|ساعة|دقيقة", "toWin": "الجوائز", "notify": "إذا تم اختيارك في السحب، سنبلغك عبر البريد الإلكتروني أو الهاتف.", "already": "أنت مشارك بالفعل في هذا السحب: هذه تذكرتك.", "calendar": "أضف السحب إلى التقويم", "closedTitle": "انتهى التسجيل", "closedText": "تم إجراء السحب. شكرًا لاهتمامك!", "errEmail": "يرجى إدخال بريد إلكتروني صالح لنتمكن من إبلاغك عند الفوز.", "errNet": "تعذّر الاتصال. تحقق من الشبكة وأعد المحاولة.", "retry": "إعادة المحاولة", "registering": "جارٍ التسجيل…", "gameLabel": "سحب", "gameDesc": "سحب على جوائز", "cardSub": "تسجيل ثم سحب في تاريخ محدد", "newBadge": "جديد", "panelTitle": "إعدادات السحب", "panelHelp": "يسجّل العملاء عبر رمز QR. في التاريخ المحدد تسحب الفائزين من لوحة التحكم. جائزة واحدة = فائز واحد.", "fDate": "تاريخ ووقت السحب", "fReserves": "الاحتياطيون (في حال التنازل)", "fUnique": "تسجيل واحد لكل شخص (نفس البريد)", "fDone": "الرسالة تحت التذكرة", "legal": "⚖️ يجب أن يكون السحب مجانيًا تمامًا دون إلزام بالشراء (السحوبات المدفوعة محظورة في دول كثيرة). نزّل قواعد اللعبة واعرضها في نقطة البيع.", "designHelp": "لون إطار التذكرة والأزرار.", "errDate": "اختر تاريخ سحب في المستقبل.", "errPrizes": "أضف جائزة واحدة على الأقل.", "dEntries": "تسجيلات", "dUnique": "مشاركون فريدون", "dDrawOn": "موعد السحب", "dDone": "تم السحب في", "dDraw": "إجراء السحب", "dWinners": "عرض الفائزين", "dReport": "محضر السحب", "dPending": "بانتظار السحب", "dNotDrawn": "لم يُسحب", "dReserve": "احتياطي", "dForfeit": "تنازل", "dDup": "مكرر", "dNoEntries": "لا توجد تسجيلات بعد.", "dConfirm": "إجراء السحب؟ ستُحفظ النتيجة وتصبح نهائية.", "dEarly": "لم يحن الموعد المحدد بعد. هل تريد إجراء السحب الآن؟", "dGo": "اسحب الآن", "dCancel": "إلغاء", "dClose": "إغلاق", "dRunning": "جارٍ السحب…", "dPrizes": "جائزة", "dReplace": "تنازل ← احتياطي", "dNoReserve": "لا يوجد احتياطي متاح.", "dGiven": "✅ تم التسليم", "dToGive": "⏳ بانتظار التسليم", "dSaved": "تم حفظ السحب ✅", "dError": "خطأ: تعذّر حفظ السحب.", "dAlready": "تم إجراء السحب بالفعل.", "thDate": "التاريخ", "thName": "الاسم", "thEmail": "البريد", "thPhone": "الهاتف", "thTicket": "التذكرة", "thStatus": "الحالة", "thGiven": "تم تسليم الجائزة؟", "dMailSubject": "لقد فزت في السحب!", "dMailBody": "مرحبًا {name}،\n\nأخبار سارة: تم اختيارك وفزت بـ: {prize}.\n\nيرجى الرد لنتفق على تسليم جائزتك.\n\nإلى اللقاء قريبًا!", "pvTitle": "محضر سحب على جوائز", "pvOrg": "الجهة المنظمة", "pvMethodLabel": "الطريقة", "pvMethod": "سحب عشوائي حاسوبي غير متحيّز (crypto.getRandomValues، خلط فيشر–ييتس) من بين التسجيلات الصحيحة.", "pvEntries": "التسجيلات المستلمة", "pvPool": "التسجيلات الصحيحة", "pvWinners": "الفائزون", "pvReserves": "الاحتياطيون", "pvPrize": "الجائزة", "pvSign": "توقيع المنظّم", "pvNote": "يُحتفظ به مع قواعد اللعبة.", "rTitle": "السحب", "rText": "المشاركة مجانية دون إلزام بالشراء ومحصورة بتسجيل واحد لكل شخص. يُجرى السحب في {date} بسحب حاسوبي عشوائي من بين التسجيلات الصحيحة؛ ويُحدَّد {n} فائز و{res} احتياطي. يُبلَّغ الفائزون بالبريد الإلكتروني أو الهاتف؛ وإذا لم يردّوا خلال 15 يومًا تنتقل الجائزة إلى الاحتياطي.", "lotsTitle": "الجوائز", "lotsHelp": "تُمنح كل جائزة لفائز واحد يتم سحبه. حدّد الكمية إذا كانت لديك نسخ متعددة من الجائزة نفسها (مثل 3 قسائم). نصيحة: ابدأ الاسم برمز تعبيري (🎁، 💸...).", "lQty": "الكمية", "dNew": "سحب جديد", "dNewHelp": "يبقى المسجَّلون غير المسحوبين في القائمة ويُعاد فتح التسجيل حتى التاريخ الجديد. الجوائز هي المحددة في المُعدّ: عدّلها قبل ذلك عند الحاجة.", "dNewExcl": "استبعاد الفائزين السابقين من السحب القادم", "dNewGo": "ابدأ السحب الجديد", "dHistory": "السحوبات السابقة", "dRound": "السحب رقم"}, "hi": {"header": "लकी ड्रा में भाग लें और कई उपहार जीतने* का मौका पाएं!", "button": "लकी ड्रा में भाग लें", "ticket": "आपका भागीदारी टिकट", "confirmed": "पंजीकरण की पुष्टि हुई", "youAre": "आप लकी ड्रा में शामिल हैं!", "drawOn": "ड्रा की तारीख", "inLabel": "ड्रा में शेष", "cdUnits": "दिन|घं|मिनट", "toWin": "जीतने के लिए", "notify": "यदि आप चुने जाते हैं, तो हम आपको ईमेल या फ़ोन से सूचित करेंगे।", "already": "आप पहले से इस ड्रा में हैं: यह आपका टिकट है।", "calendar": "ड्रा को कैलेंडर में जोड़ें", "closedTitle": "पंजीकरण बंद हो चुका है", "closedText": "ड्रा हो चुका है। आपकी रुचि के लिए धन्यवाद!", "errEmail": "जीतने पर सूचित करने के लिए कृपया सही ईमेल दर्ज करें।", "errNet": "कनेक्शन नहीं हो सका। नेटवर्क जाँचें और दोबारा कोशिश करें।", "retry": "फिर कोशिश करें", "registering": "पंजीकरण हो रहा है…", "gameLabel": "लकी ड्रा", "gameDesc": "एक लकी ड्रा", "cardSub": "पंजीकरण, फिर तय तारीख पर ड्रा", "newBadge": "नया", "panelTitle": "ड्रा सेटिंग्स", "panelHelp": "ग्राहक QR कोड से पंजीकरण करते हैं। तय तारीख को आप डैशबोर्ड से विजेताओं का ड्रा निकालते हैं। एक इनाम = एक विजेता।", "fDate": "ड्रा की तारीख और समय", "fReserves": "रिज़र्व विजेता (कोई दावा न करे तो)", "fUnique": "प्रति व्यक्ति एक ही प्रविष्टि (एक ही ईमेल)", "fDone": "टिकट के नीचे संदेश", "legal": "⚖️ ड्रा पूरी तरह निःशुल्क और बिना खरीद की शर्त के होना चाहिए (कई देशों में सशुल्क लॉटरी प्रतिबंधित है)। नियम डाउनलोड करें और बिक्री केंद्र पर लगाएँ।", "designHelp": "टिकट के फ़्रेम और बटन का रंग।", "errDate": "भविष्य की ड्रा तारीख चुनें।", "errPrizes": "कम से कम एक इनाम जोड़ें।", "dEntries": "प्रविष्टियाँ", "dUnique": "अद्वितीय प्रतिभागी", "dDrawOn": "ड्रा की तारीख", "dDone": "ड्रा संपन्न", "dDraw": "ड्रा निकालें", "dWinners": "विजेता देखें", "dReport": "ड्रा रिपोर्ट", "dPending": "ड्रा की प्रतीक्षा", "dNotDrawn": "चयनित नहीं", "dReserve": "रिज़र्व", "dForfeit": "दावा छोड़ा", "dDup": "डुप्लिकेट", "dNoEntries": "अभी कोई प्रविष्टि नहीं।", "dConfirm": "ड्रा निकालें? परिणाम सहेजा जाएगा और अंतिम होगा।", "dEarly": "तय तारीख अभी नहीं आई। फिर भी ड्रा निकालें?", "dGo": "अभी चुनें", "dCancel": "रद्द करें", "dClose": "बंद करें", "dRunning": "ड्रा हो रहा है…", "dPrizes": "इनाम", "dReplace": "दावा छोड़ा → रिज़र्व", "dNoReserve": "कोई रिज़र्व उपलब्ध नहीं।", "dGiven": "✅ सौंपा गया", "dToGive": "⏳ सौंपना बाकी", "dSaved": "ड्रा सहेजा गया ✅", "dError": "त्रुटि: ड्रा सहेजा नहीं जा सका।", "dAlready": "ड्रा पहले ही हो चुका है।", "thDate": "तारीख", "thName": "नाम", "thEmail": "ईमेल", "thPhone": "फ़ोन", "thTicket": "टिकट", "thStatus": "स्थिति", "thGiven": "इनाम सौंपा?", "dMailSubject": "आपने लकी ड्रा जीता है!", "dMailBody": "नमस्ते {name},\n\nखुशखबरी: आपका नाम निकला है और आपने जीता है: {prize}।\n\nइनाम सौंपने की व्यवस्था के लिए कृपया उत्तर दें।\n\nजल्द मिलते हैं!", "pvTitle": "लकी ड्रा रिपोर्ट", "pvOrg": "आयोजक", "pvMethodLabel": "विधि", "pvMethod": "वैध प्रविष्टियों में से निष्पक्ष कंप्यूटर यादृच्छिक चयन (crypto.getRandomValues, Fisher-Yates)।", "pvEntries": "प्राप्त प्रविष्टियाँ", "pvPool": "वैध प्रविष्टियाँ", "pvWinners": "विजेता", "pvReserves": "रिज़र्व", "pvPrize": "इनाम", "pvSign": "आयोजक के हस्ताक्षर", "pvNote": "इसे नियमों के साथ सुरक्षित रखें।", "rTitle": "लकी ड्रा", "rText": "भागीदारी निःशुल्क है, खरीद की कोई शर्त नहीं, प्रति व्यक्ति एक ही प्रविष्टि। ड्रा {date} को वैध प्रविष्टियों में से कंप्यूटर द्वारा यादृच्छिक रूप से निकाला जाता है; {n} विजेता और {res} रिज़र्व चुने जाते हैं। विजेताओं को ईमेल या फ़ोन से सूचित किया जाता है; 15 दिन में उत्तर न मिलने पर इनाम रिज़र्व को दिया जाता है।", "lotsTitle": "जीतने वाले इनाम", "lotsHelp": "हर इनाम एक चुने गए विजेता को मिलता है। एक ही इनाम की कई प्रतियाँ हों तो मात्रा लिखें (जैसे 3 वाउचर)। सुझाव: नाम की शुरुआत इमोजी से करें (🎁, 💸...)।", "lQty": "मात्रा", "dNew": "नया ड्रा", "dNewHelp": "जो चुने नहीं गए वे सूची में रहते हैं और नई तारीख तक पंजीकरण फिर खुल जाता है। इनाम कॉन्फ़िगरेटर वाले ही रहते हैं: ज़रूरत हो तो पहले बदलें।", "dNewExcl": "अगले ड्रा से पिछले विजेताओं को बाहर रखें", "dNewGo": "नया ड्रा शुरू करें", "dHistory": "पिछले ड्रा", "dRound": "ड्रा क्र."}, "bn": {"header": "লটারিতে অংশ নিন এবং অনেক উপহার জেতার* সুযোগ পান!", "button": "লটারিতে অংশ নিন", "ticket": "আপনার অংশগ্রহণ টিকিট", "confirmed": "নিবন্ধন নিশ্চিত", "youAre": "আপনি লটারিতে অংশ নিয়েছেন!", "drawOn": "ড্রয়ের তারিখ", "inLabel": "ড্রয়ের বাকি", "cdUnits": "দিন|ঘ|মিনিট", "toWin": "জেতার জন্য", "notify": "আপনি নির্বাচিত হলে আমরা ইমেইল বা ফোনে জানাব।", "already": "আপনি ইতিমধ্যে এই লটারিতে আছেন: এই আপনার টিকিট।", "calendar": "ড্রয় ক্যালেন্ডারে যোগ করুন", "closedTitle": "নিবন্ধন বন্ধ", "closedText": "ড্রয় অনুষ্ঠিত হয়েছে। আপনার আগ্রহের জন্য ধন্যবাদ!", "errEmail": "জিতলে জানানোর জন্য সঠিক ইমেইল দিন।", "errNet": "সংযোগ হয়নি। নেটওয়ার্ক দেখে আবার চেষ্টা করুন।", "retry": "আবার চেষ্টা করুন", "registering": "নিবন্ধন হচ্ছে…", "gameLabel": "লটারি", "gameDesc": "একটি লটারি", "cardSub": "নিবন্ধন, তারপর নির্দিষ্ট দিনে ড্র", "newBadge": "নতুন", "panelTitle": "লটারি সেটিংস", "panelHelp": "গ্রাহকরা QR কোডে নিবন্ধন করেন। নির্ধারিত দিনে ড্যাশবোর্ড থেকে বিজয়ী বাছাই করুন। একটি পুরস্কার = একজন বিজয়ী।", "fDate": "ড্রয়ের তারিখ ও সময়", "fReserves": "বিকল্প বিজয়ী (কেউ না নিলে)", "fUnique": "প্রতি ব্যক্তি একটি নিবন্ধন (একই ইমেইল)", "fDone": "টিকিটের নিচের বার্তা", "legal": "⚖️ লটারি সম্পূর্ণ বিনামূল্যে ও কেনার বাধ্যবাধকতা ছাড়া হতে হবে (অনেক দেশে পেইড লটারি নিষিদ্ধ)। নিয়মাবলি ডাউনলোড করে বিক্রয়কেন্দ্রে দেখান।", "designHelp": "টিকিটের ফ্রেম ও বোতামের রঙ।", "errDate": "ভবিষ্যতের একটি ড্রয়ের তারিখ বেছে নিন।", "errPrizes": "অন্তত একটি পুরস্কার যোগ করুন।", "dEntries": "নিবন্ধন", "dUnique": "অনন্য অংশগ্রহণকারী", "dDrawOn": "ড্রয়ের তারিখ", "dDone": "ড্রয় সম্পন্ন", "dDraw": "লটারি করুন", "dWinners": "বিজয়ী দেখুন", "dReport": "ড্রয়ের প্রতিবেদন", "dPending": "ড্রয়ের অপেক্ষায়", "dNotDrawn": "নির্বাচিত হয়নি", "dReserve": "বিকল্প", "dForfeit": "প্রত্যাহার", "dDup": "ডুপ্লিকেট", "dNoEntries": "এখনও কোনো নিবন্ধন নেই।", "dConfirm": "লটারি করবেন? ফলাফল সংরক্ষিত ও চূড়ান্ত হবে।", "dEarly": "নির্ধারিত তারিখ এখনও আসেনি। তবুও ড্র করবেন?", "dGo": "এখনই বাছুন", "dCancel": "বাতিল", "dClose": "বন্ধ", "dRunning": "ড্র চলছে…", "dPrizes": "পুরস্কার", "dReplace": "প্রত্যাহার → বিকল্প", "dNoReserve": "কোনো বিকল্প বিজয়ী নেই।", "dGiven": "✅ হস্তান্তরিত", "dToGive": "⏳ হস্তান্তর বাকি", "dSaved": "ড্র সংরক্ষিত ✅", "dError": "ত্রুটি: ড্র সংরক্ষণ করা যায়নি।", "dAlready": "ড্রয় ইতিমধ্যে হয়েছে।", "thDate": "তারিখ", "thName": "নাম", "thEmail": "ইমেইল", "thPhone": "ফোন", "thTicket": "টিকিট", "thStatus": "অবস্থা", "thGiven": "পুরস্কার হস্তান্তর?", "dMailSubject": "আপনি লটারিতে জিতেছেন!", "dMailBody": "নমস্কার {name},\n\nসুখবর: আপনি নির্বাচিত হয়েছেন এবং জিতেছেন: {prize}।\n\nপুরস্কার হস্তান্তরের ব্যবস্থা করতে অনুগ্রহ করে উত্তর দিন।\n\nশীঘ্রই দেখা হবে!", "pvTitle": "লটারি ড্রয়ের প্রতিবেদন", "pvOrg": "আয়োজক", "pvMethodLabel": "পদ্ধতি", "pvMethod": "বৈধ নিবন্ধনের মধ্য থেকে নিরপেক্ষ কম্পিউটার র‍্যান্ডম ড্র (crypto.getRandomValues, Fisher-Yates)।", "pvEntries": "প্রাপ্ত নিবন্ধন", "pvPool": "বৈধ নিবন্ধন", "pvWinners": "বিজয়ী", "pvReserves": "বিকল্প", "pvPrize": "পুরস্কার", "pvSign": "আয়োজকের স্বাক্ষর", "pvNote": "নিয়মাবলির সাথে সংরক্ষণ করুন।", "rTitle": "লটারি", "rText": "অংশগ্রহণ বিনামূল্যে, কেনার বাধ্যবাধকতা নেই, প্রতি ব্যক্তি একটি নিবন্ধন। {date} তারিখে বৈধ নিবন্ধনের মধ্য থেকে কম্পিউটারের র‍্যান্ডম ড্রয়ে {n} জন বিজয়ী ও {res} জন বিকল্প বাছাই হবে। বিজয়ীদের ইমেইল বা ফোনে জানানো হবে; ১৫ দিনে সাড়া না পেলে পুরস্কার বিকল্প বিজয়ীকে দেওয়া হবে।", "lotsTitle": "জেতার পুরস্কার", "lotsHelp": "প্রতিটি পুরস্কার একজন নির্বাচিত বিজয়ী পান। একই পুরস্কার একাধিক থাকলে পরিমাণ দিন (যেমন ৩টি ভাউচার)। টিপ: নামের শুরুতে ইমোজি দিন (🎁, 💸...)।", "lQty": "পরিমাণ", "dNew": "নতুন ড্র", "dNewHelp": "যারা নির্বাচিত হননি তারা তালিকায় থাকেন এবং নতুন তারিখ পর্যন্ত নিবন্ধন আবার খোলা থাকে। পুরস্কার কনফিগারেটর থেকে নেওয়া হয়: দরকারে আগে বদলান।", "dNewExcl": "পরের ড্র থেকে আগের বিজয়ীদের বাদ দিন", "dNewGo": "নতুন ড্র শুরু করুন", "dHistory": "আগের ড্র", "dRound": "ড্র নং"}, "ja": {"header": "抽選に参加して、たくさんの景品を当てよう*！", "button": "抽選に参加する", "ticket": "参加チケット", "confirmed": "参加が確定しました", "youAre": "抽選に参加登録されました！", "drawOn": "抽選日", "inLabel": "抽選まで", "cdUnits": "日|時間|分", "toWin": "景品", "notify": "当選された場合は、メールまたはお電話でご連絡します。", "already": "すでに参加済みです。こちらがチケットです。", "calendar": "抽選日をカレンダーに追加", "closedTitle": "受付は終了しました", "closedText": "抽選は終了しました。ご参加ありがとうございました！", "errEmail": "当選時にご連絡できるよう、有効なメールアドレスを入力してください。", "errNet": "接続できません。ネットワークを確認して再試行してください。", "retry": "再試行", "registering": "登録中…"}, "pa": {"header": "ਡਰਾਅ ਵਿੱਚ ਹਿੱਸਾ ਲਓ ਅਤੇ ਕਈ ਤੋਹਫ਼ੇ ਜਿੱਤਣ* ਦਾ ਮੌਕਾ ਪਾਓ!", "button": "ਡਰਾਅ ਵਿੱਚ ਹਿੱਸਾ ਲਓ", "ticket": "ਤੁਹਾਡੀ ਭਾਗੀਦਾਰੀ ਟਿਕਟ", "confirmed": "ਰਜਿਸਟ੍ਰੇਸ਼ਨ ਪੱਕੀ ਹੋਈ", "youAre": "ਤੁਸੀਂ ਡਰਾਅ ਵਿੱਚ ਸ਼ਾਮਲ ਹੋ!", "drawOn": "ਡਰਾਅ ਦੀ ਤਾਰੀਖ਼", "inLabel": "ਡਰਾਅ ਵਿੱਚ", "cdUnits": "ਦਿਨ|ਘੰ|ਮਿੰਟ", "toWin": "ਜਿੱਤਣ ਲਈ", "notify": "ਜੇ ਤੁਹਾਡਾ ਨਾਮ ਨਿਕਲਿਆ, ਅਸੀਂ ਈਮੇਲ ਜਾਂ ਫ਼ੋਨ ਰਾਹੀਂ ਸੂਚਿਤ ਕਰਾਂਗੇ।", "already": "ਤੁਸੀਂ ਪਹਿਲਾਂ ਹੀ ਇਸ ਡਰਾਅ ਵਿੱਚ ਹੋ: ਇਹ ਤੁਹਾਡੀ ਟਿਕਟ ਹੈ।", "calendar": "ਡਰਾਅ ਨੂੰ ਕੈਲੰਡਰ ਵਿੱਚ ਜੋੜੋ", "closedTitle": "ਰਜਿਸਟ੍ਰੇਸ਼ਨ ਬੰਦ ਹੈ", "closedText": "ਡਰਾਅ ਹੋ ਚੁੱਕਾ ਹੈ। ਤੁਹਾਡੀ ਦਿਲਚਸਪੀ ਲਈ ਧੰਨਵਾਦ!", "errEmail": "ਜਿੱਤਣ 'ਤੇ ਸੂਚਿਤ ਕਰਨ ਲਈ ਕਿਰਪਾ ਕਰਕੇ ਸਹੀ ਈਮੇਲ ਦਿਓ।", "errNet": "ਕਨੈਕਸ਼ਨ ਨਹੀਂ ਹੋਇਆ। ਨੈੱਟਵਰਕ ਜਾਂਚੋ ਅਤੇ ਦੁਬਾਰਾ ਕੋਸ਼ਿਸ਼ ਕਰੋ।", "retry": "ਦੁਬਾਰਾ ਕੋਸ਼ਿਸ਼ ਕਰੋ", "registering": "ਰਜਿਸਟ੍ਰੇਸ਼ਨ ਹੋ ਰਹੀ ਹੈ…"}};
+    function lotLang(lang) { return String(lang || document.documentElement.lang || 'en').slice(0, 2).toLowerCase(); }
+    function lotT(lang) { return Object.assign({}, LOT_T.en, LOT_T[lotLang(lang)] || {}); }
+    function lotEsc(s) { return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
+    function lotFmtDate(iso, lang) {
+        const m = { zh: 'zh-CN', pt: 'pt-BR', ja: 'ja-JP' }, l = lotLang(lang);
+        try { return new Date(iso).toLocaleString(m[l] || l, { dateStyle: 'long', timeStyle: 'short' }); } catch (e) { return String(iso || ''); }
+    }
+    function lotRandInt(max) {
+        const a = new Uint32Array(1), lim = Math.floor(0x100000000 / max) * max;
+        do { crypto.getRandomValues(a); } while (a[0] >= lim);
+        return a[0] % max;
+    }
+    function lotShuffle(arr) {
+        const a = arr.slice();
+        for (let i = a.length - 1; i > 0; i--) { const j = lotRandInt(i + 1); const x = a[i]; a[i] = a[j]; a[j] = x; }
+        return a;
+    }
+    function lotTicketCode() {
+        const A = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789'; let s = '';
+        for (let i = 0; i < 6; i++) s += A[lotRandInt(A.length)];
+        return s.slice(0, 3) + '-' + s.slice(3);
+    }
+    function lotPrizes(cfg) {
+        const n = (cfg && cfg.n) || [], w = (cfg && cfg.w) || [], q = (cfg && cfg.lot_q) || [], out = [];
+        n.forEach((x, i) => {
+            if (w[i] === false || !String(x).trim()) return;
+            const k = Math.max(1, Math.min(50, parseInt(q[i]) || 1));
+            for (let j = 0; j < k && out.length < 200; j++) out.push(x);
+        });
+        return out;
+    }
+    function lotChipsHtml(prizes) {
+        const grp = []; (prizes || []).forEach(p => { const g = grp.find(x => x.n === p); if (g) g.q++; else grp.push({ n: p, q: 1 }); });
+        return grp.map(g => '<span>' + (g.q > 1 ? g.q + '× ' : '') + lotEsc(g.n) + '</span>').join('');
+    }
+    function lotRoundNo(d) { return ((d && d.lottery_history) || []).length + 1; }
+    function lotToInputValue(iso) {
+        const d = new Date(iso); if (isNaN(d)) return '';
+        const p = n => String(n).padStart(2, '0');
+        return d.getFullYear() + '-' + p(d.getMonth() + 1) + '-' + p(d.getDate()) + 'T' + p(d.getHours()) + ':' + p(d.getMinutes());
+    }
+    function lotCountdownText(iso, T) {
+        const u = String(T.cdUnits || 'd|h|min').split('|'), ms = Date.parse(iso) - Date.now();
+        if (isNaN(ms)) return '';
+        if (ms <= 0) return T.closedTitle;
+        const m = Math.floor(ms / 60000), d = Math.floor(m / 1440), h = Math.floor((m % 1440) / 60), mi = m % 60;
+        return T.inLabel + ' ' + (d ? d + u[0] + ' ' : '') + h + u[1] + ' ' + String(mi).padStart(2, '0') + u[2];
+    }
+    function lotStartCountdown(root, T) {
+        clearInterval(window.__lotTimer);
+        const tick = () => root.querySelectorAll('.lot-count').forEach(el => { el.textContent = lotCountdownText(el.dataset.draw, T); });
+        tick(); window.__lotTimer = setInterval(tick, 30000);
+    }
+    // Ticket : même rendu dans l'aperçu du configurateur et sur le téléphone du client
+    function lotTicketMarkup(o) {
+        const T = o.T, E = lotEsc, date = o.drawAt ? lotFmtDate(o.drawAt, o.lang) : '—';
+        const chips = lotChipsHtml(o.prizes);
+        if (o.cal && o.drawAt) window.__lotIcs = { iso: o.drawAt, title: o.title || 'Tirage', desc: o.done || '' };
+        return (o.note ? '<p class="lot-note lot-already">' + E(o.note) + '</p>' : '') +
+            '<div class="lot-wrap"><div class="lot-ticket">' +
+            '<div class="lot-top"><span class="lot-ok">✅ ' + E(T.confirmed) + '</span><div class="lot-kicker">' + E(T.ticket) + '</div><div class="lot-code">' + E(o.code) + '</div></div>' +
+            '<div class="lot-perf"></div>' +
+            '<div class="lot-bot"><div class="lot-info"><span>' + E(T.drawOn) + '</span><span class="lot-date">' + E(date) + '</span></div>' +
+            (o.drawAt ? '<div class="lot-count" data-draw="' + E(o.drawAt) + '">' + E(lotCountdownText(o.drawAt, T)) + '</div>' : '') +
+            (chips ? '<div class="lot-win">' + E(T.toWin) + '</div><div class="lot-chips">' + chips + '</div>' : '') +
+            '</div></div></div>' +
+            '<p class="lot-note">' + E(o.done) + '</p>' +
+            (o.cal && o.drawAt ? '<button type="button" class="lot-cal" onclick="lotDownloadIcs()">📅 ' + E(T.calendar) + '</button>' : '');
+    }
+    function lotDownloadIcs() {
+        const c = window.__lotIcs; if (!c) return;
+        const d = new Date(c.iso), e = new Date(d.getTime() + 30 * 60000);
+        const f = x => x.toISOString().replace(/[-:]/g, '').replace(/\.\d{3}/, '');
+        const clean = s => String(s || '').replace(/[,;\r\n]+/g, ' ');
+        const ics = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//SpinToKeep//Draw//EN', 'BEGIN:VEVENT', 'UID:' + Date.now() + '@spintokeep', 'DTSTAMP:' + f(new Date()), 'DTSTART:' + f(d), 'DTEND:' + f(e), 'SUMMARY:' + clean(c.title), 'DESCRIPTION:' + clean(c.desc), 'END:VEVENT', 'END:VCALENDAR'].join('\r\n');
+        const a = document.createElement('a'); a.href = 'data:text/calendar;charset=utf-8,' + encodeURIComponent(ics); a.download = 'draw.ics';
+        document.body.appendChild(a); a.click(); a.remove();
+    }
+
+    // ---------------- Configurateur ----------------
+    function lotFields() {
+        const v = document.getElementById('lot_draw_at').value; let iso = '';
+        if (v) { const d = new Date(v); if (!isNaN(d)) iso = d.toISOString(); }
+        return { lot_q: Array.from(document.querySelectorAll('.lot-row')).map(r => { const q = r.querySelector('.lq'); return Math.max(1, Math.min(50, parseInt(q && q.value) || 1)); }), lot_draw_at: iso, lot_reserves: Math.max(0, Math.min(10, parseInt(document.getElementById('lot_reserves').value) || 0)), lot_unique: !!document.getElementById('lot_unique').checked, lot_done: document.getElementById('lot_done_msg').value };
+    }
+    function lotConfigFields() { return selectedGameType === 'lottery' ? lotFields() : {}; }
+    function lotEditorPrizes() {
+        const out = [];
+        document.querySelectorAll('.lot-row').forEach(r => {
+            const w = r.querySelector('.lw'); if (w && !w.checked) return;
+            const nm = r.querySelector('.ln').value; if (!String(nm).trim()) return;
+            const q = r.querySelector('.lq'), k = Math.max(1, Math.min(50, parseInt(q && q.value) || 1));
+            for (let j = 0; j < k && out.length < 200; j++) out.push(nm);
+        });
+        return out;
+    }
+    function lotSyncRows() { document.querySelectorAll('.lot-row-wrapper').forEach(w => { const c = w.querySelector('.lw'); w.classList.toggle('lot-nowin', !!(c && !c.checked)); }); }
+    function lotApplyQty(c) {
+        const q = (c && c.lot_q) || [];
+        document.querySelectorAll('.lot-row').forEach((r, i) => { const el = r.querySelector('.lq'); if (el) el.value = q[i] || 1; });
+        lotSyncRows();
+    }
+    async function lotMergeKeep(configData, configId) {
+        try {
+            if (typeof sb === 'undefined' || !sb) return;
+            const { data } = await sb.from('roulette_configs').select('data').eq('id', configId).single();
+            const d = (data && data.data) || {};
+            ['lottery_result', 'lottery_history', 'lot_round'].forEach(k => { if (d[k] !== undefined) configData[k] = d[k]; });
+        } catch (e) { console.warn('lotMergeKeep', e); }
+    }
+    function lotValidate() {
+        const T = lotT(), v = document.getElementById('lot_draw_at').value, d = v ? new Date(v) : null;
+        if (!d || isNaN(d) || (!editingConfigId && d.getTime() < Date.now() + 60000)) return T.errDate;
+        if (!lotEditorPrizes().length) return T.errPrizes;
+        return '';
+    }
+    function lotOnTypeChange(type) {
+        document.body.classList.toggle('mode-lottery', type === 'lottery');
+        const panel = document.getElementById('step-lottery'); if (panel) panel.style.display = type === 'lottery' ? '' : 'none';
+        const gl = document.getElementById('game_lang'), lang = gl ? gl.value : undefined, T = lotT(lang);
+        const vi = document.getElementById('t_btn_validate');
+        const lotBtns = Object.values(LOT_T).map(x => x.button).filter(Boolean);
+        if (vi) {
+            const stdVals = Object.values(translations).map(x => x.val).filter(Boolean);
+            if (type === 'lottery') { if (!vi.value.trim() || stdVals.includes(vi.value)) vi.value = T.button; }
+            else if (lotBtns.includes(vi.value)) { vi.value = (translations[lang] || {}).val || vi.value; }
+        }
+        const st = document.getElementById('sum-lots'), hp = document.getElementById('lbl-lots-cust'), TU = lotT();
+        if (st && hp) {
+            if (type === 'lottery') { if (!window.__lotLotsTxt) window.__lotLotsTxt = { t: st.textContent, h: hp.textContent }; st.textContent = TU.lotsTitle; hp.textContent = TU.lotsHelp; }
+            else if (window.__lotLotsTxt) { st.textContent = window.__lotLotsTxt.t; hp.textContent = window.__lotLotsTxt.h; window.__lotLotsTxt = null; }
+        }
+        lotSyncRows();
+        const win = document.getElementById('preview-win-txt');
+        if (win) { if (type === 'lottery') { if (window.__lotWinTxt === undefined) window.__lotWinTxt = win.textContent; } else if (window.__lotWinTxt !== undefined) { win.textContent = window.__lotWinTxt; } }
+        if (type === 'lottery') {
+            const dEl = document.getElementById('lot_draw_at');
+            if (dEl && !dEl.value) { const x = new Date(Date.now() + 14 * 864e5); x.setHours(18, 0, 0, 0); dEl.value = lotToInputValue(x.toISOString()); }
+            const m = document.getElementById('lot_done_msg'); if (m && !m.value.trim()) m.value = T.notify;
+        }
+    }
+    function lotApplyWording(lang) {
+        if (selectedGameType !== 'lottery') return;
+        const T = lotT(lang), h = document.getElementById('t_wheel'), b = document.getElementById('t_btn_validate'), m = document.getElementById('lot_done_msg');
+        if (h) h.value = T.header; if (b) b.value = T.button; if (m) m.value = T.notify;
+    }
+    function lotLoadConfig(c) {
+        if (!c || c.game_type !== 'lottery') return;
+        const T = lotT(c.lang);
+        document.getElementById('lot_draw_at').value = c.lot_draw_at ? lotToInputValue(c.lot_draw_at) : '';
+        document.getElementById('lot_reserves').value = (c.lot_reserves === undefined ? 2 : c.lot_reserves);
+        document.getElementById('lot_unique').checked = c.lot_unique !== false;
+        document.getElementById('lot_done_msg').value = c.lot_done || T.notify;
+        update();
+    }
+    function lotUpdatePreview() {
+        const el = document.getElementById('pre-lot-ticket'); if (!el) return;
+        const gl = document.getElementById('game_lang'), lang = gl ? gl.value : undefined, T = lotT(lang), f = lotFields();
+        el.innerHTML = lotTicketMarkup({ T: T, lang: lang, code: 'K7M-4QX', drawAt: f.lot_draw_at, prizes: lotEditorPrizes(), done: f.lot_done || T.notify, cal: false });
+        const tr = document.getElementById('pre-t-res'); if (tr) tr.innerText = T.confirmed;
+        const w = document.getElementById('preview-win-txt'); if (w) w.textContent = '🎟️ K7M-4QX';
+    }
+    function lotRegulationArticle(addTitle, addParagraph, cfg) {
+        const T = lotT(), n = lotPrizes(cfg).length;
+        addTitle(T.rTitle);
+        addParagraph(T.rText.replace('{date}', cfg.lot_draw_at ? lotFmtDate(cfg.lot_draw_at) : '……').replace('{n}', n).replace('{res}', parseInt(cfg.lot_reserves) || 0));
+    }
+
+    // ---------------- Page client ----------------
+    function lotIsClosed(cfg) { return !!cfg.lottery_result || (!!cfg.lot_draw_at && Date.parse(cfg.lot_draw_at) <= Date.now()); }
+    function lotClientStepHtml() { return '<div id="lot-client-root" style="width:100%;"></div>'; }
+    function lotClientGate(config, configId, t, lang) {
+        let rec = null; try { rec = JSON.parse(localStorage.getItem('stk_lot_' + configId) || 'null'); } catch (e) {}
+        if (rec && rec.code) { window.showStep('step-game'); return; }
+        if (!lotIsClosed(config)) return;
+        const T = lotT(lang);
+        ['step-avis', 'step-form', 'step-game'].forEach(id => { const e = document.getElementById(id); if (e) e.style.display = 'none'; });
+        const box = document.createElement('div'); box.className = 'client-card'; box.style.display = 'flex';
+        box.innerHTML = (typeof logoOrEmojiHtml === 'function' ? logoOrEmojiHtml(config.l, config.logo_emoji, 90, 44, '', 10) : '') +
+            '<h2 style="font-size:1.4em; margin:6px 0 8px;">' + lotEsc(T.closedTitle) + '</h2><p style="opacity:.8;">' + lotEsc(T.closedText) + '</p>' +
+            (config.u ? '<a href="' + lotEsc(config.u) + '" target="_blank" rel="noopener" class="btn-black-c" style="text-decoration:none; line-height:1.2; margin-top:14px;">' + lotEsc(config.t3 || '') + '</a>' : '');
+        document.body.appendChild(box);
+    }
+    function lotClientPrecheck(config, configId, t, lang) {
+        if (lotIsClosed(config)) { location.reload(); return false; }
+        const e = (document.getElementById('c_email').value || '').trim();
+        if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(e)) { alert(lotT(lang).errEmail); return false; }
+        return true;
+    }
+    function lotRetry() { const c = window.__lotCtx; if (c) lotClientInit(c.config, c.configId, c.t, c.lang); }
+    async function lotClientInit(config, configId, t, lang) {
+        window.__lotCtx = { config: config, configId: configId, t: t, lang: lang };
+        const T = lotT(lang), root = document.getElementById('lot-client-root'); if (!root) return;
+        const key = 'stk_lot_' + configId; let rec = null;
+        try { rec = JSON.parse(localStorage.getItem(key) || 'null'); } catch (e) {}
+        const show = (note) => {
+            root.innerHTML = lotTicketMarkup({ T: T, lang: lang, code: rec.code, drawAt: config.lot_draw_at, prizes: lotPrizes(config), done: config.lot_done || T.notify, note: note, cal: true, title: config.roulette_name || config.t1 });
+            lotStartCountdown(root, T);
+            const h = document.querySelector('#step-game h2'); if (h) h.textContent = T.youAre;
+            const wt = document.getElementById('win-txt'); if (wt && wt.parentElement) wt.parentElement.style.display = 'none';
+            const rb = document.getElementById('res-box'); if (rb) rb.style.display = 'block';
+            if (window.revealEndAvis) window.revealEndAvis();
+        };
+        if (rec && rec.code) { show(T.already); return; }
+        root.innerHTML = '<p class="lot-note">' + lotEsc(T.registering) + '</p>';
+        const code = lotTicketCode(), extra = {};
+        document.querySelectorAll('.c-extra-field').forEach(el => { extra[el.dataset.label] = el.value; });
+        extra.__ticket = code; extra.__lottery = 1;
+        const body = { config_id: configId, nom: document.getElementById('c_nom').value, email: document.getElementById('c_email').value.trim().toLowerCase(), telephone: document.getElementById('c_tel').value, lot_gagne: '🎟️ ' + code, is_win: false, OPTIN: document.getElementById('c_rgpd').checked ? 'oui' : 'non', extra_fields: extra };
+        try {
+            const r = await fetch(SB_URL + '/rest/v1/roulette_participants', { method: 'POST', headers: { 'Authorization': 'Bearer ' + SB_KEY, 'apikey': SB_KEY, 'Content-Type': 'application/json', 'Prefer': 'return=minimal' }, body: JSON.stringify(body) });
+            if (!r.ok) throw new Error('HTTP ' + r.status);
+            rec = { code: code, at: Date.now() };
+            try { localStorage.setItem(key, JSON.stringify(rec)); } catch (e) {}
+            show('');
+            try { if (typeof fireConfetti === 'function') fireConfetti({ particleCount: 90, spread: 65, origin: { y: 0.55 } }); } catch (e2) {}
+        } catch (e) {
+            console.error('Lottery entry failed', e);
+            root.innerHTML = '<p class="lot-note">' + lotEsc(T.errNet) + '</p><button type="button" class="btn-black-c" onclick="lotRetry()">' + lotEsc(T.retry) + '</button>';
+        }
+    }
+
+    // ---------------- Tableau de bord ----------------
+    const lotDashCtx = {};
+    function lotEntries(rows) { return (rows || []).filter(p => p.extra_fields && p.extra_fields.__lottery); }
+    function lotRankOf(p) { return (p.extra_fields && p.extra_fields.__rank) || ''; }
+    function lotAnalyse(entries, unique) {
+        const sorted = entries.slice().sort((a, b) => new Date(a.created_at) - new Date(b.created_at)), seen = new Set(), valid = [], dups = new Set();
+        sorted.forEach(p => {
+            const k = (p.email || '').trim().toLowerCase();
+            if (unique && k) { if (seen.has(k)) { dups.add(p.id); return; } seen.add(k); }
+            valid.push(p);
+        });
+        return { valid: valid, dups: dups };
+    }
+    function lotMask(p) { const n = String((p && p.nom) || '').trim().split(/\s+/); return (n[0] || '•') + (n[1] ? ' ' + n[1].charAt(0) + '.' : ''); }
+    function lotMailHref(p, prize) {
+        const T = lotT();
+        return 'mailto:' + encodeURIComponent(p.email || '') + '?subject=' + encodeURIComponent(T.dMailSubject) + '&body=' + encodeURIComponent(T.dMailBody.replace('{name}', p.nom || '').replace('{prize}', prize || ''));
+    }
+    async function lotUpdRow(p, fields, rank) {
+        const extra = Object.assign({}, p.extra_fields || {}, { __rank: rank });
+        const { error } = await sb.from('roulette_participants').update(Object.assign({}, fields, { extra_fields: extra })).eq('id', p.id);
+        if (!error) { Object.assign(p, fields); p.extra_fields = extra; }
+        return { error: error };
+    }
+    function lotDashDecorate(row, cfg, rows) {
+        const T = lotT(), E = lotEsc, d = cfg.data || {}, entries = lotEntries(rows), an = lotAnalyse(entries, d.lot_unique !== false), res = d.lottery_result || null;
+        lotDashCtx[cfg.id] = { cfg: cfg, rows: entries };
+        const cnt = row.querySelector('.dash-item-count'); if (cnt) cnt.textContent = entries.length + ' ' + T.dEntries;
+        const ms = row.querySelector('.dash-item-mini-stats');
+        const first = ms && ms.firstElementChild ? ms.firstElementChild.outerHTML : '';
+        if (ms) ms.innerHTML = first + '<span>🎟️ <b>' + entries.length + '</b> ' + E(T.dEntries) + '</span><span>🧍 <b>' + an.valid.length + '</b> ' + E(T.dUnique) + '</span>';
+        const when = res ? T.dDone + ' ' + lotFmtDate(res.drawn_at) : (d.lot_draw_at ? T.dDrawOn + ' ' + lotFmtDate(d.lot_draw_at) : '');
+        const hist = (d.lottery_history || []);
+        const histHtml = hist.length ? '<div class="lot-dash-hist"><span>' + E(T.dHistory) + ' :</span>' + hist.map((h, i) => '<button class="btn-ghost" style="padding:4px 10px; font-size:11px;" onclick="lotPrintReport(\'' + cfg.id + '\', ' + i + ')">🧾 ' + E(T.dRound) + (h.round || i + 1) + ' · ' + E(lotFmtDate(h.drawn_at)) + '</button>').join('') + '</div>' : '';
+        const panel = document.createElement('div'); panel.className = 'lot-dash';
+        panel.innerHTML = '<div class="lot-dash-info">🗓️ <b>' + E(when) + '</b>' + (res ? ' · ' + E(T.dRound) + (res.round || lotRoundNo(d)) : (hist.length ? ' · ' + E(T.dRound) + lotRoundNo(d) : '')) + '</div><div class="lot-dash-actions">' +
+            (res ? '<button class="btn-black" onclick="lotOpenDraw(\'' + cfg.id + '\')">🏆 ' + E(T.dWinners) + '</button><button class="btn-ghost" onclick="lotPrintReport(\'' + cfg.id + '\')">🧾 ' + E(T.dReport) + '</button><button class="btn-ghost" onclick="lotOpenNewRound(\'' + cfg.id + '\')">🔁 ' + E(T.dNew) + '</button>'
+                : '<button class="btn-black" ' + (an.valid.length ? '' : 'disabled') + ' onclick="lotOpenDraw(\'' + cfg.id + '\')">🎲 ' + E(T.dDraw) + '</button>') + '</div>' + histHtml;
+        if (ms) ms.insertAdjacentElement('afterend', panel); else row.appendChild(panel);
+        const wrap = row.querySelector('.dash-participants-table-wrap'); if (wrap) wrap.innerHTML = lotRenderTable(cfg.id);
+    }
+    function lotRenderTable(cfgId) {
+        const ctx = lotDashCtx[cfgId], T = lotT(), E = lotEsc, d = ctx.cfg.data || {}, res = d.lottery_result || null;
+        if (!ctx.rows.length) return '<p style="color:var(--muted); font-size:12.5px; margin:0;">' + E(T.dNoEntries) + '</p>';
+        const an = lotAnalyse(ctx.rows, d.lot_unique !== false);
+        const ord = r => r === 'W' ? 0 : (r && r.charAt(0) === 'R' ? 1 : (r === 'F' ? 2 : (r && r.charAt(0) === 'P' ? 3 : 4)));
+        const rows = ctx.rows.slice().sort((a, b) => ord(lotRankOf(a)) - ord(lotRankOf(b)) || new Date(b.created_at) - new Date(a.created_at));
+        const hasReserve = !!(res && res.reserves && res.reserves.length);
+        const trs = rows.map(p => {
+            const rk = lotRankOf(p), date = p.created_at ? new Date(p.created_at).toLocaleString(lotLang(), { day: '2-digit', month: '2-digit', year: 'numeric', hour: '2-digit', minute: '2-digit' }) : '—';
+            let st;
+            if (rk === 'W') st = '<span class="badge-win">🏆 ' + E(p.lot_gagne) + '</span>';
+            else if (rk && rk.charAt(0) === 'R') st = '<span class="lot-chip">🔁 ' + E(T.dReserve) + ' n°' + E(rk.slice(1)) + '</span>';
+            else if (rk === 'F') st = '<span class="badge-loss">❌ ' + E(T.dForfeit) + '</span>';
+            else if (rk.indexOf('PW') === 0) st = '<span class="lot-chip">🏆 ' + E(p.lot_gagne) + ' · ' + E(T.dRound) + E(rk.slice(2)) + '</span>';
+            else if (rk.indexOf('PF') === 0) st = '<span class="badge-loss">❌ ' + E(T.dForfeit) + ' · ' + E(T.dRound) + E(rk.slice(2)) + '</span>';
+            else if (an.dups.has(p.id)) st = '<span class="lot-chip">♊ ' + E(T.dDup) + '</span>';
+            else st = res ? '<span style="color:var(--muted); font-size:11px;">— ' + E(T.dNotDrawn) + '</span>' : '<span class="lot-chip">⏳ ' + E(T.dPending) + '</span>';
+            const given = !(rk === 'W' || rk.indexOf('PW') === 0) ? '<span style="color:var(--muted); font-size:11px;">—</span>' : (p.lot_recupere
+                ? '<button class="badge-claimed" onclick="toggleLotRecupere(\'' + p.id + '\', false, this)">' + E(T.dGiven) + '</button>'
+                : '<button class="badge-unclaimed" onclick="toggleLotRecupere(\'' + p.id + '\', true, this)">' + E(T.dToGive) + '</button>');
+            const act = rk === 'W' ? ('<a class="btn-ghost" style="padding:4px 9px; font-size:11px; text-decoration:none;" href="' + lotMailHref(p, p.lot_gagne) + '">✉️ ' + E(T.dContact) + '</a>' +
+                (hasReserve ? ' <button class="btn-ghost" style="padding:4px 9px; font-size:11px;" onclick="lotForfeit(\'' + cfgId + '\', \'' + p.id + '\')">' + E(T.dReplace) + '</button>' : '')) : '';
+            return '<tr><td>' + E(date) + '</td><td>' + E(p.nom || '—') + '</td><td>' + E(p.email || '—') + '</td><td>' + E(p.telephone || '—') + '</td><td><code>' + E((p.extra_fields && p.extra_fields.__ticket) || '—') + '</code></td><td>' + st + '</td><td>' + given + '</td><td style="white-space:nowrap;">' + act + '</td></tr>';
+        }).join('');
+        return '<table class="dash-participants-table"><thead><tr><th>' + E(T.thDate) + '</th><th>' + E(T.thName) + '</th><th>' + E(T.thEmail) + '</th><th>' + E(T.thPhone) + '</th><th>' + E(T.thTicket) + '</th><th>' + E(T.thStatus) + '</th><th>' + E(T.thGiven) + '</th><th></th></tr></thead><tbody>' + trs + '</tbody></table>';
+    }
+    function lotModal() {
+        let ov = document.getElementById('lot-draw-modal');
+        if (!ov) { ov = document.createElement('div'); ov.id = 'lot-draw-modal'; ov.className = 'modal-overlay'; document.body.appendChild(ov); }
+        ov.classList.add('show'); return ov;
+    }
+    function lotCloseModal() {
+        const ov = document.getElementById('lot-draw-modal'); if (ov) ov.classList.remove('show');
+        if (window.__lotDirty) { window.__lotDirty = false; if (typeof loadDashboard === 'function') loadDashboard(); }
+    }
+    function lotOpenDraw(cfgId) {
+        const ctx = lotDashCtx[cfgId]; if (!ctx) return;
+        const T = lotT(), E = lotEsc, d = ctx.cfg.data || {}, ov = lotModal();
+        if (d.lottery_result) { lotRenderResult(cfgId); return; }
+        const an = lotAnalyse(ctx.rows, d.lot_unique !== false), prizes = lotPrizes(d);
+        ov.innerHTML = '<div class="lot-modal"><h3 style="margin:0 0 6px;">🎲 ' + E(T.dDraw) + '</h3><p style="margin:0; font-size:13px; opacity:.75;">' + an.valid.length + ' ' + E(T.dUnique) + ' · ' + prizes.length + ' ' + E(T.dPrizes) + (d.lot_reserves ? ' · +' + (parseInt(d.lot_reserves) || 0) + ' ' + E(T.dReserve) : '') + '</p>' +
+            '<div class="lot-chips" style="justify-content:flex-start; margin-top:10px;">' + lotChipsHtml(prizes) + '</div>' +
+            '<div class="lot-machine" id="lot-machine">🎟️</div>' +
+            '<div style="display:flex; gap:8px; justify-content:flex-end;"><button class="btn-ghost" onclick="lotCloseModal()">' + E(T.dCancel) + '</button><button class="btn-black" id="lot-go" ' + (an.valid.length ? '' : 'disabled') + ' onclick="lotExecuteDraw(\'' + cfgId + '\')">🎲 ' + E(T.dGo) + '</button></div></div>';
+    }
+    async function lotExecuteDraw(cfgId) {
+        const ctx = lotDashCtx[cfgId], T = lotT(); if (!ctx) return;
+        const d = ctx.cfg.data || {}, go = document.getElementById('lot-go');
+        if (d.lot_draw_at && Date.parse(d.lot_draw_at) > Date.now() && !confirm(T.dEarly)) return;
+        if (!confirm(T.dConfirm)) return;
+        if (go) go.disabled = true;
+        const { data: ex, error: exErr } = await sb.from('roulette_configs').select('data').eq('id', cfgId).single();
+        if (exErr || !ex) { toast(T.dError, 'error'); if (go) go.disabled = false; return; }
+        if (ex.data && ex.data.lottery_result) { toast(T.dAlready, 'error'); window.__lotDirty = true; lotCloseModal(); return; }
+        const unique = d.lot_unique !== false, an = lotAnalyse(ctx.rows, unique), pool = an.valid.filter(p => !lotRankOf(p)), prizes = lotPrizes(d), nW = Math.min(prizes.length, pool.length);
+        if (!nW) { if (go) go.disabled = false; return; }
+        const machine = document.getElementById('lot-machine');
+        if (machine) await new Promise(resolve => { let n = 0; const iv = setInterval(() => { machine.textContent = lotMask(pool[lotRandInt(pool.length)]); if (++n >= 36) { clearInterval(iv); resolve(); } }, 75); });
+        const sh = lotShuffle(pool), winners = sh.slice(0, nW), reserves = sh.slice(nW, nW + Math.min(parseInt(d.lot_reserves) || 0, sh.length - nW));
+        const jobs = [];
+        winners.forEach((p, i) => jobs.push(lotUpdRow(p, { is_win: true, lot_gagne: prizes[i] }, 'W')));
+        reserves.forEach((p, i) => jobs.push(lotUpdRow(p, { is_win: false, lot_gagne: T.dReserve + ' n°' + (i + 1) }, 'R' + (i + 1))));
+        const out = await Promise.all(jobs);
+        if (out.some(r => r.error)) { toast(T.dError, 'error'); window.__lotDirty = true; lotCloseModal(); return; }
+        const result = { round: lotRoundNo(ex.data), drawn_at: new Date().toISOString(), method: 'crypto.getRandomValues · Fisher-Yates', entries: ctx.rows.length, pool: pool.length, unique: unique, winners: winners.map((p, i) => ({ id: p.id, prize: prizes[i] })), reserves: reserves.map(p => ({ id: p.id })) };
+        const nd = Object.assign({}, ex.data, { lottery_result: result });
+        const { error } = await sb.from('roulette_configs').update({ data: nd }).eq('id', cfgId);
+        if (error) { toast(T.dError, 'error'); window.__lotDirty = true; lotCloseModal(); return; }
+        ctx.cfg.data = nd; window.__lotDirty = true;
+        toast(T.dSaved, 'success');
+        lotRenderResult(cfgId);
+        if (typeof fireConfetti === 'function') fireConfetti({ particleCount: 160, spread: 80, origin: { y: 0.5 } });
+    }
+    function lotRenderResult(cfgId) {
+        const ctx = lotDashCtx[cfgId], T = lotT(), E = lotEsc, res = ctx.cfg.data.lottery_result, ov = lotModal();
+        const find = id => ctx.rows.find(r => r.id === id);
+        const card = (w, cls, extra) => { const p = find(w.id) || {}; return '<div class="lot-win-card ' + (cls || '') + '"><div style="flex:1; min-width:0;"><b>' + E(p.nom || '—') + '</b><div style="font-size:12px; opacity:.7;">' + E(p.email || '') + (p.telephone ? ' · ' + E(p.telephone) : '') + '</div></div>' + (w.prize ? '<span class="badge-win">🏆 ' + E(w.prize) + '</span>' : '') + (extra || '') + '</div>'; };
+        const win = (res.winners || []).map(w => card(w, w.forfeit ? 'lot-forfeit' : '')).join('');
+        const rsv = (res.reserves || []).map((w, i) => card(w, '', '<span class="lot-chip">🔁 ' + E(T.dReserve) + ' n°' + (i + 1) + '</span>')).join('');
+        ov.innerHTML = '<div class="lot-modal"><h3 style="margin:0 0 4px;">🏆 ' + E(T.pvWinners) + ' · ' + E(T.dRound) + (res.round || 1) + '</h3><p style="margin:0 0 8px; font-size:12.5px; opacity:.7;">' + E(T.dDone) + ' ' + E(lotFmtDate(res.drawn_at)) + '</p>' + win +
+            (rsv ? '<h4 style="margin:16px 0 0;">' + E(T.pvReserves) + '</h4>' + rsv : '') +
+            '<div style="display:flex; gap:8px; justify-content:flex-end; flex-wrap:wrap; margin-top:16px;"><button class="btn-ghost" onclick="lotPrintReport(\'' + cfgId + '\')">🧾 ' + E(T.dReport) + '</button><button class="btn-ghost" onclick="lotOpenNewRound(\'' + cfgId + '\')">🔁 ' + E(T.dNew) + '</button><button class="btn-black" onclick="lotCloseModal()">' + E(T.dClose) + '</button></div></div>';
+    }
+    function lotOpenNewRound(cfgId) {
+        const ctx = lotDashCtx[cfgId], T = lotT(), E = lotEsc; if (!ctx) return;
+        const d = ctx.cfg.data || {}; if (!d.lottery_result) return;
+        const x = new Date(Date.now() + 7 * 864e5); x.setHours(18, 0, 0, 0);
+        const ov = lotModal();
+        ov.innerHTML = '<div class="lot-modal"><h3 style="margin:0 0 6px;">🔁 ' + E(T.dNew) + ' · ' + E(T.dRound) + lotRoundNo(d) + '</h3><p style="margin:0 0 14px; font-size:12.5px; opacity:.75;">' + E(T.dNewHelp) + '</p>' +
+            '<label class="field-label" for="lot-nr-date">' + E(T.fDate) + '</label><input type="datetime-local" id="lot-nr-date" value="' + lotToInputValue(x.toISOString()) + '" style="margin-bottom:12px;">' +
+            '<label class="lot-check"><input type="checkbox" id="lot-nr-excl" checked><span>' + E(T.dNewExcl) + '</span></label>' +
+            '<div style="display:flex; gap:8px; justify-content:flex-end;"><button class="btn-ghost" onclick="lotRenderResult(\'' + cfgId + '\')">' + E(T.dCancel) + '</button><button class="btn-black" id="lot-nr-go" onclick="lotStartNewRound(\'' + cfgId + '\')">🔁 ' + E(T.dNewGo) + '</button></div></div>';
+    }
+    async function lotStartNewRound(cfgId) {
+        const ctx = lotDashCtx[cfgId], T = lotT(); if (!ctx) return;
+        const v = document.getElementById('lot-nr-date').value, nd8 = v ? new Date(v) : null, excl = document.getElementById('lot-nr-excl').checked;
+        if (!nd8 || isNaN(nd8) || nd8.getTime() < Date.now() + 60000) { toast(T.errDate, 'error'); return; }
+        const go = document.getElementById('lot-nr-go'); if (go) go.disabled = true;
+        const { data: ex, error: exErr } = await sb.from('roulette_configs').select('data').eq('id', cfgId).single();
+        if (exErr || !ex || !ex.data || !ex.data.lottery_result) { toast(T.dError, 'error'); if (go) go.disabled = false; return; }
+        const res = ex.data.lottery_result, round = lotRoundNo(ex.data), jobs = [];
+        ctx.rows.forEach(p => {
+            const rk = lotRankOf(p), tk = (p.extra_fields && p.extra_fields.__ticket) || '', back = { is_win: false, lot_gagne: '🎟️ ' + tk };
+            if (rk === 'W') jobs.push(excl ? lotUpdRow(p, {}, 'PW' + round) : lotUpdRow(p, back, ''));
+            else if (rk.charAt(0) === 'R') jobs.push(lotUpdRow(p, back, ''));
+            else if (rk === 'F') jobs.push(lotUpdRow(p, {}, 'PF' + round));
+            else if (!excl && rk.indexOf('PW') === 0) jobs.push(lotUpdRow(p, back, ''));
+        });
+        const out = await Promise.all(jobs);
+        if (out.some(r => r.error)) { toast(T.dError, 'error'); if (go) go.disabled = false; return; }
+        res.round = res.round || round;
+        const nd = Object.assign({}, ex.data, { lot_draw_at: nd8.toISOString(), lot_round: round + 1, lottery_history: (ex.data.lottery_history || []).concat([res]) });
+        delete nd.lottery_result;
+        const { error } = await sb.from('roulette_configs').update({ data: nd }).eq('id', cfgId);
+        if (error) { toast(T.dError, 'error'); if (go) go.disabled = false; return; }
+        toast(T.dSaved, 'success'); window.__lotDirty = false;
+        lotCloseModal(); if (typeof loadDashboard === 'function') loadDashboard();
+    }
+    async function lotForfeit(cfgId, pid) {
+        const ctx = lotDashCtx[cfgId], T = lotT(); if (!ctx) return;
+        const res = ctx.cfg.data.lottery_result; if (!res) return;
+        const w = (res.winners || []).find(x => x.id === pid && !x.forfeit), next = (res.reserves || [])[0];
+        if (!w) return;
+        if (!next) { toast(T.dNoReserve, 'error'); return; }
+        if (!confirm(T.dReplace + ' ?')) return;
+        const pw = ctx.rows.find(r => r.id === pid), pr = ctx.rows.find(r => r.id === next.id);
+        const r1 = await lotUpdRow(pw, { is_win: false, lot_gagne: T.dForfeit + ' (' + w.prize + ')' }, 'F');
+        const r2 = await lotUpdRow(pr, { is_win: true, lot_gagne: w.prize }, 'W');
+        if (r1.error || r2.error) { toast(T.dError, 'error'); return; }
+        w.forfeit = true; res.winners.push({ id: next.id, prize: w.prize, replaces: pid }); res.reserves = res.reserves.slice(1);
+        const { data: ex } = await sb.from('roulette_configs').select('data').eq('id', cfgId).single();
+        const nd = Object.assign({}, (ex && ex.data) || ctx.cfg.data, { lottery_result: res });
+        await sb.from('roulette_configs').update({ data: nd }).eq('id', cfgId);
+        toast(T.dSaved, 'success'); window.__lotDirty = false;
+        if (typeof loadDashboard === 'function') loadDashboard();
+    }
+    function lotPrintReport(cfgId, idx) {
+        const ctx = lotDashCtx[cfgId], T = lotT(), E = lotEsc; if (!ctx) return;
+        const d = ctx.cfg.data || {}, res = (idx === undefined ? d.lottery_result : (d.lottery_history || [])[idx]); if (!res) return;
+        const roundNo = res.round || (idx === undefined ? lotRoundNo(d) : idx + 1);
+        const find = id => ctx.rows.find(r => r.id === id) || {};
+        const rows = (res.winners || []).map(w => { const p = find(w.id); return '<tr><td>' + E(w.prize) + '</td><td>' + E(p.nom) + '</td><td>' + E(p.email) + '</td><td><code>' + E((p.extra_fields || {}).__ticket || '') + '</code></td><td>' + (w.forfeit ? '❌ ' + E(T.dForfeit) : '') + '</td></tr>'; }).join('');
+        const rrows = (res.reserves || []).map((w, i) => { const p = find(w.id); return '<tr><td>n°' + (i + 1) + '</td><td>' + E(p.nom) + '</td><td>' + E(p.email) + '</td><td><code>' + E((p.extra_fields || {}).__ticket || '') + '</code></td></tr>'; }).join('');
+        const html = '<!doctype html><html lang="' + lotLang() + '" dir="' + (lotLang() === 'ar' ? 'rtl' : 'ltr') + '"><head><meta charset="utf-8"><title>' + E(T.pvTitle) + '</title><style>body{font:14px/1.5 system-ui,sans-serif;margin:36px;color:#111}h1{font-size:22px;margin:0 0 4px}table{border-collapse:collapse;width:100%;margin:8px 0 20px}th,td{border:1px solid #bbb;padding:6px 8px;text-align:start;font-size:13px}th{background:#f3f3f3}.m{color:#555;font-size:13px}.sig{margin-top:50px;display:flex;gap:40px}.sig div{flex:1;border-top:1px solid #111;padding-top:6px;font-size:12px}</style></head><body>' +
+            '<h1>' + E(T.pvTitle) + ' · ' + E(T.dRound) + roundNo + '</h1><div class="m">' + E((d.roulette_name || d.t1 || '')) + ' · ' + E(cfgId) + '</div><p><b>' + E(T.pvOrg) + ' :</b> ______________________________</p>' +
+            '<p><b>' + E(T.fDate) + ' :</b> ' + E(lotFmtDate(res.drawn_at)) + '<br><b>' + E(T.pvMethodLabel) + ' :</b> ' + E(T.pvMethod) + '<br><b>' + E(T.pvEntries) + ' :</b> ' + res.entries + ' — <b>' + E(T.pvPool) + ' :</b> ' + res.pool + '</p>' +
+            '<h3>' + E(T.pvWinners) + '</h3><table><thead><tr><th>' + E(T.pvPrize) + '</th><th>' + E(T.thName) + '</th><th>' + E(T.thEmail) + '</th><th>' + E(T.thTicket) + '</th><th></th></tr></thead><tbody>' + rows + '</tbody></table>' +
+            (rrows ? '<h3>' + E(T.pvReserves) + '</h3><table><thead><tr><th>#</th><th>' + E(T.thName) + '</th><th>' + E(T.thEmail) + '</th><th>' + E(T.thTicket) + '</th></tr></thead><tbody>' + rrows + '</tbody></table>' : '') +
+            '<div class="sig"><div>' + E(T.pvSign) + '</div><div>' + E(T.thDate) + '</div></div><p class="m" style="margin-top:30px;">' + E(T.pvNote) + '</p></body></html>';
+        const w = window.open('', '_blank'); if (!w) return;
+        w.document.open(); w.document.write(html); w.document.close(); w.focus(); setTimeout(() => { try { w.print(); } catch (e) {} }, 400);
+    }
+
+    const GAME_TYPES = ['wheel', 'slot', 'scratch', 'boxes', 'plinko', 'cups', 'lottery'];
+    const GAME_NEEDS_BUTTON = { wheel: true, slot: true, scratch: false, boxes: false, plinko: true, cups: true, lottery: false };
     const GAME_DESIGN_HELP = {
         wheel: 'Marco, luces y colores predeterminados de los premios.',
         slot: 'Color del marco de la máquina y colores de los rodillos.',
@@ -5310,11 +5864,14 @@ if(slider) {
         plinko: { header: '¡Suelta la bola e intenta ganar* muchos regalos!', button: 'SOLTAR LA BOLA' },
         cups: { header: 'Encuentra el vaso ganador e intenta ganar* muchos regalos', button: 'MEZCLAR LOS VASOS' }
     };
+    GAME_DESIGN_HELP.lottery = 'Color del marco y de los botones del boleto.';
+    GAME_DEFAULT_WORDING.lottery = { header: lotT().header, button: lotT().button };
     const KNOWN_DEFAULT_HEADERS = Object.values(GAME_DEFAULT_WORDING).map(w => w.header);
     const KNOWN_DEFAULT_BUTTONS = Object.values(GAME_DEFAULT_WORDING).map(w => w.button);
 
     function setGameType(type) {
         selectedGameType = type;
+        lotOnTypeChange(type);
         GAME_TYPES.forEach(t => document.getElementById('gtcard-' + t).classList.toggle('active', t === type));
         GAME_TYPES.forEach(t => { document.getElementById('pre-block-' + t).style.display = t === type ? 'block' : 'none'; });
         document.getElementById('pre-btn-spin').style.display = GAME_NEEDS_BUTTON[type] ? 'inline-block' : 'none';
@@ -5403,20 +5960,35 @@ if(slider) {
     }
 
     // Habillage visuel de la roue (canvas) : reflet doux sur chaque part, liseré, centre.
-    function cdWedgeSheen(ctx, size) {
+    function cdWedgeSheen(ctx, size, i, arc) {
         const c = size / 2, r = size / 2 * 0.96;
-        const g = ctx.createRadialGradient(c, c, r * 0.1, c, c, r);
-        g.addColorStop(0, 'rgba(0,0,0,.20)');
-        g.addColorStop(0.32, 'rgba(0,0,0,0)');
-        g.addColorStop(0.78, 'rgba(255,255,255,.07)');
-        g.addColorStop(1, 'rgba(255,255,255,.26)');
-        return g;
+        // 1) lumière bombée : halo clair autour du moyeu, rebord brillant puis ombre de profondeur contre le cadre
+        const g = ctx.createRadialGradient(c, c, r * 0.08, c, c, r);
+        g.addColorStop(0, 'rgba(255,255,255,.55)');
+        g.addColorStop(0.28, 'rgba(255,255,255,.16)');
+        g.addColorStop(0.55, 'rgba(255,255,255,0)');
+        g.addColorStop(0.8, 'rgba(0,0,0,.06)');
+        g.addColorStop(0.93, 'rgba(255,255,255,.14)');
+        g.addColorStop(1, 'rgba(0,0,0,.34)');
+        ctx.fillStyle = g; ctx.fill();
+        // 2) facette : bande claire au milieu de la part, bords plus sombres (effet « gemme »)
+        if (typeof i !== 'number' || !arc) return g;
+        const b = (i + 0.5) * arc, rm = r * 0.62, hw = rm * Math.tan(Math.min(arc / 2, 1.2));
+        const tx = -Math.sin(b), ty = Math.cos(b), mx = c + Math.cos(b) * rm, my = c + Math.sin(b) * rm;
+        const f = ctx.createLinearGradient(mx - tx * hw, my - ty * hw, mx + tx * hw, my + ty * hw);
+        f.addColorStop(0, 'rgba(0,0,0,.34)');
+        f.addColorStop(0.46, 'rgba(255,255,255,.12)');
+        f.addColorStop(0.5, 'rgba(255,255,255,.38)');
+        f.addColorStop(0.54, 'rgba(255,255,255,.12)');
+        f.addColorStop(1, 'rgba(0,0,0,.34)');
+        return f;
     }
     function cdWheelFinish(ctx, size, holeRatio) {
         const c = size / 2, r = size / 2 * 0.96;
         ctx.save();
         ctx.beginPath(); ctx.arc(c, c, r, 0, Math.PI * 2);
         ctx.lineWidth = Math.max(1.5, size * 0.012); ctx.strokeStyle = 'rgba(255,255,255,.75)'; ctx.stroke();
+        ctx.beginPath(); ctx.arc(c, c, r + size * 0.006, 0, Math.PI * 2); ctx.lineWidth = Math.max(1.5, size * 0.012); ctx.strokeStyle = 'rgba(60,30,0,.45)'; ctx.stroke();
         ctx.shadowColor = 'rgba(0,0,0,.35)'; ctx.shadowBlur = size * 0.035; ctx.shadowOffsetY = size * 0.008;
         ctx.beginPath(); ctx.fillStyle = 'white'; ctx.arc(c, c, size * holeRatio, 0, Math.PI * 2); ctx.fill();
         ctx.restore();
@@ -6007,7 +6579,7 @@ if(slider) {
         const configId = editingConfigId || generateUID();
         const inputs = Array.from(document.querySelectorAll('.lot-row'));
         const total = inputs.reduce((sum, i) => sum + (parseFloat(i.querySelector('.lp').value) || 0), 0);
-        if (Math.round(total) !== 100) {
+        if (selectedGameType !== 'lottery' && Math.round(total) !== 100) {
             toast("El total de las probabilidades debe ser 100% antes de generar el código QR.", "error");
             btn.innerText = originalText;
             btn.disabled = false;
@@ -6015,8 +6587,12 @@ if(slider) {
             return;
         }
 
+        if (selectedGameType === 'lottery') { const lotErr = lotValidate(); if (lotErr) { toast(lotErr, 'error'); btn.innerText = originalText; btn.disabled = false; return; } }
+
         const configData = {
             game_type: selectedGameType,
+
+            ...lotConfigFields(),
             logo_emoji: getSectorEmoji(),
             lang: document.getElementById('game_lang').value,
             n: inputs.map(i => i.querySelector('.ln').value),
@@ -6037,6 +6613,8 @@ if(slider) {
             t_name: document.getElementById('t_name').value,
             t_email: document.getElementById('t_email').value,
             t_phone: document.getElementById('t_phone').value,
+            t_intro: document.getElementById('t_form_intro').value,
+            t_consent: document.getElementById('t_consent').value,
             t_btn_v: document.getElementById('t_btn_validate').value,
             t_btn_s: document.getElementById('t_btn_spin').value,
             t_thx: document.getElementById('t_thanks').value,
@@ -6063,6 +6641,7 @@ if(slider) {
         };
 
         try {
+            if (editingConfigId) await lotMergeKeep(configData, configId);
             let response;
             if (editingConfigId) {
                 response = await fetch(`${SB_URL}/rest/v1/roulette_configs?id=eq.${configId}`, {
@@ -6423,6 +7002,7 @@ if(slider) {
 
             document.getElementById('game_lang').value = c.lang || 'fr';
             setGameType(c.game_type || 'wheel');
+            lotLoadConfig(c);
             document.getElementById('google_url').value = c.u || '';
             document.getElementById('logo_url').value = c.l || '';
             document.getElementById('t1').value = c.t1 || '';
@@ -6435,6 +7015,8 @@ if(slider) {
             document.getElementById('t_name').value = c.t_name || '';
             document.getElementById('t_email').value = c.t_email || '';
             document.getElementById('t_phone').value = c.t_phone || '';
+            document.getElementById('t_form_intro').value = c.t_intro || (translations[c.lang || 'fr'] || {}).intro || '';
+            document.getElementById('t_consent').value = c.t_consent || (translations[c.lang || 'fr'] || {}).consent || '';
             document.getElementById('t_btn_validate').value = c.t_btn_v || '';
             document.getElementById('t_btn_spin').value = c.t_btn_s || '';
             document.getElementById('t_thanks').value = c.t_thx || '';
@@ -6473,6 +7055,7 @@ if(slider) {
             const n = c.n || [], p = c.p || [], s = c.s || [], bg = c.bg || [], tx = c.tx || [], w = c.w || [];
             n.forEach((label, idx) => addLotRow(label, p[idx], s[idx], bg[idx], tx[idx], w[idx]));
             document.getElementById('lot_count').value = n.length || 6;
+            lotApplyQty(c);
 
             const gradWrap = document.getElementById('gradient-swatches');
             if (gradWrap) gradWrap.innerHTML = '';
@@ -6534,6 +7117,10 @@ if(slider) {
             <div class="input-wrapper">
                 <span class="mobile-label">PREMIO (2 líneas auto)</span>
                 <input type="text" class="ln" value="${n}" oninput="update()">
+            </div>
+            <div class="input-wrapper small lq-wrap">
+                <span class="mobile-label">${lotT().lQty}</span>
+                <input type="number" class="lq" min="1" max="50" value="1" oninput="update()">
             </div>
             <div class="input-wrapper small">
                 <span class="mobile-label">PROB. %</span>
@@ -6682,6 +7269,8 @@ if(slider) {
         document.getElementById('pre-cond').innerText = document.getElementById('t_cond').value;
 
         document.getElementById('pre-t-last').innerText = document.getElementById('t_last_step').value;
+        document.getElementById('pre-form-intro').innerText = document.getElementById('t_form_intro').value;
+        document.getElementById('pre-consent').innerText = document.getElementById('t_consent').value;
         document.getElementById('pre-ph-name').placeholder = document.getElementById('t_name').value;
         document.getElementById('pre-ph-email').placeholder = document.getElementById('t_email').value;
         document.getElementById('pre-ph-phone').placeholder = document.getElementById('t_phone').value;
@@ -6733,7 +7322,7 @@ if(slider) {
 
         if (selectedGameType === 'wheel') {
             draw(ns, ps, ss, bgs, txs);
-            createBulbs('preview-bulbs-container', 8);
+            createBulbs('preview-bulbs-container', 20);
         } else if (selectedGameType === 'slot') {
             refreshSlotPreviewSymbols();
         } else if (selectedGameType === 'scratch') {
@@ -6744,6 +7333,8 @@ if(slider) {
             refreshPlinkoPreview();
         } else if (selectedGameType === 'cups') {
             refreshCupsPreview();
+        } else if (selectedGameType === 'lottery') {
+            lotUpdatePreview();
         }
 
         refreshFormPreviewExtras();
@@ -6811,7 +7402,7 @@ if(slider) {
         filtered.forEach((idx, i) => {
             ctx.beginPath(); ctx.fillStyle = bgs[idx];
             ctx.moveTo(centerX, centerY); ctx.arc(centerX, centerY, radius, i * arc, (i + 1) * arc); ctx.fill();
-            ctx.fillStyle = cdWedgeSheen(ctx, size); ctx.fill();
+            ctx.fillStyle = cdWedgeSheen(ctx, size, i, arc); ctx.fill();
             ctx.lineWidth = Math.max(1.5, size * 0.011);
             ctx.strokeStyle = 'rgba(255,255,255,.55)';
             ctx.stroke();
@@ -6877,6 +7468,7 @@ if(slider) {
         const cfg = lastGeneratedConfigData || {};
         const configId = lastGeneratedConfigId || '……………………';
         const gameTypeLabels = { wheel: 'una ruleta de la fortuna', slot: 'una tragaperras', scratch: 'un boleto rasca y gana', boxes: 'cofres misteriosos', plinko: 'un juego de tipo Plinko', cups: 'un juego de los vasos (cubiletes)' };
+        gameTypeLabels.lottery = lotT().gameDesc;
         const gameTypeLabel = gameTypeLabels[cfg.game_type] || 'un juego interactivo';
         const conditionsText = cfg.tc || "El juego está abierto a cualquier persona física mayor de edad, sin obligación de compra. La participación está estrictamente limitada a una sola tirada por persona. Los premios se ofrecen hasta agotar existencias. Los premios no son canjeables ni reembolsables en efectivo.";
 
@@ -6947,6 +7539,8 @@ if(slider) {
         addTitle('Artículo 10 — Litigios');
         addParagraph("Las presentes bases se rigen por la ley francesa. Cualquier litigio surgido con motivo de este juego-concurso se someterá a los tribunales competentes.");
 
+        if (cfg.game_type === 'lottery') lotRegulationArticle(addTitle, addParagraph, cfg);
+
         pdf.setFontSize(8.5); pdf.setTextColor(150);
         pdf.text('Documento generado automáticamente — revísalo y complétalo antes de su difusión. No constituye asesoramiento jurídico.', margin, 292);
 
@@ -7006,6 +7600,8 @@ if(slider) {
                     <div class="plinko-bins" id="client-plinko-bins"></div>
                 </div>
                 <button id="spin-btn" class="btn-black-c" onclick="spinClient()">${config.t_btn_s || t.spin}</button>`;
+        } else if (gameType === 'lottery') {
+            gameStepHtml = lotClientStepHtml();
         } else if (gameType === 'cups') {
             gameStepHtml = `
                 <div class="cups-row" id="client-cups-row"></div>
@@ -7069,7 +7665,7 @@ if(slider) {
         <div id="step-form" class="client-card" style="${avisEnd ? '' : 'display:none;'}">
             ${logoOrEmojiHtml(config.l, config.logo_emoji || '🎁', '70px', '34px', 'max-width:100px; margin-bottom:25px; object-fit: contain;', '25px')}
             <h3>${config.t_last || t.last}</h3>
-            <p>Completa tus datos para jugar.</p>
+            <p>${String(config.t_intro || t.intro || '').replace(/</g, '&lt;')}</p>
             <input type="text" id="c_nom" placeholder="${config.t_name || t.name}" required>
             <input type="email" id="c_email" placeholder="${config.t_email || t.email}" required>
             <input type="tel" id="c_tel" placeholder="${config.t_phone || t.phone}" required>
@@ -7078,7 +7674,7 @@ if(slider) {
                 <input type="checkbox" id="c_rgpd" style="margin-top:3px; width: 18px; height: 18px;">
                 <span>${t.rgpd}</span>
             </label>
-            <p style="font-size:11px; text-align:left; opacity:.75; margin: 12px 0 0 0; position:relative; z-index:2;">Al validar mi participación, acepto las bases del juego (disponibles en el punto de venta) y el uso de mis datos para informarme si gano.</p>
+            <p style="font-size:11px; text-align:left; opacity:.75; margin: 12px 0 0 0; position:relative; z-index:2; white-space:pre-line;">${String(config.t_consent || t.consent || '').replace(/</g, '&lt;')}</p>
             <button class="btn-black-c" onclick="validateForm()">${config.t_btn_v || t.val}</button>
         </div>
         <div id="step-game" class="client-card" style="display:none;">
@@ -7146,16 +7742,21 @@ if(slider) {
             } else if (gameType === 'plinko') {
                 buildPlinkoBoard('client-plinko-board');
                 buildPlinkoBins('client-plinko-bins', { n: config.n, bg: config.bg });
+            } else if (gameType === 'lottery') {
+                lotClientInit(config, configId, t, lang);
             } else if (gameType === 'cups') {
                 buildCups('client-cups-row');
             } else {
                 drawClientWheel(config);
-                createBulbs('client-bulbs-container', 10);
+                createBulbs('client-bulbs-container', 20);
             }
         }
 
+        if (gameType === 'lottery') lotClientGate(config, configId, t, lang);
+
         window.validateForm = () => {
             if (!document.getElementById('c_nom').value || !document.getElementById('c_email').value) return alert("Indica tu nombre y tu correo electrónico.");
+            if (gameType === 'lottery' && !lotClientPrecheck(config, configId, t, lang)) return;
             showStep('step-game');
         };
 
@@ -7257,7 +7858,7 @@ if(slider) {
         config.n.forEach((n, i) => {
             ctx.beginPath(); ctx.fillStyle = config.bg[i];
             ctx.moveTo(cx, cy); ctx.arc(cx, cy, r, i * arc, (i + 1) * arc); ctx.fill();
-            ctx.fillStyle = cdWedgeSheen(ctx, size); ctx.fill();
+            ctx.fillStyle = cdWedgeSheen(ctx, size, i, arc); ctx.fill();
             ctx.lineWidth = Math.max(1.5, size * 0.011);
             ctx.strokeStyle = 'rgba(255,255,255,.55)';
             ctx.stroke();
@@ -7686,7 +8287,7 @@ document.querySelectorAll('input[type="file"][id$="_file_input"]').forEach(funct
         ctx.clearRect(0, 0, size, size);
         SEGMENTS.forEach(function (sg, i) {
             ctx.beginPath(); ctx.fillStyle = sg.bg; ctx.moveTo(cx, cy); ctx.arc(cx, cy, radius, i * arc, (i + 1) * arc); ctx.fill();
-            if (typeof cdWedgeSheen === 'function') { ctx.fillStyle = cdWedgeSheen(ctx, size); ctx.fill(); }
+            if (typeof cdWedgeSheen === 'function') { ctx.fillStyle = cdWedgeSheen(ctx, size, i, arc); ctx.fill(); }
             ctx.lineWidth = Math.max(1.5, size * 0.011); ctx.strokeStyle = 'rgba(255,255,255,.55)'; ctx.stroke();
             ctx.save(); ctx.translate(cx, cy); ctx.rotate(i * arc + arc / 2);
             ctx.fillStyle = sg.tx; ctx.textAlign = 'left'; ctx.shadowColor = 'rgba(0,0,0,.25)'; ctx.shadowBlur = 2 * k; ctx.shadowOffsetY = 1 * k;
@@ -7700,6 +8301,7 @@ document.querySelectorAll('input[type="file"][id$="_file_input"]').forEach(funct
         });
         if (typeof cdWheelFinish === 'function') cdWheelFinish(ctx, size, 0.125);
     }
+    if (typeof createBulbs === 'function') createBulbs('hero-bulbs', 20);
     drawWheel();
     if (document.fonts && document.fonts.ready) document.fonts.ready.then(drawWheel);
 
