@@ -11,7 +11,7 @@ from google import genai
 from google.genai import types
 
 client = genai.Client(api_key=os.environ.get("GEMINI_API_KEY"))
-MODEL_NAME = "gemini-2.5-flash"
+MODEL_NAME = "gemini-3.5-flash-lite"
 
 BASE_URL = "https://www.spintokeep.com"
 STATE_FILE = Path("generated_state.json")
