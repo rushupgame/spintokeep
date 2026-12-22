@@ -1,0 +1,7 @@
+User-agent: *
+Allow: /
+Disallow: /seo_template.html
+Disallow: /blog_template.html
+Disallow: /test/
+
+Sitemap: https://www.spintokeep.com/sitemap.xml
