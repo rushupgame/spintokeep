@@ -1,5 +1,6 @@
 import os
 import re
+import time
 import json
 import html
 import unicodedata
@@ -212,6 +213,31 @@ class MarketClusterPackage(StandaloneBlogArticle):
     prizes: list[WheelPrize] = Field(min_length=4, max_length=4)
     faqs: list[FAQItem] = Field(min_length=4, max_length=4)
 
+def generate_with_retry(prompt: str, system_instruction: str, schema, temperature: float = 0.55, max_retries: int = 5):
+    """Appelle Gemini avec réessais automatiques en cas de pic de charge (503 / 429)."""
+    for attempt in range(1, max_retries + 1):
+        try:
+            resp = client.models.generate_content(
+                model=MODEL_NAME,
+                contents=prompt,
+                config=types.GenerateContentConfig(
+                    system_instruction=system_instruction,
+                    response_mime_type="application/json",
+                    response_schema=schema,
+                    temperature=temperature,
+                ),
+            )
+            return resp.parsed
+        except Exception as exc:
+            err_str = str(exc)
+            is_retryable = any(code in err_str for code in ("503", "429", "UNAVAILABLE", "RESOURCE_EXHAUSTED", "overloaded"))
+            if is_retryable and attempt < max_retries:
+                wait_sec = 15 * attempt
+                print(f"  [Tentative {attempt}/{max_retries}] Pic de charge Gemini ({err_str[:80]}...). Nouvel essai dans {wait_sec}s...")
+                time.sleep(wait_sec)
+            else:
+                raise
+
 def slugify(text: str) -> str:
     norm = unicodedata.normalize("NFKD", text).encode("ascii", "ignore").decode("ascii")
     return re.sub(r"[^a-z0-9]+", "-", norm.lower()).strip("-")
@@ -346,17 +372,12 @@ def run_phase1_cluster(state: dict, niche_fr: str, today_str: str) -> list[str]:
         2) Un Article de Blog pratique ultra-concret pour ce même métier (astuces terrain, exemples chiffrés, lots adaptés aux marges, collecte d'avis Google & CRM).
         Aucune phrase copiée-collée entre la Landing Page et l'Article.
         """
-        resp = client.models.generate_content(
-            model=MODEL_NAME,
-            contents=prompt,
-            config=types.GenerateContentConfig(
-                system_instruction=mkt["persona"],
-                response_mime_type="application/json",
-                response_schema=MarketClusterPackage,
-                temperature=0.55,
-            ),
+        pkg: MarketClusterPackage = generate_with_retry(
+            prompt=prompt,
+            system_instruction=mkt["persona"],
+            schema=MarketClusterPackage,
+            temperature=0.55,
         )
-        pkg: MarketClusterPackage = resp.parsed
         l_slug = slugify(niche_fr) if lang == "fr" else slugify(pkg.landing_slug)
         b_slug = slugify(pkg.blog_slug)
         if b_slug == l_slug or (mkt["blog_dir"] / b_slug).exists():
@@ -367,6 +388,7 @@ def run_phase1_cluster(state: dict, niche_fr: str, today_str: str) -> list[str]:
         packages[lang] = pkg
         landing_urls[lang] = f"{mkt['landing_url_prefix']}/{l_slug}/"
         blog_urls[lang] = f"{mkt['blog_url_prefix']}/{b_slug}/"
+        time.sleep(2)  # Petite pause entre chaque langue pour lisser les appels API
 
     landing_tpl = Path("seo_template.html").read_text(encoding="utf-8")
     created_urls = []
@@ -508,23 +530,19 @@ def run_phase2_continuous_blogs(state: dict, today_str: str) -> list[str]:
             Rédige un guide de blog inédit, approfondi et actionnable dans la langue '{mkt['html_lang']}'.
             Ne répète aucun de ces sujets déjà traités : {existing_titles[-10:]}.
             """
-            resp = client.models.generate_content(
-                model=MODEL_NAME,
-                contents=prompt,
-                config=types.GenerateContentConfig(
-                    system_instruction=mkt["persona"],
-                    response_mime_type="application/json",
-                    response_schema=StandaloneBlogArticle,
-                    temperature=0.65,
-                ),
+            art: StandaloneBlogArticle = generate_with_retry(
+                prompt=prompt,
+                system_instruction=mkt["persona"],
+                schema=StandaloneBlogArticle,
+                temperature=0.65,
             )
-            art: StandaloneBlogArticle = resp.parsed
             b_slug = slugify(art.blog_slug)
             if (mkt["blog_dir"] / b_slug).exists():
                 b_slug = f"{b_slug}-{state['blog_counter']}"
             art.blog_slug = b_slug
             articles[lang] = art
             blog_urls[lang] = f"{mkt['blog_url_prefix']}/{b_slug}/"
+            time.sleep(2)
 
         record = {}
         for lang, mkt in MARKETS.items():
