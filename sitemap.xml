@@ -1,308 +1,65 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-
-  <!-- URLs existantes -->
-  <url>
-    <loc>https://spintokeep.com/</loc>
-    <changefreq>weekly</changefreq>
-    <priority>1.0</priority>
-  </url>
-
-  <url>
-    <loc>https://spintokeep.com/blog/</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-
-  <url>
-    <loc>https://spintokeep.com/blog/acheter-avis-google-danger.html</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-
-  <url>
-    <loc>https://spintokeep.com/blog/animation-commerciale-boulangerie.html</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-
-  <url>
-    <loc>https://spintokeep.com/blog/attirer-clients-salon-de-coiffure.html</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-
-  <url>
-    <loc>https://spintokeep.com/blog/carte-de-fidelite-digitale-commerce.html</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-
-  <url>
-    <loc>https://spintokeep.com/blog/creer-qr-code-avis-google.html</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-
-  <url>
-    <loc>https://spintokeep.com/blog/effacer-supprimer-avis-google-negatif.html</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-
-  <url>
-    <loc>https://spintokeep.com/blog/etre-premier-sur-google-maps.html</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-
-  <url>
-    <loc>https://spintokeep.com/blog/fideliser-clients-restaurant.html</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-
-  <url>
-    <loc>https://spintokeep.com/blog/idee-animation-commerciale-boutique.html</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-
-  <url>
-    <loc>https://spintokeep.com/blog/logiciel-jeux-concours-commerce-gratuit.html</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-
-  <url>
-    <loc>https://spintokeep.com/blog/plv-qr-code-avis-google.html</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-
-  <url>
-    <loc>https://spintokeep.com/blog/roue-cadeau-avis-google.html</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-
-  <!-- Nouvelles URLs : Fichiers HTML à la racine -->
-  <url>
-    <loc>https://spintokeep.com/benchmark.html</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-
-  <url>
-    <loc>https://spintokeep.com/carte-fidelite.html</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-
-  <url>
-    <loc>https://spintokeep.com/flipper.html</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-
-  <!-- Nouvelles URLs : Dossiers cibles (Métiers) -->
-  <url>
-    <loc>https://spintokeep.com/agence-immobiliere/</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-
-  <url>
-    <loc>https://spintokeep.com/bijouterie/</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-
-  <url>
-    <loc>https://spintokeep.com/boucherie-charcuterie/</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-
-  <url>
-    <loc>https://spintokeep.com/boulangerie/</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-
-  <url>
-    <loc>https://spintokeep.com/boutique-de-bubble-tea/</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-
-  <url>
-    <loc>https://spintokeep.com/cave-a-bieres/</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-
-  <url>
-    <loc>https://spintokeep.com/chocolatier/</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-
-  <url>
-    <loc>https://spintokeep.com/cordonnier-et-cle-minute/</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-
-  <url>
-    <loc>https://spintokeep.com/epicerie-fine/</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-
-  <url>
-    <loc>https://spintokeep.com/fleuriste/</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  
-  <url>
-    <loc>https://spintokeep.com/fromagerie/</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-
-  <url>
-    <loc>https://spintokeep.com/garage-automobile/</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-
-  <url>
-    <loc>https://spintokeep.com/hotel-et-chambre-d-hotes/</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-
-  <url>
-    <loc>https://spintokeep.com/institut-de-beaute/</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-
-  <url>
-    <loc>https://spintokeep.com/kebab-et-restauration-rapide/</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-
-  <url>
-    <loc>https://spintokeep.com/opticien/</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-
-  <url>
-    <loc>https://spintokeep.com/paysagiste/</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-
-  <url>
-    <loc>https://spintokeep.com/pharmacie/</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-
-  <url>
-    <loc>https://spintokeep.com/pizzeria-a-emporter/</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-
-  <url>
-    <loc>https://spintokeep.com/reparation-de-smartphone/</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-
-  <url>
-    <loc>https://spintokeep.com/restaurant/</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  
-  <url>
-    <loc>https://spintokeep.com/salle-de-sport/</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-
-  <url>
-    <loc>https://spintokeep.com/station-de-lavage-auto/</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-
-  <url>
-    <loc>https://spintokeep.com/studio-de-yoga-et-pilates/</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-
-  <!-- Nouvelles URLs : Dossiers de langues -->
-  <url>
-    <loc>https://spintokeep.com/ar/</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  
-  <url>
-    <loc>https://spintokeep.com/bn/</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-
-  <url>
-    <loc>https://spintokeep.com/de/</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  
-  <url>
-    <loc>https://spintokeep.com/en/</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-
-  <url>
-    <loc>https://spintokeep.com/es/</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-
-  <url>
-    <loc>https://spintokeep.com/hi/</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  
-  <url>
-    <loc>https://spintokeep.com/pt/</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-
-  <url>
-    <loc>https://spintokeep.com/ru/</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  
-  <url>
-    <loc>https://spintokeep.com/zh/</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-
+  <url><loc>https://spintokeep.com/</loc><lastmod>2026-12-22</lastmod></url>
+  <url><loc>https://spintokeep.com/blog/</loc><lastmod>2026-12-22</lastmod></url>
+  <url><loc>https://spintokeep.com/blog/acheter-avis-google-danger.html</loc><lastmod>2026-12-22</lastmod></url>
+  <url><loc>https://spintokeep.com/blog/animation-commerciale-boulangerie.html</loc><lastmod>2026-12-22</lastmod></url>
+  <url><loc>https://spintokeep.com/blog/attirer-clients-salon-de-coiffure.html</loc><lastmod>2026-12-22</lastmod></url>
+  <url><loc>https://spintokeep.com/blog/carte-de-fidelite-digitale-commerce.html</loc><lastmod>2026-12-22</lastmod></url>
+  <url><loc>https://spintokeep.com/blog/creer-qr-code-avis-google.html</loc><lastmod>2026-12-22</lastmod></url>
+  <url><loc>https://spintokeep.com/blog/effacer-supprimer-avis-google-negatif.html</loc><lastmod>2026-12-22</lastmod></url>
+  <url><loc>https://spintokeep.com/blog/etre-premier-sur-google-maps.html</loc><lastmod>2026-12-22</lastmod></url>
+  <url><loc>https://spintokeep.com/blog/fideliser-clients-restaurant.html</loc><lastmod>2026-12-22</lastmod></url>
+  <url><loc>https://spintokeep.com/blog/idee-animation-commerciale-boutique.html</loc><lastmod>2026-12-22</lastmod></url>
+  <url><loc>https://spintokeep.com/blog/logiciel-jeux-concours-commerce-gratuit.html</loc><lastmod>2026-12-22</lastmod></url>
+  <url><loc>https://spintokeep.com/blog/plv-qr-code-avis-google.html</loc><lastmod>2026-12-22</lastmod></url>
+  <url><loc>https://spintokeep.com/blog/roue-cadeau-avis-google.html</loc><lastmod>2026-12-22</lastmod></url>
+  <url><loc>https://spintokeep.com/benchmark.html</loc><lastmod>2026-12-22</lastmod></url>
+  <url><loc>https://spintokeep.com/carte-fidelite.html</loc><lastmod>2026-12-22</lastmod></url>
+  <url><loc>https://spintokeep.com/flipper.html</loc><lastmod>2026-12-22</lastmod></url>
+  <url><loc>https://spintokeep.com/agence-immobiliere/</loc><lastmod>2026-12-22</lastmod></url>
+  <url><loc>https://spintokeep.com/bijouterie/</loc><lastmod>2026-12-22</lastmod></url>
+  <url><loc>https://spintokeep.com/boucherie-charcuterie/</loc><lastmod>2026-12-22</lastmod></url>
+  <url><loc>https://spintokeep.com/boulangerie/</loc><lastmod>2026-12-22</lastmod></url>
+  <url><loc>https://spintokeep.com/boutique-de-bubble-tea/</loc><lastmod>2026-12-22</lastmod></url>
+  <url><loc>https://spintokeep.com/cave-a-bieres/</loc><lastmod>2026-12-22</lastmod></url>
+  <url><loc>https://spintokeep.com/chocolatier/</loc><lastmod>2026-12-22</lastmod></url>
+  <url><loc>https://spintokeep.com/cordonnier-et-cle-minute/</loc><lastmod>2026-12-22</lastmod></url>
+  <url><loc>https://spintokeep.com/epicerie-fine/</loc><lastmod>2026-12-22</lastmod></url>
+  <url><loc>https://spintokeep.com/fleuriste/</loc><lastmod>2026-12-22</lastmod></url>
+  <url><loc>https://spintokeep.com/fromagerie/</loc><lastmod>2026-12-22</lastmod></url>
+  <url><loc>https://spintokeep.com/garage-automobile/</loc><lastmod>2026-12-22</lastmod></url>
+  <url><loc>https://spintokeep.com/hotel-et-chambre-d-hotes/</loc><lastmod>2026-12-22</lastmod></url>
+  <url><loc>https://spintokeep.com/institut-de-beaute/</loc><lastmod>2026-12-22</lastmod></url>
+  <url><loc>https://spintokeep.com/kebab-et-restauration-rapide/</loc><lastmod>2026-12-22</lastmod></url>
+  <url><loc>https://spintokeep.com/opticien/</loc><lastmod>2026-12-22</lastmod></url>
+  <url><loc>https://spintokeep.com/paysagiste/</loc><lastmod>2026-12-22</lastmod></url>
+  <url><loc>https://spintokeep.com/pharmacie/</loc><lastmod>2026-12-22</lastmod></url>
+  <url><loc>https://spintokeep.com/pizzeria-a-emporter/</loc><lastmod>2026-12-22</lastmod></url>
+  <url><loc>https://spintokeep.com/reparation-de-smartphone/</loc><lastmod>2026-12-22</lastmod></url>
+  <url><loc>https://spintokeep.com/restaurant/</loc><lastmod>2026-12-22</lastmod></url>
+  <url><loc>https://spintokeep.com/salle-de-sport/</loc><lastmod>2026-12-22</lastmod></url>
+  <url><loc>https://spintokeep.com/station-de-lavage-auto/</loc><lastmod>2026-12-22</lastmod></url>
+  <url><loc>https://spintokeep.com/studio-de-yoga-et-pilates/</loc><lastmod>2026-12-22</lastmod></url>
+  <url><loc>https://spintokeep.com/ar/</loc><lastmod>2026-12-22</lastmod></url>
+  <url><loc>https://spintokeep.com/bn/</loc><lastmod>2026-12-22</lastmod></url>
+  <url><loc>https://spintokeep.com/de/</loc><lastmod>2026-12-22</lastmod></url>
+  <url><loc>https://spintokeep.com/en/</loc><lastmod>2026-12-22</lastmod></url>
+  <url><loc>https://spintokeep.com/es/</loc><lastmod>2026-12-22</lastmod></url>
+  <url><loc>https://spintokeep.com/hi/</loc><lastmod>2026-12-22</lastmod></url>
+  <url><loc>https://spintokeep.com/pt/</loc><lastmod>2026-12-22</lastmod></url>
+  <url><loc>https://spintokeep.com/ru/</loc><lastmod>2026-12-22</lastmod></url>
+  <url><loc>https://spintokeep.com/zh/</loc><lastmod>2026-12-22</lastmod></url>
+  <url><loc>https://www.spintokeep.com/boulangerie/</loc><lastmod>2026-12-22</lastmod></url>
+  <url><loc>https://www.spintokeep.com/blog/booster-fidelite-boulangerie-qr-code/</loc><lastmod>2026-12-22</lastmod></url>
+  <url><loc>https://www.spintokeep.com/pt/segmentos/padaria/</loc><lastmod>2026-12-22</lastmod></url>
+  <url><loc>https://www.spintokeep.com/pt/blog/como-aumentar-vendas-e-avaliacoes-na-padaria/</loc><lastmod>2026-12-22</lastmod></url>
+  <url><loc>https://www.spintokeep.com/en/industries/bakery-qr-code-rewards/</loc><lastmod>2026-12-22</lastmod></url>
+  <url><loc>https://www.spintokeep.com/en/blog/how-to-boost-bakery-google-reviews-and-crm/</loc><lastmod>2026-12-22</lastmod></url>
+  <url><loc>https://www.spintokeep.com/metiers/</loc><lastmod>2026-12-22</lastmod></url>
+  <url><loc>https://www.spintokeep.com/blog/</loc><lastmod>2026-12-22</lastmod></url>
+  <url><loc>https://www.spintokeep.com/pt/segmentos/</loc><lastmod>2026-12-22</lastmod></url>
+  <url><loc>https://www.spintokeep.com/pt/blog/</loc><lastmod>2026-12-22</lastmod></url>
+  <url><loc>https://www.spintokeep.com/en/industries/</loc><lastmod>2026-12-22</lastmod></url>
+  <url><loc>https://www.spintokeep.com/en/blog/</loc><lastmod>2026-12-22</lastmod></url>
 </urlset>
