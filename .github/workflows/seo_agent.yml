@@ -33,4 +33,8 @@ jobs:
           git config user.name "SpinToKeep SEO Bot"
           git config user.email "contact@spintokeep.com"
           git add -A
-          git diff --staged --quiet || (git pull --rebase origin main && git commit -m "feat(seo): generation quotidienne metiers + blog (FR/PT/EN)" && git push origin main)
+          if ! git diff --staged --quiet; then
+            git commit -m "feat(seo): generation quotidienne metiers + blog (FR/PT/EN)"
+            git pull --rebase origin main
+            git push origin main
+          fi
