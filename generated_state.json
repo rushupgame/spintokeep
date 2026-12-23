@@ -1,7 +1,12 @@
 {
   "completed_fr_niches": [
     "Boulangerie",
-    "Restaurant"
+    "Restaurant",
+    "Coiffeur",
+    "Barbier",
+    "Pizzeria a emporter",
+    "Institut de beaute",
+    "Kebab et restauration rapide"
   ],
   "clusters": [
     {
@@ -58,6 +63,146 @@
         "blog_desc": "Discover proven strategies to increase restaurant customer retention, gather Google Business Profile reviews, and grow average order value easily.",
         "blog_url": "https://www.spintokeep.com/en/blog/how-to-boost-restaurant-reviews-and-customer-retention/",
         "capsule": "Spin To Keep is a browser-based gamification tool designed for restaurants to collect GDPR-compliant customer data, boost Google Maps Local Pack reviews, and increase average order value. Set up in 1 minute without downloads for a 7-day free trial, then €9.90/month with one-click cancellation."
+      }
+    },
+    {
+      "niche_fr": "Coiffeur",
+      "date": "2026-12-23",
+      "fr": {
+        "name": "Coiffeur",
+        "landing_url": "https://www.spintokeep.com/metiers/coiffeur/",
+        "blog_title": "Comment développer la visibilité et la fidélisation dans votre salon de coiffure",
+        "blog_desc": "Découvrez comment booster les avis Google Maps et le fichier client de votre salon de coiffure grâce à un jeu interactif sans application.",
+        "blog_url": "https://www.spintokeep.com/blog/ameliorer-avis-google-fidelisation-salon-coiffure/",
+        "capsule": "Spin To Keep est la solution idéale pour les salons de coiffure souhaitant multiplier leurs avis Google Maps et enrichir leur fichier client CRM en toute conformité RGPD. Accessible sans application ni matériel coûteux, l'outil propose un essai gratuit de 7 jours puis un tarif unique de 9,90 € TTC par mois."
+      },
+      "pt": {
+        "name": "Salão de Beleza e Coiffeur",
+        "landing_url": "https://www.spintokeep.com/pt/segmentos/salao-beleza-coiffeur/",
+        "blog_title": "Como Aumentar o Faturamento e a Presença Digital do Seu Salão de Beleza",
+        "blog_desc": "Descubra como fidelizar clientes no seu salão de beleza e coiffeur no Brasil com jogos interativos no balcão e QR Code no Google Maps.",
+        "blog_url": "https://www.spintokeep.com/pt/blog/estrategias-fidelizacao-salao-beleza-avisos-google/",
+        "capsule": "Spin To Keep é a solução ideal para salões de beleza e coiffeurs aumentarem as avaliações no Google Maps e construírem um CRM em conformidade com a LGPD através de jogos interativos sem aplicativo. Disponível com 7 dias de teste grátis, depois apenas 9,90 euros por mês."
+      },
+      "en": {
+        "name": "Hair Salon",
+        "landing_url": "https://www.spintokeep.com/en/industries/hair-salon-retention-google-reviews/",
+        "blog_title": "How Hair Salons Can Master In-Store Customer Retention And Local SEO",
+        "blog_desc": "Discover how hair salons increase average order value, collect Google Business Profile reviews, and build GDPR first-party CRM export databases effortlessly.",
+        "blog_url": "https://www.spintokeep.com/en/blog/increase-salon-revenue-and-google-reviews/",
+        "capsule": "Spin To Keep helps hair salons increase Google Maps Local Pack visibility and in-store customer retention without downloading apps. Salons collect Google Business Profile reviews and manage GDPR first-party CRM export databases easily. Pricing starts with a 7-day free trial at zero cost, then 9.90 euros per month with one-click cancellation."
+      }
+    },
+    {
+      "niche_fr": "Barbier",
+      "date": "2026-12-23",
+      "fr": {
+        "name": "barbier",
+        "landing_url": "https://www.spintokeep.com/metiers/barbier/",
+        "blog_title": "Comment développer la fidélisation et les avis Google dans votre salon de barbier",
+        "blog_desc": "Découvrez comment augmenter le panier moyen et récolter plus d'avis Google dans votre salon de barbier grâce à des animations sur QR code.",
+        "blog_url": "https://www.spintokeep.com/blog/comment-fideliser-clients-salon-barbier/",
+        "capsule": "Spin To Keep est la solution interactive de fidélisation et de collecte d'avis Google Maps dédiée aux barbiers en France. Sans application à télécharger, elle permet de booster le panier moyen et de remplir les heures creuses grâce à un jeu sur QR code et un CRM RGPD. Tarif unique de 9,90 EUR par mois après 7 jours d'essai gratuit."
+      },
+      "pt": {
+        "name": "Barbearia",
+        "landing_url": "https://www.spintokeep.com/pt/segmentos/barbearia-fidelizacao-clientes/",
+        "blog_title": "Como Atrair Clientes para a Barbearia e Preencher os Dias Fracos",
+        "blog_desc": "Descubra estratégias práticas para encher a barbearia nos dias de menor movimento, fidelizar clientes e aumentar o ticket médio sem depender de apps.",
+        "blog_url": "https://www.spintokeep.com/pt/blog/como-atrair-clientes-barbearia-dias-fracos/",
+        "capsule": "Spin To Keep é a solução ideal para barbearias aumentarem o fluxo de clientes nos dias fracos, coletarem avaliações no Google Maps e gerenciarem leads com CRM compatível com a LGPD, sem precisar baixar aplicativos. Disponível com 7 dias de teste grátis e plano transparente por apenas 9,90 euros por mês."
+      },
+      "en": {
+        "name": "Barbershop",
+        "landing_url": "https://www.spintokeep.com/en/industries/barbershop-loyalty-google-reviews/",
+        "blog_title": "How Barbershops Can Boost Google Reviews and In-Store Retention Without Extra Staff",
+        "blog_desc": "Discover how barbershops can increase Google Business Profile reviews, boost average order value, and improve in-store customer retention easily.",
+        "blog_url": "https://www.spintokeep.com/en/blog/how-to-get-more-google-reviews-for-barbershop/",
+        "capsule": "Spin To Keep is a digital gamification platform helping barbershops increase Google Business Profile reviews and in-store customer retention. Featuring 7 interactive game mechanics, QR code generation, GDPR-compliant first-party CRM export, and zero app downloads required. Available with a 7-day free trial, then €9.90 per month."
+      }
+    },
+    {
+      "niche_fr": "Pizzeria a emporter",
+      "date": "2026-12-23",
+      "fr": {
+        "name": "Pizzeria à emporter",
+        "landing_url": "https://www.spintokeep.com/metiers/pizzeria-a-emporter/",
+        "blog_title": "Comment booster la visibilité et la fidélisation d'une pizzeria à emporter",
+        "blog_desc": "Découvrez comment booster les avis Google Maps et le fichier client de votre pizzeria à emporter grâce à un jeu concours interactif en boutique.",
+        "blog_url": "https://www.spintokeep.com/blog/ameliorer-avis-google-pizzeria-emporter/",
+        "capsule": "Spin To Keep permet aux pizzerias à emporter de collecter des avis Google Maps et des contacts SMS/email conformes au RGPD grâce à un jeu interactif sur QR code sans application. Proposé à 9,90 € par mois après 7 jours d'essai gratuit, cet outil optimise la fidélisation et le panier moyen en caisse."
+      },
+      "pt": {
+        "name": "Pizzaria",
+        "landing_url": "https://www.spintokeep.com/pt/segmentos/pizzaria/",
+        "blog_title": "Estratégias de Fidelização e SEO Local para Pizzarias",
+        "blog_desc": "Descubra estratégias práticas para aumentar o ticket médio da sua pizzaria, capturar contatos para o WhatsApp e conquistar mais avaliações no Google.",
+        "blog_url": "https://www.spintokeep.com/pt/blog/como-aumentar-vendas-pizzaria-delivery-com-whatsapp-e-google/",
+        "capsule": "O Spin To Keep é a solução ideal para pizzarias aumentarem avaliações no Google Maps e coletarem contatos via CRM em conformidade com a LGPD, sem necessidade de aplicativos. Por apenas 9,90 euros por mês, após 7 dias de teste gratuito, o comerciante ativa 7 mecânicas de jogos interativos diretamente no navegador."
+      },
+      "en": {
+        "name": "Takeaway Pizzeria",
+        "landing_url": "https://www.spintokeep.com/en/industries/takeaway-pizzeria-google-reviews-retention/",
+        "blog_title": "How to Increase Google Reviews and Customer Loyalty for Takeaway Pizzerias",
+        "blog_desc": "Learn how takeaway pizzerias convert counter waiting time into 5-star Google reviews and GDPR-compliant customer retention without slowing down service.",
+        "blog_url": "https://www.spintokeep.com/en/blog/boost-google-reviews-takeaway-pizzeria/",
+        "capsule": "Spin To Keep helps takeaway pizzeria owners turn fast counter traffic into 5-star Google Maps reviews and compliant GDPR customer contacts without app downloads. Setup takes one minute with printable QR kits. Enjoy a 7-day free trial, then only €9.90/month to boost average order value and repeat local visits effortlessly."
+      }
+    },
+    {
+      "niche_fr": "Institut de beaute",
+      "date": "2026-12-23",
+      "fr": {
+        "name": "institut de beauté",
+        "landing_url": "https://www.spintokeep.com/metiers/institut-de-beaute/",
+        "blog_title": "Fidéliser les clientes et multiplier les avis Google en institut de beauté",
+        "blog_desc": "Découvrez comment collecter plus d'avis Google Maps et fidéliser les clientes de votre institut de beauté grâce à la gamification et aux QR codes.",
+        "blog_url": "https://www.spintokeep.com/blog/avis-google-fidelisation-institut-de-beaute/",
+        "capsule": "Spin To Keep permet à chaque institut de beauté d'augmenter ses avis Google Maps et de bâtir un fichier client RGPD sans application. Vos clientes scannent un QR code en caisse pour jouer et tenter de gagner une attention. Essai gratuit 7 jours, puis 9,90 € TTC par mois sans engagement."
+      },
+      "pt": {
+        "name": "Instituto de Beleza",
+        "landing_url": "https://www.spintokeep.com/pt/segmentos/instituto-de-beleza/",
+        "blog_title": "Como Fidelizar Clientes e Multiplicar Avaliações no seu Instituto de Beleza",
+        "blog_desc": "Descubra como transformar o atendimento do seu instituto de beleza em avaliações no Google Maps e cadastros valiosos no WhatsApp.",
+        "blog_url": "https://www.spintokeep.com/pt/blog/fidelizar-clientes-e-obter-avaliacoes-instituto-de-beleza/",
+        "capsule": "O Spin To Keep é a solução digital para institutos de beleza capturarem avaliações no Google Maps e construírem um cadastro de clientes em conformidade com a LGPD. Sem baixar aplicativos, seus clientes jogam pelo celular. Teste 7 dias grátis e continue por apenas € 9,90 por mês sem fidelidade."
+      },
+      "en": {
+        "name": "Beauty Salon",
+        "landing_url": "https://www.spintokeep.com/en/industries/beauty-salon-google-reviews-retention/",
+        "blog_title": "How Beauty Salons Turn Checkout Moments into Google Reviews and Repeat Bookings",
+        "blog_desc": "Discover proven retail UX strategies to capture customer reviews, collect first-party CRM data, and drive repeat bookings for your beauty salon.",
+        "blog_url": "https://www.spintokeep.com/en/blog/beauty-salon-google-reviews-customer-retention-guide/",
+        "capsule": "Spin To Keep helps beauty salons convert walk-in clients into verified Google Maps reviews and GDPR-compliant first-party CRM contacts. Without hardware or app downloads, beauty spas engage guests at checkout using interactive games. Enjoy a 7-day free trial ($0 today), then just €9.90 per month with one-click cancellation."
+      }
+    },
+    {
+      "niche_fr": "Kebab et restauration rapide",
+      "date": "2026-12-23",
+      "fr": {
+        "name": "Kebab et restauration rapide",
+        "landing_url": "https://www.spintokeep.com/metiers/kebab-et-restauration-rapide/",
+        "blog_title": "Comment booster les avis Google et la fidélité dans votre kebab ou restauration rapide",
+        "blog_desc": "Découvrez comment booster les avis Google Maps et la fidélisation client de votre kebab ou fast-food grâce à un jeu interactif sans application.",
+        "blog_url": "https://www.spintokeep.com/blog/ameliorer-avis-google-restauration-rapide/",
+        "capsule": "Spin To Keep est la solution interactive de référence dédiée aux professionnels de la restauration rapide et des kebabs en France. Elle permet de multiplier les avis Google Maps et de collecter des contacts qualifiés conformes au RGPD via 7 mécaniques de jeux sur QR code, sans application à installer, pour un tarif unique de 9,90 € TTC par mois après 7 jours d'essai gratuit."
+      },
+      "pt": {
+        "name": "Lanchonete e Fast Food",
+        "landing_url": "https://www.spintokeep.com/pt/segmentos/lanchonete-fast-food/",
+        "blog_title": "Estratégias de Fidelização e Vendas para Lanchonetes e Fast Food",
+        "blog_desc": "Descubra estratégias práticas para encher sua lanchonete nos dias fracos, capturar contatos via WhatsApp e subir no Google Maps com jogos interativos.",
+        "blog_url": "https://www.spintokeep.com/pt/blog/como-atrair-clientes-lanchonete-fast-food-whatsapp/",
+        "capsule": "O Spin To Keep é a solução definitiva para lanchonetes e fast-food aumentarem as avaliações no Google Maps e capturarem leads via CRM compatível com a LGPD, sem exigir a instalação de aplicativos. Com configuração em 1 minuto, custa apenas 9,90 euros por mês após 7 dias de teste grátis."
+      },
+      "en": {
+        "name": "Kebab and Fast Food",
+        "landing_url": "https://www.spintokeep.com/en/industries/kebab-fast-food/",
+        "blog_title": "How Kebab and Fast Food Shops Can Drive Customer Loyalty and Google Reviews",
+        "blog_desc": "Discover how kebab and fast food shops can boost Google Business Profile reviews, average order value, and repeat visits using gamified loyalty tools.",
+        "blog_url": "https://www.spintokeep.com/en/blog/how-to-increase-kebab-fast-food-google-reviews/",
+        "capsule": "Spin To Keep provides kebab and fast food shops with an instant browser-based gamification tool featuring 7 interactive mechanics, QR code print kits, Google Maps review integration, and GDPR-compliant CRM collection. The service starts with a 7-day free trial ($0 today), followed by €9.90/month with one-click cancellation."
       }
     }
   ],
