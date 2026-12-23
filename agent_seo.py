@@ -4,7 +4,9 @@ import sys
 import time
 import json
 import html
+import shutil
 import random
+import subprocess
 import urllib.parse
 import urllib.request
 import unicodedata
@@ -31,10 +33,30 @@ STATE_FILE = Path("generated_state.json")
 SITEMAP_FILE = Path("sitemap.xml")
 LLMS_FILE = Path("llms.txt")
 LLMS_FULL_FILE = Path("llms-full.txt")
+SMART_404_FILE = Path("404.html")
 INDEXNOW_KEY = "spintokeep2026indexnowkey"
 INDEXNOW_KEY_FILE = Path(f"{INDEXNOW_KEY}.txt")
 TMP_INDEXNOW_QUEUE = Path("/tmp/spintokeep_indexnow_urls.json")
 TMP_CHECKPOINT = Path("/tmp/spintokeep_cluster_checkpoint.json")
+
+# Dossiers de langues et dossiers système strictement protégés à la racine
+PROTECTED_LANG_DIRS = {
+    "ar", "bn", "de", "en", "es", "fr", "hi", "it", "ja", "ko",
+    "nl", "pl", "pt", "pt-br", "ru", "tr", "uk", "vi", "zh",
+}
+PROTECTED_SYSTEM_DIRS = {
+    "metiers", "blog", "test", "tests", "assets", "static", "images",
+    "img", "css", "js", "fonts", "media", "legal", "app", "api",
+    "admin", "dashboard", "configurateur", "scripts",
+}
+SITEMAP_EXCLUDED_ROOT_FILES = {
+    "seo_template.html",
+    "blog_template.html",
+    "404.html",
+    "benchmark.html",
+    "flipper.html",
+}
+SITEMAP_EXCLUDED_DIRS = {"test", "tests", "tmp", "node_modules", "scripts"}
 
 _GENAI_CLIENT = None
 
@@ -69,7 +91,70 @@ NICHES_FR = [
     "Laboratoire d analyses", "Centre d imagerie medicale",
 ]
 
-# 12 angles éditoriaux haute intention SEO & GEO pour dominer la longue traîne en Phase 2
+# Libellés français accentués propres pour afficher immédiatement toutes les pages migrées dans /metiers/
+PRETTY_FR_LABELS = {
+    "boulangerie": "Boulangerie",
+    "restaurant": "Restaurant",
+    "coiffeur": "Coiffeur",
+    "barbier": "Barbier",
+    "pizzeria-a-emporter": "Pizzeria à emporter",
+    "institut-de-beaute": "Institut de beauté",
+    "bar-a-ongles": "Bar à ongles",
+    "kebab-et-restauration-rapide": "Kebab et restauration rapide",
+    "salle-de-sport": "Salle de sport",
+    "garage-automobile": "Garage automobile",
+    "fleuriste": "Fleuriste",
+    "boutique-de-bubble-tea": "Boutique de Bubble Tea",
+    "salon-de-tatouage-et-piercing": "Salon de tatouage et piercing",
+    "centre-d-epilation-laser": "Centre d'épilation laser",
+    "caviste": "Caviste",
+    "magasin-de-cbd": "Magasin de CBD",
+    "boutique-de-cigarette-electronique": "Boutique de cigarette électronique",
+    "opticien": "Opticien",
+    "hotel-et-chambre-d-hotes": "Hôtel et chambre d'hôtes",
+    "bijouterie": "Bijouterie",
+    "agence-immobiliere": "Agence immobilière",
+    "toiletteur-canin": "Toiletteur canin",
+    "station-de-lavage-auto": "Station de lavage auto",
+    "specialiste-pneu": "Spécialiste pneu",
+    "centre-pare-brise": "Centre pare-brise",
+    "reparation-de-smartphone": "Réparation de smartphone",
+    "escape-game": "Escape game",
+    "bowling": "Bowling",
+    "laser-game": "Laser game",
+    "trampoline-park": "Trampoline park",
+    "fromagerie": "Fromagerie",
+    "boucherie-charcuterie": "Boucherie - Charcuterie",
+    "chocolatier": "Chocolatier",
+    "primeur": "Primeur",
+    "epicerie-fine": "Épicerie fine",
+    "cave-a-bieres": "Cave à bières",
+    "spa-et-thalasso": "Spa et Thalasso",
+    "studio-de-yoga-et-pilates": "Studio de yoga et pilates",
+    "karting-indoor": "Karting indoor",
+    "camping": "Camping",
+    "auto-ecole": "Auto-école",
+    "animalerie": "Animalerie",
+    "laverie-automatique": "Laverie automatique",
+    "cordonnier-et-cle-minute": "Cordonnier et clé minute",
+    "cuisiniste": "Cuisiniste",
+    "pisciniste": "Pisciniste",
+    "magasin-de-meubles": "Magasin de meubles",
+    "paysagiste": "Paysagiste",
+    "installateur-de-climatisation": "Installateur de climatisation",
+    "constructeur-de-maisons": "Constructeur de maisons",
+    "concessionnaire-moto": "Concessionnaire moto",
+    "centre-de-controle-technique": "Centre de contrôle technique",
+    "centre-de-cryotherapie": "Centre de cryothérapie",
+    "pharmacie": "Pharmacie",
+    "centre-dentaire": "Centre dentaire",
+    "osteopathe": "Ostéopathe",
+    "kinesitherapeute": "Kinésithérapeute",
+    "clinique-veterinaire": "Clinique vétérinaire",
+    "laboratoire-d-analyses": "Laboratoire d'analyses",
+    "centre-d-imagerie-medicale": "Centre d'imagerie médicale",
+}
+
 BLOG_ANGLES = [
     "7 idées de lots à moins de 1 € de coût matière et haute valeur perçue pour faire revenir le client sous 30 jours",
     "Où placer le QR code en point de vente (comptoir, miroir, table, sac à emporter, vitrine) pour maximiser le taux de scan",
@@ -97,6 +182,7 @@ FAITS PRODUIT SPIN TO KEEP OBLIGATOIRES (ZÉRO INVENTION HORS DE CETTE LISTE) :
 - Tarif unique transparent : 7 jours d'essai gratuit (0 € à l'inscription), puis 9,90 € TTC/mois sans engagement, résiliable en 1 clic.
 """
 
+# Architecture propre v5 : FR rangé dans /metiers/<slug>/ (symétrique à /pt/segmentos/ et /en/industries/)
 MARKETS = {
     "fr": {
         "html_lang": "fr",
@@ -104,9 +190,9 @@ MARKETS = {
         "og_locale": "fr_FR",
         "short_label": "FR",
         "home_url": f"{BASE_URL}/",
-        "cta_base": BASE_URL,
-        "landing_base_dir": Path("."),
-        "landing_url_prefix": BASE_URL,
+        "cta_base": f"{BASE_URL}/",
+        "landing_base_dir": Path("metiers"),
+        "landing_url_prefix": f"{BASE_URL}/metiers",
         "sectors_index_dir": Path("metiers"),
         "sectors_index_url": f"{BASE_URL}/metiers/",
         "sectors_hub_desc": "Découvrez nos solutions de jeux concours par QR code (roue de la fortune, grattage, bandit manchot) adaptées à chaque commerce pour booster vos avis Google Maps et votre fichier client CRM.",
@@ -173,8 +259,8 @@ MARKETS = {
         "hreflang": "pt-BR",
         "og_locale": "pt_BR",
         "short_label": "PT-BR",
-        "home_url": f"{BASE_URL}/pt",
-        "cta_base": f"{BASE_URL}/pt",
+        "home_url": f"{BASE_URL}/pt/",
+        "cta_base": f"{BASE_URL}/pt/",
         "landing_base_dir": Path("pt/segmentos"),
         "landing_url_prefix": f"{BASE_URL}/pt/segmentos",
         "sectors_index_dir": Path("pt/segmentos"),
@@ -244,8 +330,8 @@ MARKETS = {
         "hreflang": "en",
         "og_locale": "en_US",
         "short_label": "EN",
-        "home_url": f"{BASE_URL}/en",
-        "cta_base": f"{BASE_URL}/en",
+        "home_url": f"{BASE_URL}/en/",
+        "cta_base": f"{BASE_URL}/en/",
         "landing_base_dir": Path("en/industries"),
         "landing_url_prefix": f"{BASE_URL}/en/industries",
         "sectors_index_dir": Path("en/industries"),
@@ -404,7 +490,27 @@ class MarketClusterPackage(StandaloneBlogArticle):
     faqs: list[FAQItem] = Field(min_length=4, max_length=4)
 
 
+def is_lang_dir_name(name: str) -> bool:
+    low = name.lower()
+    return low in PROTECTED_LANG_DIRS or bool(re.match(r"^[a-z]{2}(-[a-z]{2,4})?$", low))
+
+
+def is_protected_core_file(path: Path) -> bool:
+    """Verrou absolu : interdit toute modification de /index.html et des /<lang>/index.html (/es, /pt, /en, /de, etc.)."""
+    try:
+        rel_parts = path.resolve().relative_to(Path.cwd().resolve()).parts
+    except ValueError:
+        return False
+    if rel_parts == ("index.html",):
+        return True
+    if len(rel_parts) == 2 and rel_parts[1].lower() == "index.html" and is_lang_dir_name(rel_parts[0]):
+        return True
+    return False
+
+
 def atomic_write(path: Path, content: str):
+    if is_protected_core_file(path):
+        raise RuntimeError(f"Sécurité activée : refus de modifier le fichier principal protégé {path}")
     path.parent.mkdir(parents=True, exist_ok=True)
     tmp = path.with_suffix(path.suffix + ".tmp")
     tmp.write_text(content, encoding="utf-8")
@@ -448,7 +554,6 @@ def generate_resilient(prompt: str, system_instruction: str, schema, temperature
 
 
 def sanitize_heading(heading: str, lang: str, niche_name: str) -> str:
-    """Filet de sécurité contre les mots découpés en syllabes type BO-UN-GLEZ."""
     clean = re.sub(r"\s+", " ", str(heading)).strip()
     allowed_compounds = {
         "porte-a-porte", "porte-à-porte", "bouche-a-oreille", "bouche-à-oreille",
@@ -587,9 +692,8 @@ def build_lang_switcher(urls_by_lang: dict[str, str], active_lang: str) -> str:
 
 
 def build_cta_url(mkt: dict, campaign_slug: str) -> str:
-    base = mkt["cta_base"].rstrip("/")
-    prefix = f"{base}/" if base == BASE_URL else base
-    return f"{prefix}?utm_source=seo&utm_medium=organic&utm_campaign={campaign_slug}#configurateur"
+    base = mkt["cta_base"].rstrip("/") + "/"
+    return f"{base}?utm_source=seo&utm_medium=organic&utm_campaign={campaign_slug}#configurateur"
 
 
 def safe_json_ld(data: dict) -> str:
@@ -607,6 +711,348 @@ def org_schema_node() -> dict:
     }
 
 
+# ============================================================================
+# MIGRATION & RANGEMENT AUTOMATIQUE DE L'ARBORESCENCE RACINE -> /metiers/<slug>/
+# ============================================================================
+def rewrite_root_metier_urls(html_text: str, all_slugs: set[str]) -> str:
+    if not all_slugs:
+        return html_text
+    sorted_slugs = sorted(all_slugs, key=len, reverse=True)
+    slug_alt = "|".join(re.escape(s) for s in sorted_slugs)
+    # 1) URLs absolues https://(www.)spintokeep.com/<slug> -> https://www.spintokeep.com/metiers/<slug>/
+    updated = re.sub(
+        rf'https?://(?:www\.)?spintokeep\.com/({slug_alt})(/?)(?=["\'\s<>#?]|$)',
+        rf"{BASE_URL}/metiers/\1/",
+        html_text,
+    )
+    # 2) Liens relatifs racine href="/<slug>" -> href="/metiers/<slug>/"
+    updated = re.sub(
+        rf'(href=["\'])/({slug_alt})(/?)(?=["\'#?])',
+        r"\1/metiers/\2/",
+        updated,
+    )
+    return updated
+
+
+def migrate_root_niches_to_metiers(state: dict) -> tuple[set[str], list[str]]:
+    """
+    Déplace automatiquement tous les dossiers métiers français encombrant la racine vers /metiers/<slug>/
+    sans jamais toucher à /, /ar/, /bn/, /de/, /en/, /es/, /hi/, /pt/, /ru/, /zh/ ni aux fichiers principaux.
+    """
+    known_niche_slugs = {slugify(n) for n in NICHES_FR}
+    metiers_dir = Path("metiers")
+    metiers_dir.mkdir(parents=True, exist_ok=True)
+
+    root_niche_dirs: list[Path] = []
+    for entry in sorted(Path(".").iterdir()):
+        if not entry.is_dir():
+            continue
+        name = entry.name
+        low = name.lower()
+        if name.startswith(".") or low in PROTECTED_SYSTEM_DIRS or is_lang_dir_name(low):
+            continue
+        idx_file = entry / "index.html"
+        if not idx_file.exists():
+            continue
+        has_subdirs = any(child.is_dir() for child in entry.iterdir())
+        if low in known_niche_slugs:
+            root_niche_dirs.append(entry)
+        elif not has_subdirs:
+            sample = idx_file.read_text(encoding="utf-8", errors="ignore")[:8000].lower()
+            if "spintokeep" in sample or "spin to keep" in sample:
+                root_niche_dirs.append(entry)
+
+    existing_metiers_slugs = {
+        d.name.lower() for d in metiers_dir.iterdir() if d.is_dir() and (d / "index.html").exists()
+    }
+    all_metiers_slugs = known_niche_slugs | existing_metiers_slugs | {d.name.lower() for d in root_niche_dirs}
+    migrated_urls: list[str] = []
+
+    for src_dir in root_niche_dirs:
+        slug = src_dir.name.lower()
+        dest_dir = metiers_dir / slug
+        dest_dir.mkdir(parents=True, exist_ok=True)
+        src_index = src_dir / "index.html"
+        raw_html = src_index.read_text(encoding="utf-8", errors="ignore")
+
+        # Correction des chemins parents "../" (car la page passe de /<slug>/ à /metiers/<slug>/)
+        fixed_html = re.sub(r'(href=["\'])\.\./index\.html(["\'#?])', r"\1/\2", raw_html)
+        fixed_html = re.sub(r'((?:href|src|action)=["\'])\.\./', r"\1/", fixed_html)
+        fixed_html = rewrite_root_metier_urls(fixed_html, all_metiers_slugs)
+
+        canonical_target = f"{BASE_URL}/metiers/{slug}/"
+        if re.search(r'<link[^>]+rel=["\']canonical["\']', fixed_html, flags=re.IGNORECASE):
+            fixed_html = re.sub(
+                r'(<link[^>]+rel=["\']canonical["\'][^>]+href=["\'])[^"\']+(["\'])',
+                rf"\g<1>{canonical_target}\2",
+                fixed_html,
+                flags=re.IGNORECASE,
+            )
+        elif "</head>" in fixed_html:
+            fixed_html = fixed_html.replace(
+                "</head>", f'    <link rel="canonical" href="{canonical_target}">\n</head>', 1
+            )
+
+        atomic_write(dest_dir / "index.html", fixed_html)
+
+        # Déplacement d'éventuels fichiers annexes présents dans l'ancien dossier
+        for extra in src_dir.iterdir():
+            if extra.name != "index.html" and extra.is_file():
+                shutil.copy2(extra, dest_dir / extra.name)
+
+        shutil.rmtree(src_dir)
+        migrated_urls.append(canonical_target)
+        print(f"  [Migration Arbo] /{src_dir.name}/ -> /metiers/{slug}/")
+
+    # Mise à jour de generated_state.json si d'anciens clusters FR pointaient encore à la racine
+    state_changed = False
+    for c in state.get("clusters", []):
+        fr_info = c.get("fr")
+        if fr_info and "landing_url" in fr_info:
+            new_lp = rewrite_root_metier_urls(fr_info["landing_url"], all_metiers_slugs)
+            if new_lp != fr_info["landing_url"]:
+                fr_info["landing_url"] = new_lp
+                state_changed = True
+    if state_changed:
+        atomic_write(STATE_FILE, json.dumps(state, indent=2, ensure_ascii=False))
+
+    # Mise à jour des liens croisés / hreflang uniquement dans les sous-dossiers SEO (jamais les pages d'accueil)
+    seo_subdirs = [
+        Path("metiers"), Path("blog"),
+        Path("pt/segmentos"), Path("pt/blog"),
+        Path("en/industries"), Path("en/blog"),
+    ]
+    for sdir in seo_subdirs:
+        if not sdir.exists():
+            continue
+        for html_file in sdir.glob("*/index.html"):
+            txt = html_file.read_text(encoding="utf-8", errors="ignore")
+            updated_txt = rewrite_root_metier_urls(txt, all_metiers_slugs)
+            if updated_txt != txt:
+                atomic_write(html_file, updated_txt)
+
+    return all_metiers_slugs, migrated_urls
+
+
+def update_smart_404_redirector(all_metiers_slugs: set[str]):
+    """Crée/met à jour 404.html pour rediriger instantanément /<ancien-metier>/ vers /metiers/<ancien-metier>/."""
+    slugs_json = json.dumps(sorted(all_metiers_slugs), ensure_ascii=False)
+    html_404 = f"""<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, follow">
+<title>Redirection / Page introuvable | Spin To Keep</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🎰</text></svg>">
+<script>
+(function() {{
+    var METIERS = new Set({slugs_json});
+    var cleanPath = window.location.pathname.replace(/^\\/+|\\/+$/g, '').toLowerCase();
+    if (cleanPath && METIERS.has(cleanPath)) {{
+        window.location.replace('/metiers/' + cleanPath + '/' + window.location.search + window.location.hash);
+    }}
+}})();
+</script>
+<link href="https://fonts.googleapis.com/css2?family=Londrina+Solid:wght@900&family=Outfit:wght@500;700;800&display=swap" rel="stylesheet">
+<style>
+body {{ margin:0; font-family:'Outfit',system-ui,sans-serif; background:#F7F6FC; color:#2B2D2F; display:grid; place-items:center; min-height:100vh; padding:1.5rem; }}
+.box {{ max-width:560px; background:#fff; border:4px solid #2B2D2F; border-radius:28px; box-shadow:8px 8px 0 #2B2D2F; padding:2.2rem; text-align:center; }}
+h1 {{ font-family:'Londrina Solid',Impact,sans-serif; font-size:2.6rem; text-transform:uppercase; margin:0 0 .8rem; }}
+.btns {{ display:flex; flex-wrap:wrap; gap:.8rem; justify-content:center; margin-top:1.4rem; }}
+a.btn {{ background:#F8E4A3; color:#2B2D2F; font-weight:800; text-decoration:none; padding:12px 20px; border:2.5px solid #2B2D2F; border-radius:16px; box-shadow:4px 4px 0 #2B2D2F; }}
+a.btn.alt {{ background:#E7E1FD; }}
+</style>
+</head>
+<body>
+<div class="box">
+    <h1>🎰 Page déplacée ou introuvable</h1>
+    <p>Retrouvez nos solutions de jeux concours QR code par secteur d'activité ou retournez à l'accueil Spin To Keep.</p>
+    <div class="btns">
+        <a class="btn" href="/">Accueil Spin To Keep</a>
+        <a class="btn alt" href="/metiers/">Tous les métiers</a>
+    </div>
+</div>
+</body>
+</html>
+"""
+    atomic_write(SMART_404_FILE, html_404)
+
+
+def collect_all_fr_metiers_links(state: dict) -> list[tuple[str, str]]:
+    """Liste dans le Hub /metiers/ aussi bien les pages v4/v5 que les anciennes pages migrées."""
+    links: list[tuple[str, str]] = []
+    seen_urls: set[str] = set()
+
+    # 1) Pages anciennes présentes sur le disque (affichées en premier dans la liste interne, donc après les récentes une fois inversées)
+    metiers_dir = Path("metiers")
+    cluster_urls = {c["fr"]["landing_url"] for c in state["clusters"] if "fr" in c}
+    if metiers_dir.exists():
+        for sub in sorted(metiers_dir.iterdir(), reverse=True):
+            if not sub.is_dir() or not (sub / "index.html").exists():
+                continue
+            slug = sub.name.lower()
+            url = f"{BASE_URL}/metiers/{slug}/"
+            if url in cluster_urls or url in seen_urls:
+                continue
+            label = PRETTY_FR_LABELS.get(slug)
+            if not label:
+                html_head = (sub / "index.html").read_text(encoding="utf-8", errors="ignore")[:4000]
+                m_h1 = re.search(r"<h1[^>]*>(.*?)</h1>", html_head, flags=re.IGNORECASE | re.DOTALL)
+                if m_h1:
+                    raw_t = re.sub(r"<[^>]+>", "", m_h1.group(1)).strip()
+                    label = clamp_meta_text(html.unescape(raw_t), 52)
+                else:
+                    label = slug.replace("-", " ").capitalize()
+            links.append((label, url))
+            seen_urls.add(url)
+
+    # 2) Clusters v4/v5 récents ajoutés à la fin pour apparaître tout en haut du Hub
+    for c in state["clusters"]:
+        if "fr" in c and c["fr"]["landing_url"] not in seen_urls:
+            links.append((c["fr"]["name"], c["fr"]["landing_url"]))
+            seen_urls.add(c["fr"]["landing_url"])
+
+    return links
+
+
+# ============================================================================
+# SITEMAP AUTOMATIQUE COMPLET (TOUTES LANGUES + ANCIENNES & NOUVELLES PAGES)
+# ============================================================================
+def get_git_lastmod_map() -> dict[str, str]:
+    """Récupère en une seule commande la vraie date du dernier commit Git de chaque fichier du dépôt."""
+    dates: dict[str, str] = {}
+    try:
+        res = subprocess.run(
+            ["git", "log", "--format=__DATE__%cs", "--name-only"],
+            capture_output=True,
+            text=True,
+            check=False,
+            timeout=15,
+        )
+        current_date = None
+        for line in res.stdout.splitlines():
+            s = line.strip()
+            if not s:
+                continue
+            if s.startswith("__DATE__"):
+                current_date = s.replace("__DATE__", "").strip()
+            elif current_date and s not in dates:
+                dates[s] = current_date
+    except Exception as exc:
+        print(f"Info lecture historique Git pour sitemap : {exc}")
+    return dates
+
+
+def rebuild_full_sitemap(modified_urls: set[str]) -> int:
+    """
+    Scanne automatiquement tout le dépôt pour indexer :
+    - /, /ar/, /bn/, /de/, /en/, /es/, /hi/, /pt/, /ru/, /zh/ (et tout futur dossier langue) sans les modifier
+    - Toutes les anciennes et nouvelles pages métiers (/metiers/*, /pt/segmentos/*, /en/industries/*)
+    - Tous les hubs et articles de blog (/blog/*, /pt/blog/*, /en/blog/*)
+    - Les pages publiques autonomes (ex: carte-fidelite.html, ia.html) non marquées noindex
+    """
+    today_str = date.today().isoformat()
+    git_dates = get_git_lastmod_map()
+
+    existing_dates: dict[str, str] = {}
+    if SITEMAP_FILE.exists():
+        try:
+            tree = ET.parse(SITEMAP_FILE)
+            for url_el in tree.getroot().iter():
+                if url_el.tag.endswith("url"):
+                    loc_t, mod_t = None, None
+                    for child in url_el:
+                        if child.tag.endswith("loc") and child.text:
+                            loc_t = child.text.strip()
+                        elif child.tag.endswith("lastmod") and child.text:
+                            mod_t = child.text.strip()
+                    if loc_t and mod_t:
+                        existing_dates[loc_t] = mod_t
+        except Exception:
+            pass
+
+    discovered: dict[str, tuple[int, str]] = {}
+
+    for html_path in sorted(Path(".").rglob("*.html")):
+        rel_parts = html_path.parts
+        if not rel_parts:
+            continue
+        if any(p.startswith(".") for p in rel_parts):
+            continue
+        if rel_parts[0].lower() in SITEMAP_EXCLUDED_DIRS:
+            continue
+        if len(rel_parts) == 1 and (
+            rel_parts[0].lower() in SITEMAP_EXCLUDED_ROOT_FILES or rel_parts[0].lower().startswith("google")
+        ):
+            continue
+
+        head_chunk = html_path.read_text(encoding="utf-8", errors="ignore")[:7000]
+        robots_m = re.search(
+            r'<meta[^>]+name=["\']robots["\'][^>]+content=["\']([^"\']+)["\']',
+            head_chunk,
+            flags=re.IGNORECASE,
+        )
+        if not robots_m:
+            robots_m = re.search(
+                r'<meta[^>]+content=["\']([^"\']+)["\'][^>]+name=["\']robots["\']',
+                head_chunk,
+                flags=re.IGNORECASE,
+            )
+        if robots_m and "noindex" in robots_m.group(1).lower():
+            continue
+
+        rel_posix = html_path.as_posix()
+        if rel_parts == ("index.html",):
+            url = f"{BASE_URL}/"
+            priority_group = 0
+        elif rel_parts[-1].lower() == "index.html":
+            dir_slug = "/".join(rel_parts[:-1])
+            default_u = f"{BASE_URL}/{dir_slug}/"
+            url = default_u
+            # Lecture seule du canonical déclaré sur les pages de langues pour éviter toute divergence
+            if len(rel_parts) == 2 and is_lang_dir_name(rel_parts[0]):
+                priority_group = 1
+                can_m = re.search(
+                    r'<link[^>]+rel=["\']canonical["\'][^>]+href=["\']([^"\']+)["\']',
+                    head_chunk,
+                    flags=re.IGNORECASE,
+                )
+                if can_m:
+                    declared = can_m.group(1).strip()
+                    if declared.rstrip("/") == f"{BASE_URL}/{dir_slug}":
+                        url = declared
+            elif dir_slug in ("metiers", "blog", "pt/segmentos", "pt/blog", "en/industries", "en/blog"):
+                priority_group = 2
+            elif "/blog/" in f"/{dir_slug}/" or dir_slug.startswith("blog/"):
+                priority_group = 4
+            else:
+                priority_group = 3
+        else:
+            url = f"{BASE_URL}/{rel_posix}"
+            priority_group = 5
+
+        if url in modified_urls or url.rstrip("/") + "/" in modified_urls:
+            lastmod = today_str
+        elif rel_posix in git_dates:
+            lastmod = git_dates[rel_posix]
+        elif url in existing_dates:
+            lastmod = existing_dates[url]
+        else:
+            lastmod = today_str
+
+        discovered[url] = (priority_group, lastmod)
+
+    ordered_urls = sorted(discovered.items(), key=lambda kv: (kv[1][0], kv[0]))
+    rows = "\n".join(f"  <url><loc>{u}</loc><lastmod>{meta[1]}</lastmod></url>" for u, meta in ordered_urls)
+    xml = f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n{rows}\n</urlset>\n'
+    atomic_write(SITEMAP_FILE, xml)
+    return len(ordered_urls)
+
+
+# ============================================================================
+# RENDU DES PAGES V5 (LANDING PAGES, BLOGS, HUBS, RSS, LLMS.TXT)
+# ============================================================================
 def render_blog_file(
     lang: str,
     art: StandaloneBlogArticle,
@@ -776,7 +1222,6 @@ def _replace_mesh_block(file_path: Path, pills: list[str]):
 
 
 def refresh_mesh_ring(state: dict):
-    """Maillage interne rétroactif bidirectionnel sur les Landing Pages ET les Articles de Blog."""
     clusters = state["clusters"]
     n = len(clusters)
     if n < 1:
@@ -987,38 +1432,7 @@ def write_rss_feed(mkt: dict, rich_blog_items: list[dict]) -> str:
     return feed_url
 
 
-def merge_into_sitemap(new_urls: list[str]):
-    url_dates: dict[str, str] = {}
-    today = date.today().isoformat()
-    if SITEMAP_FILE.exists():
-        try:
-            tree = ET.parse(SITEMAP_FILE)
-            for url_el in tree.getroot().iter():
-                if url_el.tag.endswith("url"):
-                    loc_text, mod_text = None, today
-                    for child in url_el:
-                        if child.tag.endswith("loc") and child.text:
-                            loc_text = child.text.strip()
-                        elif child.tag.endswith("lastmod") and child.text:
-                            mod_text = child.text.strip()
-                    if loc_text and not any(bad in loc_text for bad in ("seo_template.html", "blog_template.html", "/test/", "feed.xml")):
-                        url_dates[loc_text] = mod_text
-        except Exception as exc:
-            print(f"Note lecture sitemap existant : {exc}")
-
-    for root_u in (f"{BASE_URL}/", f"{BASE_URL}/pt", f"{BASE_URL}/en"):
-        url_dates.setdefault(root_u, today)
-    for u in new_urls:
-        if not u.endswith("feed.xml"):
-            url_dates[u] = today
-
-    rows = "\n".join(f"  <url><loc>{u}</loc><lastmod>{lastmod}</lastmod></url>" for u, lastmod in url_dates.items())
-    xml = f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n{rows}\n</urlset>\n'
-    atomic_write(SITEMAP_FILE, xml)
-
-
 def update_llms_files(state: dict):
-    """Met à jour llms.txt (sans écraser le texte manuel) ET génère llms-full.txt pour les moteurs IA (GEO)."""
     start_m = "<!-- AUTO-SEO-LINKS-START -->"
     end_m = "<!-- AUTO-SEO-LINKS-END -->"
     base_content = LLMS_FILE.read_text(encoding="utf-8") if LLMS_FILE.exists() else "# Spin To Keep\n\n"
@@ -1126,7 +1540,7 @@ def find_existing_cluster_index(state: dict, niche_fr: str) -> int | None:
 def run_phase1_cluster(state: dict, niche_fr: str, today_str: str, force_refresh: bool = False) -> list[str]:
     existing_idx = find_existing_cluster_index(state, niche_fr) if force_refresh else None
     existing_cluster = state["clusters"][existing_idx] if existing_idx is not None else None
-    mode_lbl = "MISE À NIVEAU V4.1" if existing_cluster else "NOUVEAU CLUSTER"
+    mode_lbl = "MISE À NIVEAU V5" if existing_cluster else "NOUVEAU CLUSTER V5"
     print(f"=== Phase 1 ({mode_lbl}) : {niche_fr} (FR / PT-BR / EN) ===")
 
     packages: dict[str, MarketClusterPackage] = {}
@@ -1482,7 +1896,6 @@ def run_phase2_continuous_blogs(state: dict, today_str: str) -> list[str]:
 
 
 def run_post_deploy_pings():
-    """Exécuté après git push : vérifie que GitHub Pages sert bien HTTP 200 puis notifie IndexNow + Google WebSub."""
     if not TMP_INDEXNOW_QUEUE.exists():
         print("Aucune file d'URLs à notifier.")
         return
@@ -1495,7 +1908,7 @@ def run_post_deploy_pings():
     print(f"Vérification de la mise en ligne effective sur GitHub Pages ({probe_url})...")
     for attempt in range(1, 11):
         try:
-            req = urllib.request.Request(probe_url, headers={"User-Agent": "SpinToKeep-SEO-Monitor/4.1"}, method="HEAD")
+            req = urllib.request.Request(probe_url, headers={"User-Agent": "SpinToKeep-SEO-Monitor/5.0"}, method="HEAD")
             with urllib.request.urlopen(req, timeout=10) as r:
                 if r.status == 200:
                     print(f"  URL en ligne confirmée (HTTP 200) après {attempt * 10}s.")
@@ -1509,7 +1922,7 @@ def run_post_deploy_pings():
         "host": HOST,
         "key": INDEXNOW_KEY,
         "keyLocation": f"{BASE_URL}/{INDEXNOW_KEY}.txt",
-        "urlList": indexnow_urls,
+        "urlList": indexnow_urls[:500],
     }
     try:
         req = urllib.request.Request(
@@ -1547,11 +1960,18 @@ def main():
     if not INDEXNOW_KEY_FILE.exists():
         atomic_write(INDEXNOW_KEY_FILE, INDEXNOW_KEY)
 
-    force_niche = os.environ.get("FORCE_REFRESH_NICHE", "").strip()
-    runs_count = max(1, min(5, int(os.environ.get("RUNS_COUNT", "1") or "1")))
     state = load_state()
     today_str = date.today().isoformat()
-    all_new_urls = []
+    all_new_urls: list[str] = []
+
+    # 1) Rangement automatique des anciens dossiers métiers de la racine vers /metiers/<slug>/
+    all_metiers_slugs, migrated_urls = migrate_root_niches_to_metiers(state)
+    all_new_urls.extend(migrated_urls)
+
+    # 2) Génération des nouveaux clusters du jour (ou 0 si lancement dédié uniquement au nettoyage)
+    force_niche = os.environ.get("FORCE_REFRESH_NICHE", "").strip()
+    raw_runs = os.environ.get("RUNS_COUNT", "1").strip()
+    runs_count = max(0, min(5, int(raw_runs if raw_runs != "" else "1")))
 
     if force_niche:
         targets = [t.strip() for t in force_niche.split(",") if t.strip()]
@@ -1559,25 +1979,34 @@ def main():
             matched = next((n for n in NICHES_FR if slugify(n) == slugify(target)), target)
             urls = run_phase1_cluster(state, matched, today_str, force_refresh=True)
             all_new_urls.extend(urls)
+            all_metiers_slugs.add(slugify(matched))
             atomic_write(STATE_FILE, json.dumps(state, indent=2, ensure_ascii=False))
-    else:
+    elif runs_count > 0:
         for _ in range(runs_count):
             pending = [n for n in NICHES_FR if n not in state["completed_fr_niches"]]
             if pending:
                 urls = run_phase1_cluster(state, pending[0], today_str, force_refresh=False)
+                all_metiers_slugs.add(slugify(pending[0]))
             else:
                 urls = run_phase2_continuous_blogs(state, today_str)
 
             all_new_urls.extend(urls)
             atomic_write(STATE_FILE, json.dumps(state, indent=2, ensure_ascii=False))
 
+    # 3) Maillage interne rétroactif + redirection 404 intelligente pour anciennes URLs racine
     refresh_mesh_ring(state)
+    update_smart_404_redirector(all_metiers_slugs)
 
+    # 4) Mise à jour des 6 pages Hubs (avec l'ensemble des métiers FR anciens + nouveaux) et flux RSS
     sectors_hub_urls = {lg: MARKETS[lg]["sectors_index_url"] for lg in MARKETS}
     blog_hub_urls = {lg: f"{MARKETS[lg]['blog_url_prefix']}/" for lg in MARKETS}
 
     for lang, mkt in MARKETS.items():
-        lp_links = [(c[lang]["name"], c[lang]["landing_url"]) for c in state["clusters"] if lang in c]
+        if lang == "fr":
+            lp_links = collect_all_fr_metiers_links(state)
+        else:
+            lp_links = [(c[lang]["name"], c[lang]["landing_url"]) for c in state["clusters"] if lang in c]
+
         bl_links = collect_all_blogs(state, lang)
         rich_bl = collect_rich_blogs(state, lang)
 
@@ -1602,11 +2031,12 @@ def main():
         feed_url = write_rss_feed(mkt, rich_bl)
         all_new_urls.extend([mkt["sectors_index_url"], f"{mkt['blog_url_prefix']}/", feed_url])
 
-    merge_into_sitemap(all_new_urls)
+    # 5) Sitemap complet auto-scanné (toutes langues + ancien + futur) & fichiers GEO
+    total_indexed = rebuild_full_sitemap(set(all_new_urls))
     update_llms_files(state)
 
     TMP_INDEXNOW_QUEUE.write_text(json.dumps(list(dict.fromkeys(all_new_urls))), encoding="utf-8")
-    print(f"Génération v4.1 terminée : {len(all_new_urls)} URLs prêtes pour déploiement et double ping SEO/GEO.")
+    print(f"Terminé (v5) : arborescence rangée, {total_indexed} URLs actives dans sitemap.xml, {len(all_new_urls)} URLs en file IndexNow.")
 
 
 if __name__ == "__main__":
