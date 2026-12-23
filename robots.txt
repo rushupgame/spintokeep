@@ -4,4 +4,19 @@ Disallow: /seo_template.html
 Disallow: /blog_template.html
 Disallow: /test/
 
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: ChatGPT-User
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: ClaudeBot
+Allow: /
+
+User-agent: Google-Extended
+Allow: /
+
 Sitemap: https://www.spintokeep.com/sitemap.xml
