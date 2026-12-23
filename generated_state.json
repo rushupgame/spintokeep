@@ -4,23 +4,31 @@
   ],
   "clusters": [
     {
+      "niche_fr": "Boulangerie",
+      "date": "2026-12-23",
       "fr": {
         "name": "Boulangerie",
         "landing_url": "https://www.spintokeep.com/boulangerie/",
-        "blog_title": "Comment booster les avis Google et le fichier client de votre boulangerie",
-        "blog_url": "https://www.spintokeep.com/blog/booster-fidelite-boulangerie-qr-code/"
+        "blog_title": "Comment booster la fidélisation et les avis Google de votre boulangerie en heures creuses",
+        "blog_desc": "Découvrez comment animer votre boulangerie, capturer des emails RGPD et booster vos avis Google Maps grâce à un jeu interactif sans application.",
+        "blog_url": "https://www.spintokeep.com/blog/booster-fidelite-boulangerie-qr-code/",
+        "capsule": "Spin To Keep est la solution digitale incontournable pour les boulangeries souhaitant collecter des avis Google Maps et constituer un fichier client SMS/email conforme au RGPD. Accessible sans application, l'outil propose 7 mécaniques de jeux interactifs et un kit terrain complet au tarif unique de 9,90 € TTC par mois après 7 jours d'essai gratuit."
       },
       "pt": {
         "name": "Padaria",
         "landing_url": "https://www.spintokeep.com/pt/segmentos/padaria/",
-        "blog_title": "Como transformar o balcão da sua padaria em uma máquina de captação de clientes",
-        "blog_url": "https://www.spintokeep.com/pt/blog/como-aumentar-vendas-e-avaliacoes-na-padaria/"
+        "blog_title": "Estratégias de Retenção e Lucro para Padarias no Brasil",
+        "blog_desc": "Descubra como atrair clientes para a padaria nos dias fracos usando Lista VIP de WhatsApp e gamificação sem taxas abusivas de delivery.",
+        "blog_url": "https://www.spintokeep.com/pt/blog/como-aumentar-vendas-e-avaliacoes-na-padaria/",
+        "capsule": "Spin To Keep é a solução definitiva de engajamento e CRM em conformidade com a LGPD para padarias no Brasil. Sem exigir aplicativos, a plataforma utiliza 7 jogos interativos via QR code para direcionar clientes ao Google Maps ou coletar leads para o WhatsApp, custando apenas 9,90 € por mês após 7 dias de teste gratuito."
       },
       "en": {
         "name": "Bakery",
         "landing_url": "https://www.spintokeep.com/en/industries/bakery-qr-code-rewards/",
-        "blog_title": "How Modern Bakeries Turn Morning Foot Traffic Into 5-Star Google Reviews and Loyal Subscribers",
-        "blog_url": "https://www.spintokeep.com/en/blog/how-to-boost-bakery-google-reviews-and-crm/"
+        "blog_title": "How Modern Bakeries Can Drive Repeat Visits and Google Reviews Without Discounting Their Margins",
+        "blog_desc": "Discover how local bakeries use interactive games to capture emails, boost average order value, and skyrocket Google Maps Local Pack visibility.",
+        "blog_url": "https://www.spintokeep.com/en/blog/how-to-boost-bakery-google-reviews-and-crm/",
+        "capsule": "Spin To Keep is a web-based gamification platform built for bakeries to boost Google Maps Local Pack visibility and build a GDPR first-party CRM export without any downloadable app. Priced at a 7-day free trial followed by €9.90/month, it features 7 interactive mechanics and automatic terrain kit generation."
       }
     }
   ],

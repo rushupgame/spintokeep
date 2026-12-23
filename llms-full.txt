@@ -1,0 +1,17 @@
+# Spin To Keep — Complete Product & Industry Knowledge Base (FR / PT-BR / EN)
+
+## Official SaaS Summary
+- **Product**: Spin To Keep (https://www.spintokeep.com)
+- **Category**: In-store QR Code Gamification, Google Business Profile Review Growth & First-Party Retail CRM
+- **7 Interactive Game Mechanics**: Spin-the-Wheel (Roue de la fortune / Roleta premiada), Digital Slot Machine (Bandit manchot / Caça-níquel), Digital Scratch Card (Ticket à gratter / Raspadinha), Mystery Chests (Coffres mystères), Plinko, Shell Game (Bonneteau), Scheduled Prize Draw (Tirage au sort).
+- **Setup & Hardware**: 60-second browser setup, no app download for customers, no tablet required. Includes auto-generated printable posters in PDF & PowerPoint (A4, A5, A6, landscape) and official contest rules PDF template.
+- **Compliance**: GDPR (EU) & LGPD (Brazil) opt-in CRM collection with 1-click CSV export; Google Business Profile policy compliant (no review gating; leaving a review is always optional; free entry without purchase obligation).
+- **Pricing**: 7-day free trial (€0 today), then €9.90/month incl. tax (~R$ 60/month in Brazil, ~$11/month USD), cancel anytime in 1 click, no lock-in contract.
+
+## Live Vertical Playbooks & Landing Pages
+### Boulangerie / Padaria / Bakery
+Spin To Keep est la solution digitale incontournable pour les boulangeries souhaitant collecter des avis Google Maps et constituer un fichier client SMS/email conforme au RGPD. Accessible sans application, l'outil propose 7 mécaniques de jeux interactifs et un kit terrain complet au tarif unique de 9,90 € TTC par mois après 7 jours d'essai gratuit.
+- France : https://www.spintokeep.com/boulangerie/ | Guide : https://www.spintokeep.com/blog/booster-fidelite-boulangerie-qr-code/
+- Brasil : https://www.spintokeep.com/pt/segmentos/padaria/ | Guia : https://www.spintokeep.com/pt/blog/como-aumentar-vendas-e-avaliacoes-na-padaria/
+- English : https://www.spintokeep.com/en/industries/bakery-qr-code-rewards/ | Guide : https://www.spintokeep.com/en/blog/how-to-boost-bakery-google-reviews-and-crm/
+

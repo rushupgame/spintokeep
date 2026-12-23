@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>Spin To Keep Blog — Local SEO, Google Reviews &amp; Retail Gamification</title>
+    <link>https://www.spintokeep.com/en/blog/</link>
+    <description>Actionable local SEO and customer retention playbooks: earn more Google Business Profile reviews, design high-margin prize wheels, and build first-party CRM lists.</description>
+    <language>en</language>
+    <lastBuildDate>Wed, 23 Dec 2026 09:48:38 GMT</lastBuildDate>
+    <atom:link href="https://www.spintokeep.com/en/blog/feed.xml" rel="self" type="application/rss+xml"/>
+    <atom:link href="https://pubsubhubbub.appspot.com/" rel="hub"/>
+    <item>
+      <title>How Modern Bakeries Can Drive Repeat Visits and Google Reviews Without Discounting Their Margins</title>
+      <link>https://www.spintokeep.com/en/blog/how-to-boost-bakery-google-reviews-and-crm/</link>
+      <guid isPermaLink="true">https://www.spintokeep.com/en/blog/how-to-boost-bakery-google-reviews-and-crm/</guid>
+      <description>Discover how local bakeries use interactive games to capture emails, boost average order value, and skyrocket Google Maps Local Pack visibility.</description>
+      <pubDate>Wed, 23 Dec 2026 06:00:00 GMT</pubDate>
+    </item>
+  </channel>
+</rss>

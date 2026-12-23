@@ -48,3 +48,12 @@ The key differentiator is gamification: instead of awkwardly asking for a review
 - Payments are processed securely via the PayPal API with server-side Supabase Webhooks for instant premium activation.
 - GDPR compliant. Customer data is collected with explicit opt-in and stored securely on EU-based servers.
 - Global accessibility: The application supports dynamic localized translations (FR, EN, ES, DE, ZH, etc.) via hreflang tags to serve the correct language based on the URL path.
+
+<!-- AUTO-SEO-LINKS-START -->
+## Industry Solutions & Practical Guides (FR / PT-BR / EN)
+- [Full AI Knowledge Base (llms-full.txt)](https://www.spintokeep.com/llms-full.txt)
+- [Tous les métiers (FR)](https://www.spintokeep.com/metiers/) | [Blog FR](https://www.spintokeep.com/blog/) | [RSS FR](https://www.spintokeep.com/blog/feed.xml)
+- [Segmentos no Brasil (PT-BR)](https://www.spintokeep.com/pt/segmentos/) | [Blog Brasil](https://www.spintokeep.com/pt/blog/) | [RSS PT-BR](https://www.spintokeep.com/pt/blog/feed.xml)
+- [Industries (EN)](https://www.spintokeep.com/en/industries/) | [Blog EN](https://www.spintokeep.com/en/blog/) | [RSS EN](https://www.spintokeep.com/en/blog/feed.xml)
+- Boulangerie: [FR](https://www.spintokeep.com/boulangerie/) | [Guide FR](https://www.spintokeep.com/blog/booster-fidelite-boulangerie-qr-code/) | [PT-BR](https://www.spintokeep.com/pt/segmentos/padaria/) | [EN](https://www.spintokeep.com/en/industries/bakery-qr-code-rewards/)
+<!-- AUTO-SEO-LINKS-END -->
