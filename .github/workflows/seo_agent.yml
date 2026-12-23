@@ -7,7 +7,7 @@ on:
   workflow_dispatch:
     inputs:
       runs_count:
-        description: 'Nombre de clusters à générer (1 cluster = 6 pages FR/PT/EN)'
+        description: 'Nombre de clusters à générer (mets 0 pour juste ranger l arbo + reconstruire le sitemap, ou 1 par défaut)'
         required: false
         default: '1'
       force_refresh_niche:
@@ -27,10 +27,10 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 20
     steps:
-      - name: Récupérer le dépôt
+      - name: Récupérer le dépôt complet (avec dates historiques pour le sitemap)
         uses: actions/checkout@v4
         with:
-          fetch-depth: 1
+          fetch-depth: 0
 
       - name: Installer Python 3.12
         uses: actions/setup-python@v5
@@ -40,7 +40,7 @@ jobs:
       - name: Installer les dépendances Python
         run: pip install --prefer-binary --quiet google-genai pydantic
 
-      - name: Générer les pages SEO/GEO, Hubs, RSS, Sitemap et llms-full.txt
+      - name: Ranger l'arborescence + Générer SEO/GEO + Sitemap complet
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           RUNS_COUNT: ${{ github.event.inputs.runs_count || '1' }}
@@ -54,7 +54,7 @@ jobs:
           git config user.email "contact@spintokeep.com"
           git add -A
           if ! git diff --staged --quiet; then
-            git commit -m "feat(seo): publication quotidienne cluster SEO + GEO v4.1 (FR/PT-BR/EN)"
+            git commit -m "feat(seo): arborescence propre /metiers/ + sitemap complet auto v5"
             git pull --rebase -X theirs origin main
             git push origin main
             echo "pushed=true" >> "$GITHUB_OUTPUT"
