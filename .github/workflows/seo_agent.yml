@@ -2,39 +2,66 @@ name: SpinToKeep Daily SEO Agent
 
 on:
   schedule:
-    - cron: '0 7 * * *'
+    # 03h37 UTC (04h37 Paris hiver / 00h37 Brésil) : créneau creux anti-503
+    - cron: '37 3 * * *'
   workflow_dispatch:
+    inputs:
+      runs_count:
+        description: 'Nombre de clusters à générer (1 cluster = 6 pages FR/PT/EN)'
+        required: false
+        default: '1'
+      force_refresh_niche:
+        description: 'Optionnel : nom exact d un métier déjà créé à mettre à niveau en v4 (ex: Boulangerie)'
+        required: false
+        default: ''
 
 permissions:
   contents: write
 
+concurrency:
+  group: spintokeep-seo-agent
+  cancel-in-progress: false
+
 jobs:
   daily-seo-generation:
     runs-on: ubuntu-latest
+    timeout-minutes: 20
     steps:
       - name: Récupérer le dépôt
         uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
 
       - name: Installer Python 3.12
         uses: actions/setup-python@v5
         with:
           python-version: '3.12'
 
-      - name: Installer les librairies Google GenAI et Pydantic
-        run: pip install google-genai pydantic
+      - name: Installer les dépendances Python
+        run: pip install --prefer-binary --quiet google-genai pydantic
 
-      - name: Générer les pages du jour (FR + Brésil + Anglais)
+      - name: Générer les pages SEO/GEO, Hubs, RSS, Sitemap et llms-full.txt
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          RUNS_COUNT: ${{ github.event.inputs.runs_count || '1' }}
+          FORCE_REFRESH_NICHE: ${{ github.event.inputs.force_refresh_niche || '' }}
         run: python agent_seo.py
 
       - name: Publier sur GitHub Pages
+        id: publish
         run: |
           git config user.name "SpinToKeep SEO Bot"
           git config user.email "contact@spintokeep.com"
           git add -A
           if ! git diff --staged --quiet; then
-            git commit -m "feat(seo): generation quotidienne metiers + blog (FR/PT/EN)"
-            git pull --rebase origin main
+            git commit -m "feat(seo): publication quotidienne cluster SEO + GEO v4 (FR/PT-BR/EN)"
+            git pull --rebase -X theirs origin main
             git push origin main
+            echo "pushed=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "pushed=false" >> "$GITHUB_OUTPUT"
           fi
+
+      - name: Vérifier la mise en ligne HTTP 200 puis notifier IndexNow + Google WebSub
+        if: steps.publish.outputs.pushed == 'true'
+        run: python agent_seo.py --ping-only
