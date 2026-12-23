@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, follow">
+<title>Redirection / Page introuvable | Spin To Keep</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🎰</text></svg>">
+<script>
+(function() {
+    var METIERS = new Set(["agence-immobiliere", "animalerie", "auto-ecole", "bar-a-ongles", "barbier", "bijouterie", "boucherie-charcuterie", "boulangerie", "boutique-de-bubble-tea", "boutique-de-cigarette-electronique", "bowling", "camping", "cave-a-bieres", "caviste", "centre-d-epilation-laser", "centre-d-imagerie-medicale", "centre-de-controle-technique", "centre-de-cryotherapie", "centre-dentaire", "centre-pare-brise", "chocolatier", "clinique-veterinaire", "coiffeur", "concessionnaire-moto", "constructeur-de-maisons", "cordonnier-et-cle-minute", "cuisiniste", "epicerie-fine", "escape-game", "fleuriste", "fromagerie", "garage-automobile", "hotel-et-chambre-d-hotes", "installateur-de-climatisation", "institut-de-beaute", "karting-indoor", "kebab-et-restauration-rapide", "kinesitherapeute", "laboratoire-d-analyses", "laser-game", "laverie-automatique", "magasin-de-cbd", "magasin-de-meubles", "opticien", "osteopathe", "paysagiste", "pharmacie", "pisciniste", "pizzeria-a-emporter", "primeur", "reparation-de-smartphone", "restaurant", "salle-de-sport", "salon-de-tatouage-et-piercing", "spa-et-thalasso", "specialiste-pneu", "station-de-lavage-auto", "studio-de-yoga-et-pilates", "toiletteur-canin", "trampoline-park"]);
+    var cleanPath = window.location.pathname.replace(/^\/+|\/+$/g, '').toLowerCase();
+    if (cleanPath && METIERS.has(cleanPath)) {
+        window.location.replace('/metiers/' + cleanPath + '/' + window.location.search + window.location.hash);
+    }
+})();
+</script>
+<link href="https://fonts.googleapis.com/css2?family=Londrina+Solid:wght@900&family=Outfit:wght@500;700;800&display=swap" rel="stylesheet">
+<style>
+body { margin:0; font-family:'Outfit',system-ui,sans-serif; background:#F7F6FC; color:#2B2D2F; display:grid; place-items:center; min-height:100vh; padding:1.5rem; }
+.box { max-width:560px; background:#fff; border:4px solid #2B2D2F; border-radius:28px; box-shadow:8px 8px 0 #2B2D2F; padding:2.2rem; text-align:center; }
+h1 { font-family:'Londrina Solid',Impact,sans-serif; font-size:2.6rem; text-transform:uppercase; margin:0 0 .8rem; }
+.btns { display:flex; flex-wrap:wrap; gap:.8rem; justify-content:center; margin-top:1.4rem; }
+a.btn { background:#F8E4A3; color:#2B2D2F; font-weight:800; text-decoration:none; padding:12px 20px; border:2.5px solid #2B2D2F; border-radius:16px; box-shadow:4px 4px 0 #2B2D2F; }
+a.btn.alt { background:#E7E1FD; }
+</style>
+</head>
+<body>
+<div class="box">
+    <h1>🎰 Page déplacée ou introuvable</h1>
+    <p>Retrouvez nos solutions de jeux concours QR code par secteur d'activité ou retournez à l'accueil Spin To Keep.</p>
+    <div class="btns">
+        <a class="btn" href="/">Accueil Spin To Keep</a>
+        <a class="btn alt" href="/metiers/">Tous les métiers</a>
+    </div>
+</div>
+</body>
+</html>
