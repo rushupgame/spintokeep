@@ -87,6 +87,7 @@ BLOG_ANGLES = [
 
 PRODUCT_FACTS = """
 FAITS PRODUIT SPIN TO KEEP OBLIGATOIRES (ZÉRO INVENTION HORS DE CETTE LISTE) :
+- STYLE LINGUISTIQUE STRICT : Rédige dans une langue commerciale naturelle, fluide et irréprochable. INTERDICTION ABSOLUE d'inventer des mots, de faire des calembours/jeux de mots ou de découper un mot en syllabes avec des tirets (ex. interdit : "BO-UN-GLEZ"). Utilise toujours des verbes réels et professionnels (ex. : Boostez, Développez, Multipliez, Fidélisez).
 - 7 mécaniques de jeux interactifs incluses : Roue de la fortune, Bandit manchot digital, Ticket à gratter, Coffres mystères, Plinko, Bonneteau (gobelets) et Tirage au sort (loterie à date fixe avec suppléants).
 - Mise en place en 1 minute dans le navigateur (aucune application à télécharger ni tablette dédiée coûteuse) : import du logo, couleurs sur mesure, probabilités réglables totalisant 100 %, aperçu direct.
 - Kit terrain généré automatiquement : QR code haute définition, affiches prêtes à imprimer en PDF et PowerPoint (formats A4, A5, A6 et paysage) + règlement officiel du jeu en PDF prêt à compléter.
@@ -121,8 +122,8 @@ MARKETS = {
             ("Récoltez avis & contacts CRM", "Vos clients scannent en caisse sans application : suivez vos scans, validez les lots et exportez votre fichier CSV."),
         ],
         "persona": (
-            "Tu es expert n°1 en SEO local, GEO (optimisation pour moteurs IA), UX retail et fidélisation point de vente en France. "
-            "Rédige un contenu ultra-précis, concret, chiffré et adapté aux marges réelles du métier (zéro blabla générique). "
+            "Tu es expert en SEO local, GEO (optimisation pour moteurs IA), UX retail et fidélisation point de vente en France. "
+            "Rédige un contenu ultra-précis, concret, chiffré et adapté aux marges réelles du métier (zéro blabla générique, zéro jeu de mots inventé). "
             "Intègre naturellement le champ lexical recherché sur Google : avis Google Maps, Pack Local, roue de la fortune QR code, jeu concours en boutique, fidélisation client, panier moyen, heures creuses, fichier client SMS/email RGPD. "
             "Pour les professions de santé réglementées (dentiste, kiné, ostéo, pharmacie, labo, imagerie, vétérinaire), "
             "respecte strictement la déontologie : aucun rabais commercial sur un acte médical, parle d'animation salle d'attente, d'enquête satisfaction et d'attention bien-être neutre. "
@@ -178,7 +179,7 @@ MARKETS = {
         "landing_url_prefix": f"{BASE_URL}/pt/segmentos",
         "sectors_index_dir": Path("pt/segmentos"),
         "sectors_index_url": f"{BASE_URL}/pt/segmentos/",
-        "sectors_hub_desc": " Soluções de roleta premiada, raspadinha digital e sorteio por QR Code no balcão para aumentar avaliações no Google Maps e criar Lista VIP de WhatsApp com LGPD.",
+        "sectors_hub_desc": "Soluções de roleta premiada, raspadinha digital e sorteio por QR Code no balcão para aumentar avaliações no Google Maps e criar Lista VIP de WhatsApp com LGPD.",
         "blog_dir": Path("pt/blog"),
         "blog_url_prefix": f"{BASE_URL}/pt/blog",
         "blog_hub_title": "Blog Spin To Keep Brasil — Avaliações Google, WhatsApp CRM & Fidelização",
@@ -191,8 +192,8 @@ MARKETS = {
             ("Gere avaliações e Lista VIP", "O cliente escaneia no balcão sem baixar app: valide prêmios no caixa e exporte os contatos em CSV para WhatsApp."),
         ],
         "persona": (
-            "Você é especialista nº 1 em SEO local, GEO (otimização para motores de IA), UX de varejo e fidelização no Brasil. "
-            "Escreva em Português do Brasil autêntico e focado em lucro real (vocabulário local: balcão, caixa, comanda, ticket médio, Lista VIP de WhatsApp, Google Perfil da Empresa / Google Maps, Instagram, LGPD). "
+            "Você é especialista em SEO local, GEO (otimização para motores de IA), UX de varejo e fidelização no Brasil. "
+            "Escreva em Português do Brasil autêntico, direto e profissional, sem trocadilhos artificiais ou palavras inventadas (vocabulário local: balcão, caixa, comanda, ticket médio, Lista VIP de WhatsApp, Google Perfil da Empresa / Google Maps, Instagram, LGPD). "
             "Mostre como exportar o CSV para acionar clientes no WhatsApp nos dias fracos e depender menos das taxas altas de apps de delivery quando aplicável. "
             "Se o nicho tiver restrição no Brasil (como CBD ou vape), adapte naturalmente para 'Tabacaria / Loja de Produtos Naturais e Bem-Estar' respeitando as normas locais; "
             "para clínicas médicas e odontológicas, respeite o código de ética profissional (sem descontos promocionais em procedimentos clínicos). "
@@ -262,7 +263,7 @@ MARKETS = {
             ("Grow reviews & CRM contacts", "Customers scan at checkout with no app download: verify wins at the counter and export opt-in CSV leads."),
         ],
         "persona": (
-            "You are a top local SEO, GEO (AI search optimization), retail UX, and customer retention specialist writing in sharp, concrete English. "
+            "You are a local SEO, GEO (AI search optimization), retail UX, and customer retention specialist writing in sharp, concrete, professional English (no invented words or awkward puns). "
             "Weave natural search intent terms: Google Business Profile reviews, Google Maps Local Pack, QR code spin the wheel, digital scratch card, in-store customer retention, average order value, slow hours, GDPR first-party CRM export. "
             "For healthcare clinics, keep rewards strictly ethical and compliant with medical advertising rules. "
             "Pricing: 7-day free trial ($0 today), then €9.90/month (~$11/mo), cancel anytime in one click. "
@@ -312,7 +313,7 @@ MARKETS = {
 
 # --- Schémas Pydantic ---
 class WheelPrize(BaseModel):
-    label: str = Field(description="Nom court du lot commençant par 1 émoji (14 à 22 caractères max)")
+    label: str = Field(description="Nom court du lot commençant par 1 émoji suivi d'un texte court (12 à 20 caractères max)")
     weight_percent: int = Field(description="Probabilité entière entre 5 et 60 (la somme des 4 lots doit faire 100)")
 
 
@@ -341,7 +342,7 @@ class FAQItem(BaseModel):
 
 
 class BlogSection(BaseModel):
-    heading_h2: str
+    heading_h2: str = Field(description="Sous-titre H2 clair et naturel, sans mot inventé ni jeu de mots")
     paragraph_1: str
     paragraph_2: str
 
@@ -350,7 +351,7 @@ class StandaloneBlogArticle(BaseModel):
     blog_slug: str = Field(description="Slug URL court sans accent avec tirets dans la langue cible (3 à 7 mots)")
     blog_seo_title: str = Field(description="Balise Title SEO accrocheuse entre 48 et 60 caractères")
     blog_seo_desc: str = Field(description="Meta description orientée clic entre 135 et 155 caractères")
-    article_h1: str
+    article_h1: str = Field(description="Titre H1 clair, professionnel et naturel incluant le métier (aucun mot inventé ni calembour)")
     article_intro: str
     key_takeaways: list[str] = Field(min_length=3, max_length=4)
     sections: list[BlogSection] = Field(min_length=4, max_length=5)
@@ -368,9 +369,15 @@ class MarketClusterPackage(StandaloneBlogArticle):
     landing_slug: str = Field(description="Slug URL court du métier sans accent avec tirets dans la langue cible")
     landing_seo_title: str = Field(description="Balise Title SEO Landing Page entre 48 et 60 caractères")
     landing_seo_desc: str = Field(description="Meta description Landing Page entre 135 et 155 caractères")
-    hero_h1: str
+    hero_h1: str = Field(
+        description=(
+            "Titre H1 direct, concis (8 à 12 mots max), naturel et orienté SEO + conversion incluant le nom exact du métier "
+            "(ex: 'Boostez les avis Google et la fidélité client de votre boulangerie'). "
+            "INTERDICTION STRICTE d'inventer des mots, de découper des syllabes avec des tirets ou de faire des jeux de mots."
+        )
+    )
     hero_sub: str
-    geo_capsule: str = Field(description="Synthèse factuelle autonome de 42 à 58 mots citant Spin To Keep, le métier, l'objectif (avis Google Maps + CRM RGPD/LGPD sans application) et le tarif (essai 7j gratuit puis 9,90 €/mois), optimisée pour être citée telle quelle par Google AI Overviews, ChatGPT et Perplexity.")
+    geo_capsule: str = Field(description="Synthèse factuelle autonome de 42 à 56 mots citant Spin To Keep, le métier, l'objectif (avis Google Maps + CRM RGPD/LGPD sans application) et le tarif (essai 7j gratuit puis 9,90 €/mois), optimisée pour être citée par Google AI Overviews, ChatGPT et Perplexity.")
     en_bref_items: list[EnBrefItem] = Field(min_length=4, max_length=4)
     problematique_h2: str
     problematique_p1: str
@@ -404,7 +411,7 @@ def atomic_write(path: Path, content: str):
     tmp.replace(path)
 
 
-def generate_resilient(prompt: str, system_instruction: str, schema, temperature: float = 0.50):
+def generate_resilient(prompt: str, system_instruction: str, schema, temperature: float = 0.35):
     client = get_client()
     last_error = None
     for model_name in MODEL_CANDIDATES:
@@ -438,6 +445,29 @@ def generate_resilient(prompt: str, system_instruction: str, schema, temperature
                     print(f"  [Erreur sur {model_name}] {err_str[:110]}")
                     break
     raise RuntimeError(f"Échec après cascade complète des modèles : {last_error}")
+
+
+def sanitize_heading(heading: str, lang: str, niche_name: str) -> str:
+    """Filet de sécurité contre les mots découpés en syllabes type BO-UN-GLEZ."""
+    clean = re.sub(r"\s+", " ", str(heading)).strip()
+    allowed_compounds = {
+        "porte-a-porte", "porte-à-porte", "bouche-a-oreille", "bouche-à-oreille",
+        "vis-a-vis", "vis-à-vis", "pret-a-porter", "prêt-à-porter",
+        "pas-a-pas", "pas-à-pas", "main-d-oeuvre", "face-a-face", "face-à-face",
+        "click-and-collect", "spin-the-wheel", "all-in-one", "step-by-step",
+        "one-to-one", "day-to-day", "word-of-mouth", "up-to-date", "passo-a-passo",
+        "boca-a-boca", "dia-a-dia", "frente-a-frente", "ponto-a-ponto",
+    }
+    for match in re.finditer(r"\b([A-Za-zÀ-ÿ]{1,3}-[A-Za-zÀ-ÿ]{1,3}-[A-Za-zÀ-ÿ]{2,})\b", clean):
+        token = match.group(1)
+        if token.lower() not in allowed_compounds:
+            fallbacks = {
+                "fr": f"Boostez les avis Google et la fidélité client — {niche_name}",
+                "pt": f"Aumente suas avaliações no Google e fidelize clientes — {niche_name}",
+                "en": f"Grow Your Google Reviews and Customer Retention — {niche_name}",
+            }
+            return fallbacks.get(lang, fallbacks["en"])
+    return clean
 
 
 def slugify(text: str) -> str:
@@ -591,6 +621,7 @@ def render_blog_file(
     blog_tpl = Path("blog_template.html").read_text(encoding="utf-8")
     blog_tpl = blog_tpl.replace('content="noindex, nofollow"', 'content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1"')
 
+    art.article_h1 = sanitize_heading(art.article_h1, lang, niche_name)
     seo_title = clamp_meta_text(art.blog_seo_title, 64)
     seo_desc = clamp_meta_text(art.blog_seo_desc, 158)
     cta_url = build_cta_url(mkt, f"blog-{art.blog_slug}")
@@ -609,8 +640,9 @@ def render_blog_file(
 
     for i, s in enumerate(art.sections, start=1):
         sec_id = f"sec-{i}"
-        toc_items.append(f'<li><a href="#{sec_id}">{esc(s.heading_h2)}</a></li>')
-        sec_blocks.append(f'<h2 id="{sec_id}">{esc(s.heading_h2)}</h2><p>{esc(s.paragraph_1)}</p><p>{esc(s.paragraph_2)}</p>')
+        clean_h2 = sanitize_heading(s.heading_h2, lang, niche_name)
+        toc_items.append(f'<li><a href="#{sec_id}">{esc(clean_h2)}</a></li>')
+        sec_blocks.append(f'<h2 id="{sec_id}">{esc(clean_h2)}</h2><p>{esc(s.paragraph_1)}</p><p>{esc(s.paragraph_2)}</p>')
         if i == 2:
             sec_blocks.append(mid_cta_html)
 
@@ -767,7 +799,6 @@ def refresh_mesh_ring(state: dict):
                 continue
             ui = mkt["ui"]
 
-            # 1) Mise à jour maillage de la Landing Page Métier
             lp_pills = [f'<a class="related-pill" href="{c[lang]["blog_url"]}">📘 {esc(c[lang]["blog_title"])}</a>']
             for eb in extra_by_cluster.get(i, [])[-3:]:
                 if lang in eb:
@@ -778,7 +809,6 @@ def refresh_mesh_ring(state: dict):
             lp_pills.append(f'<a class="related-pill" href="{mkt["sectors_index_url"]}">📂 {esc(ui["sectors"])}</a>')
             _replace_mesh_block(url_to_local_index(c[lang]["landing_url"]), lp_pills)
 
-            # 2) Mise à jour maillage de l'Article Pilier associé
             bl_pills = [f'<a class="related-pill" href="{c[lang]["landing_url"]}">🎰 {esc(c[lang]["name"])}</a>']
             for eb in extra_by_cluster.get(i, [])[-2:]:
                 if lang in eb:
@@ -788,7 +818,6 @@ def refresh_mesh_ring(state: dict):
                     bl_pills.append(f'<a class="related-pill" href="{clusters[nb][lang]["blog_url"]}">📘 {esc(clusters[nb][lang]["blog_title"])}</a>')
             _replace_mesh_block(url_to_local_index(c[lang]["blog_url"]), bl_pills)
 
-    # 3) Mise à jour maillage des Articles continus de Phase 2
     total_extra = len(state["extra_blogs"])
     for idx_b, eb in enumerate(state["extra_blogs"]):
         c_idx = eb.get("cluster_index", idx_b % n)
@@ -1021,7 +1050,6 @@ def update_llms_files(state: dict):
     joined = before + "\n\n" + "\n".join(lines) + ("\n\n" + after if after else "\n")
     atomic_write(LLMS_FILE, joined)
 
-    # Génération de llms-full.txt : dossier structuré complet pour ChatGPT, Perplexity, Claude et Gemini
     full_lines = [
         "# Spin To Keep — Complete Product & Industry Knowledge Base (FR / PT-BR / EN)",
         "",
@@ -1098,7 +1126,7 @@ def find_existing_cluster_index(state: dict, niche_fr: str) -> int | None:
 def run_phase1_cluster(state: dict, niche_fr: str, today_str: str, force_refresh: bool = False) -> list[str]:
     existing_idx = find_existing_cluster_index(state, niche_fr) if force_refresh else None
     existing_cluster = state["clusters"][existing_idx] if existing_idx is not None else None
-    mode_lbl = "MISE À NIVEAU V4" if existing_cluster else "NOUVEAU CLUSTER"
+    mode_lbl = "MISE À NIVEAU V4.1" if existing_cluster else "NOUVEAU CLUSTER"
     print(f"=== Phase 1 ({mode_lbl}) : {niche_fr} (FR / PT-BR / EN) ===")
 
     packages: dict[str, MarketClusterPackage] = {}
@@ -1106,7 +1134,7 @@ def run_phase1_cluster(state: dict, niche_fr: str, today_str: str, force_refresh
     blog_urls: dict[str, str] = {}
 
     checkpoint = {}
-    if TMP_CHECKPOINT.exists():
+    if TMP_CHECKPOINT.exists() and not force_refresh:
         try:
             cp = json.loads(TMP_CHECKPOINT.read_text(encoding="utf-8"))
             if cp.get("niche_fr") == niche_fr:
@@ -1120,9 +1148,9 @@ def run_phase1_cluster(state: dict, niche_fr: str, today_str: str, force_refresh
         else:
             prompt = f"""
             Métier cible (source FR) : "{niche_fr}".
-            Génère dans la langue '{mkt['html_lang']}' un couple 100% complémentaire et chirurgical :
+            Génère dans la langue '{mkt['html_lang']}' un couple complémentaire et professionnel :
             1) Une Landing Page de conversion dédiée à ce métier :
-               - H1 fort orienté bénéfice métier + capsule GEO factuelle autonome (42-58 mots) prête à être citée par les moteurs IA.
+               - H1 direct, concis (8 à 12 mots) et naturel incluant le nom exact du métier (zéro mot inventé, zéro calembour, zéro mot coupé par des tirets) + capsule GEO factuelle autonome (42-56 mots).
                - Bloc En Bref en 4 paires terme/définition.
                - Problématique concrète du métier (marge, passage rapide en caisse, manque d'avis Google Maps face aux concurrents locaux) + tableau comparatif 4 lignes face au flyer/demande orale et à la plaque QR/NFC statique.
                - 4 lots réalistes préservant la marge dont les probabilités entières totalisent 100.
@@ -1136,11 +1164,16 @@ def run_phase1_cluster(state: dict, niche_fr: str, today_str: str, force_refresh
                 prompt=prompt,
                 system_instruction=mkt["persona"],
                 schema=MarketClusterPackage,
-                temperature=0.50,
+                temperature=0.35,
             )
             checkpoint[lang] = pkg.model_dump()
             TMP_CHECKPOINT.write_text(json.dumps({"niche_fr": niche_fr, "langs": checkpoint}, ensure_ascii=False), encoding="utf-8")
             time.sleep(2.2)
+
+        pkg.hero_h1 = sanitize_heading(pkg.hero_h1, lang, pkg.localized_niche_name)
+        pkg.problematique_h2 = sanitize_heading(pkg.problematique_h2, lang, pkg.localized_niche_name)
+        pkg.benefits_h2 = sanitize_heading(pkg.benefits_h2, lang, pkg.localized_niche_name)
+        pkg.cas_usage_h2 = sanitize_heading(pkg.cas_usage_h2, lang, pkg.localized_niche_name)
 
         if existing_cluster and lang in existing_cluster:
             l_slug = existing_cluster[lang]["landing_url"].rstrip("/").split("/")[-1]
@@ -1409,14 +1442,14 @@ def run_phase2_continuous_blogs(state: dict, today_str: str) -> list[str]:
             prompt = f"""
             Secteur cible : "{niche_info['name']}".
             Angle éditorial précis à traiter : "{angle}".
-            Rédige un guide de blog inédit, approfondi, chiffré et actionnable dans la langue '{mkt['html_lang']}' avec un tableau de 4 idées de récompenses/actions, 1 conseil terrain et 3 FAQ longues traînes.
+            Rédige un guide de blog inédit, approfondi, chiffré et actionnable dans la langue '{mkt['html_lang']}' avec un tableau de 4 idées de récompenses/actions, 1 conseil terrain et 3 FAQ longues traînes (aucun mot inventé ni calembour dans les titres).
             Ne répète aucun de ces sujets déjà publiés : {existing_titles[-14:]}.
             """
             art = generate_resilient(
                 prompt=prompt,
                 system_instruction=mkt["persona"],
                 schema=StandaloneBlogArticle,
-                temperature=0.58,
+                temperature=0.45,
             )
             b_slug = slugify(art.blog_slug)
             if (mkt["blog_dir"] / b_slug).exists():
@@ -1462,7 +1495,7 @@ def run_post_deploy_pings():
     print(f"Vérification de la mise en ligne effective sur GitHub Pages ({probe_url})...")
     for attempt in range(1, 11):
         try:
-            req = urllib.request.Request(probe_url, headers={"User-Agent": "SpinToKeep-SEO-Monitor/4.0"}, method="HEAD")
+            req = urllib.request.Request(probe_url, headers={"User-Agent": "SpinToKeep-SEO-Monitor/4.1"}, method="HEAD")
             with urllib.request.urlopen(req, timeout=10) as r:
                 if r.status == 200:
                     print(f"  URL en ligne confirmée (HTTP 200) après {attempt * 10}s.")
@@ -1471,7 +1504,6 @@ def run_post_deploy_pings():
             pass
         time.sleep(10)
 
-    # 1) Notification IndexNow (Bing, ChatGPT Search, Perplexity, Copilot, Yandex)
     indexnow_urls = [u for u in urls if not u.endswith("feed.xml")]
     payload = {
         "host": HOST,
@@ -1491,7 +1523,6 @@ def run_post_deploy_pings():
     except Exception as exc:
         print(f"  [IndexNow] Info non-bloquante : {exc}")
 
-    # 2) Notification Google WebSub / PubSubHubbub pour les 3 flux RSS
     for lang, mkt in MARKETS.items():
         feed_url = f"{mkt['blog_url_prefix']}/feed.xml"
         form_data = urllib.parse.urlencode({"hub.mode": "publish", "hub.url": feed_url}).encode("utf-8")
@@ -1523,10 +1554,12 @@ def main():
     all_new_urls = []
 
     if force_niche:
-        matched = next((n for n in NICHES_FR if slugify(n) == slugify(force_niche)), force_niche)
-        urls = run_phase1_cluster(state, matched, today_str, force_refresh=True)
-        all_new_urls.extend(urls)
-        atomic_write(STATE_FILE, json.dumps(state, indent=2, ensure_ascii=False))
+        targets = [t.strip() for t in force_niche.split(",") if t.strip()]
+        for target in targets:
+            matched = next((n for n in NICHES_FR if slugify(n) == slugify(target)), target)
+            urls = run_phase1_cluster(state, matched, today_str, force_refresh=True)
+            all_new_urls.extend(urls)
+            atomic_write(STATE_FILE, json.dumps(state, indent=2, ensure_ascii=False))
     else:
         for _ in range(runs_count):
             pending = [n for n in NICHES_FR if n not in state["completed_fr_niches"]]
@@ -1538,10 +1571,8 @@ def main():
             all_new_urls.extend(urls)
             atomic_write(STATE_FILE, json.dumps(state, indent=2, ensure_ascii=False))
 
-    # Maillage interne rétroactif bidirectionnel (Landing Pages + Articles)
     refresh_mesh_ring(state)
 
-    # Mise à jour des 6 pages Hubs SEO v4 (avec hreflang croisés + CollectionPage Schema) et des 3 flux RSS
     sectors_hub_urls = {lg: MARKETS[lg]["sectors_index_url"] for lg in MARKETS}
     blog_hub_urls = {lg: f"{MARKETS[lg]['blog_url_prefix']}/" for lg in MARKETS}
 
@@ -1575,7 +1606,7 @@ def main():
     update_llms_files(state)
 
     TMP_INDEXNOW_QUEUE.write_text(json.dumps(list(dict.fromkeys(all_new_urls))), encoding="utf-8")
-    print(f"Génération v4 terminée : {len(all_new_urls)} URLs prêtes pour déploiement et double ping SEO/GEO.")
+    print(f"Génération v4.1 terminée : {len(all_new_urls)} URLs prêtes pour déploiement et double ping SEO/GEO.")
 
 
 if __name__ == "__main__":
