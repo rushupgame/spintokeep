@@ -11,7 +11,7 @@ on:
         required: false
         default: '1'
       force_refresh_niche:
-        description: 'Optionnel : nom exact d un métier déjà créé à mettre à niveau en v4 (ex: Boulangerie)'
+        description: 'Optionnel : métiers déjà créés à régénérer séparés par virgule (ex: Boulangerie, Restaurant)'
         required: false
         default: ''
 
@@ -54,7 +54,7 @@ jobs:
           git config user.email "contact@spintokeep.com"
           git add -A
           if ! git diff --staged --quiet; then
-            git commit -m "feat(seo): publication quotidienne cluster SEO + GEO v4 (FR/PT-BR/EN)"
+            git commit -m "feat(seo): publication quotidienne cluster SEO + GEO v4.1 (FR/PT-BR/EN)"
             git pull --rebase -X theirs origin main
             git push origin main
             echo "pushed=true" >> "$GITHUB_OUTPUT"
