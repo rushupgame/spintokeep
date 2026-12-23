@@ -39,7 +39,7 @@ INDEXNOW_KEY_FILE = Path(f"{INDEXNOW_KEY}.txt")
 TMP_INDEXNOW_QUEUE = Path("/tmp/spintokeep_indexnow_urls.json")
 TMP_CHECKPOINT = Path("/tmp/spintokeep_cluster_checkpoint.json")
 
-# Dossiers de langues et dossiers système strictement protégés à la racine
+# Dossiers de langues et dossiers système protégés à la racine
 PROTECTED_LANG_DIRS = {
     "ar", "bn", "de", "en", "es", "fr", "hi", "it", "ja", "ko",
     "nl", "pl", "pt", "pt-br", "ru", "tr", "uk", "vi", "zh",
@@ -71,7 +71,7 @@ def get_client() -> genai.Client:
     return _GENAI_CLIENT
 
 
-# 55 niches triées par potentiel de conversion SaaS B2B (France + Brésil + International)
+# Liste complète des métiers triés par potentiel de conversion SaaS B2B
 NICHES_FR = [
     "Boulangerie", "Restaurant", "Coiffeur", "Barbier", "Pizzeria a emporter",
     "Institut de beaute", "Bar a ongles", "Kebab et restauration rapide",
@@ -91,7 +91,6 @@ NICHES_FR = [
     "Laboratoire d analyses", "Centre d imagerie medicale",
 ]
 
-# Libellés français accentués propres pour afficher immédiatement toutes les pages migrées dans /metiers/
 PRETTY_FR_LABELS = {
     "boulangerie": "Boulangerie",
     "restaurant": "Restaurant",
@@ -172,17 +171,16 @@ BLOG_ANGLES = [
 
 PRODUCT_FACTS = """
 FAITS PRODUIT SPIN TO KEEP OBLIGATOIRES (ZÉRO INVENTION HORS DE CETTE LISTE) :
-- STYLE LINGUISTIQUE STRICT : Rédige dans une langue commerciale naturelle, fluide et irréprochable. INTERDICTION ABSOLUE d'inventer des mots, de faire des calembours/jeux de mots ou de découper un mot en syllabes avec des tirets (ex. interdit : "BO-UN-GLEZ"). Utilise toujours des verbes réels et professionnels (ex. : Boostez, Développez, Multipliez, Fidélisez).
+- STYLE LINGUISTIQUE STRICT : Rédige dans une langue commerciale naturelle, fluide et irréprochable. INTERDICTION ABSOLUE d'inventer des mots, de faire des calembours/jeux de mots ou de découper un mot en syllabes avec des tirets (ex. interdit : "BO-UN-GLEZ"). Utilise des verbes réels et professionnels (ex. : Boostez, Développez, Multipliez, Fidélisez).
 - 7 mécaniques de jeux interactifs incluses : Roue de la fortune, Bandit manchot digital, Ticket à gratter, Coffres mystères, Plinko, Bonneteau (gobelets) et Tirage au sort (loterie à date fixe avec suppléants).
 - Mise en place en 1 minute dans le navigateur (aucune application à télécharger ni tablette dédiée coûteuse) : import du logo, couleurs sur mesure, probabilités réglables totalisant 100 %, aperçu direct.
 - Kit terrain généré automatiquement : QR code haute définition, affiches prêtes à imprimer en PDF et PowerPoint (formats A4, A5, A6 et paysage) + règlement officiel du jeu en PDF prêt à compléter.
-- 1 lien d'objectif par jeu (modifiable à tout moment) : fiche Google Business Profile (Google Maps), Instagram, TikTok, Facebook, TripAdvisor ou site web. Ne jamais inventer de système de "chances supplémentaires en cumulant plusieurs réseaux sur un même lancer" : c'est 1 participation fluide par client.
-- Conformité stricte Google & Loi : jeu gratuit sans obligation d'achat ; laisser un avis Google reste toujours facultatif et non filtré selon la note (pas de review gating).
+- 1 lien d'objectif par jeu (modifiable à tout moment) : fiche Google Business Profile (Google Maps), Instagram, TikTok, Facebook, TripAdvisor ou site web. Ne pas inventer de système de "chances supplémentaires en cumulant plusieurs réseaux sur un même lancer" : c'est 1 participation fluide par client.
+- Conformité Google & Loi : jeu gratuit sans obligation d'achat ; laisser un avis Google reste facultatif et non filtré selon la note (pas de review gating).
 - CRM & Tableau de bord : collecte prénom/nom, e-mail, téléphone (+ champs personnalisés) avec case de consentement opt-in explicite, contrôle anti-fraude des gains en caisse, statistiques de scans/clics et export CSV en 1 clic.
 - Tarif unique transparent : 7 jours d'essai gratuit (0 € à l'inscription), puis 9,90 € TTC/mois sans engagement, résiliable en 1 clic.
 """
 
-# Architecture propre v5 : FR rangé dans /metiers/<slug>/ (symétrique à /pt/segmentos/ et /en/industries/)
 MARKETS = {
     "fr": {
         "html_lang": "fr",
@@ -496,7 +494,7 @@ def is_lang_dir_name(name: str) -> bool:
 
 
 def is_protected_core_file(path: Path) -> bool:
-    """Verrou absolu : interdit toute modification de /index.html et des /<lang>/index.html (/es, /pt, /en, /de, etc.)."""
+    """Verrou de protection sur /index.html et les /<lang>/index.html (/es, /pt, /en, /de, etc.)."""
     try:
         rel_parts = path.resolve().relative_to(Path.cwd().resolve()).parts
     except ValueError:
@@ -712,6 +710,66 @@ def org_schema_node() -> dict:
 
 
 # ============================================================================
+# DÉTECTION & REFONTE DES ANCIENS MÉTIERS VERS LE STANDING V5
+# ============================================================================
+def is_v5_upgraded_landing(index_path: Path) -> bool:
+    """Vérifie si une page /metiers/<slug>/index.html possède déjà le gabarit v4/v5 (roue canvas + anneau mesh)."""
+    if not index_path.exists():
+        return False
+    txt = index_path.read_text(encoding="utf-8", errors="ignore")
+    return 'id="demo-wheel"' in txt and "<!-- MESH-START -->" in txt
+
+
+def detect_legacy_metiers(exclude_slugs: set[str] | None = None) -> list[tuple[str, str]]:
+    """
+    Scanne /metiers/*/index.html et retourne la file ordonnée [(nom_metier_fr, slug_exact_dossier), ...]
+    de tous les anciens métiers qui ne sont pas encore au nouveau standing v5.
+    """
+    metiers_dir = Path("metiers")
+    if not metiers_dir.exists():
+        return []
+
+    excluded = exclude_slugs or set()
+    legacy_slugs_on_disk: set[str] = set()
+    for sub in sorted(metiers_dir.iterdir()):
+        if not sub.is_dir():
+            continue
+        slug = sub.name.lower()
+        if slug in excluded:
+            continue
+        idx_file = sub / "index.html"
+        if idx_file.exists() and not is_v5_upgraded_landing(idx_file):
+            legacy_slugs_on_disk.add(slug)
+
+    ordered_legacy: list[tuple[str, str]] = []
+    seen_slugs: set[str] = set()
+
+    # 1) Ordre prioritaire business selon NICHES_FR
+    for niche_fr in NICHES_FR:
+        s = slugify(niche_fr)
+        if s in legacy_slugs_on_disk and s not in seen_slugs:
+            ordered_legacy.append((niche_fr, s))
+            seen_slugs.add(s)
+
+    # 2) Tout éventuel ancien dossier métier hors liste NICHES_FR pour n'en laisser aucun derrière
+    for s in sorted(legacy_slugs_on_disk):
+        if s not in seen_slugs:
+            label = PRETTY_FR_LABELS.get(s)
+            if not label:
+                head_txt = (metiers_dir / s / "index.html").read_text(encoding="utf-8", errors="ignore")[:3500]
+                m_h1 = re.search(r"<h1[^>]*>(.*?)</h1>", head_txt, flags=re.IGNORECASE | re.DOTALL)
+                if m_h1:
+                    raw_h1 = re.sub(r"<[^>]+>", "", m_h1.group(1)).strip()
+                    label = clamp_meta_text(html.unescape(raw_h1), 48)
+                else:
+                    label = s.replace("-", " ").capitalize()
+            ordered_legacy.append((label, s))
+            seen_slugs.add(s)
+
+    return ordered_legacy
+
+
+# ============================================================================
 # MIGRATION & RANGEMENT AUTOMATIQUE DE L'ARBORESCENCE RACINE -> /metiers/<slug>/
 # ============================================================================
 def rewrite_root_metier_urls(html_text: str, all_slugs: set[str]) -> str:
@@ -719,13 +777,11 @@ def rewrite_root_metier_urls(html_text: str, all_slugs: set[str]) -> str:
         return html_text
     sorted_slugs = sorted(all_slugs, key=len, reverse=True)
     slug_alt = "|".join(re.escape(s) for s in sorted_slugs)
-    # 1) URLs absolues https://(www.)spintokeep.com/<slug> -> https://www.spintokeep.com/metiers/<slug>/
     updated = re.sub(
         rf'https?://(?:www\.)?spintokeep\.com/({slug_alt})(/?)(?=["\'\s<>#?]|$)',
         rf"{BASE_URL}/metiers/\1/",
         html_text,
     )
-    # 2) Liens relatifs racine href="/<slug>" -> href="/metiers/<slug>/"
     updated = re.sub(
         rf'(href=["\'])/({slug_alt})(/?)(?=["\'#?])',
         r"\1/metiers/\2/",
@@ -735,10 +791,6 @@ def rewrite_root_metier_urls(html_text: str, all_slugs: set[str]) -> str:
 
 
 def migrate_root_niches_to_metiers(state: dict) -> tuple[set[str], list[str]]:
-    """
-    Déplace automatiquement tous les dossiers métiers français encombrant la racine vers /metiers/<slug>/
-    sans jamais toucher à /, /ar/, /bn/, /de/, /en/, /es/, /hi/, /pt/, /ru/, /zh/ ni aux fichiers principaux.
-    """
     known_niche_slugs = {slugify(n) for n in NICHES_FR}
     metiers_dir = Path("metiers")
     metiers_dir.mkdir(parents=True, exist_ok=True)
@@ -775,7 +827,6 @@ def migrate_root_niches_to_metiers(state: dict) -> tuple[set[str], list[str]]:
         src_index = src_dir / "index.html"
         raw_html = src_index.read_text(encoding="utf-8", errors="ignore")
 
-        # Correction des chemins parents "../" (car la page passe de /<slug>/ à /metiers/<slug>/)
         fixed_html = re.sub(r'(href=["\'])\.\./index\.html(["\'#?])', r"\1/\2", raw_html)
         fixed_html = re.sub(r'((?:href|src|action)=["\'])\.\./', r"\1/", fixed_html)
         fixed_html = rewrite_root_metier_urls(fixed_html, all_metiers_slugs)
@@ -795,7 +846,6 @@ def migrate_root_niches_to_metiers(state: dict) -> tuple[set[str], list[str]]:
 
         atomic_write(dest_dir / "index.html", fixed_html)
 
-        # Déplacement d'éventuels fichiers annexes présents dans l'ancien dossier
         for extra in src_dir.iterdir():
             if extra.name != "index.html" and extra.is_file():
                 shutil.copy2(extra, dest_dir / extra.name)
@@ -804,7 +854,6 @@ def migrate_root_niches_to_metiers(state: dict) -> tuple[set[str], list[str]]:
         migrated_urls.append(canonical_target)
         print(f"  [Migration Arbo] /{src_dir.name}/ -> /metiers/{slug}/")
 
-    # Mise à jour de generated_state.json si d'anciens clusters FR pointaient encore à la racine
     state_changed = False
     for c in state.get("clusters", []):
         fr_info = c.get("fr")
@@ -816,7 +865,6 @@ def migrate_root_niches_to_metiers(state: dict) -> tuple[set[str], list[str]]:
     if state_changed:
         atomic_write(STATE_FILE, json.dumps(state, indent=2, ensure_ascii=False))
 
-    # Mise à jour des liens croisés / hreflang uniquement dans les sous-dossiers SEO (jamais les pages d'accueil)
     seo_subdirs = [
         Path("metiers"), Path("blog"),
         Path("pt/segmentos"), Path("pt/blog"),
@@ -835,7 +883,6 @@ def migrate_root_niches_to_metiers(state: dict) -> tuple[set[str], list[str]]:
 
 
 def update_smart_404_redirector(all_metiers_slugs: set[str]):
-    """Crée/met à jour 404.html pour rediriger instantanément /<ancien-metier>/ vers /metiers/<ancien-metier>/."""
     slugs_json = json.dumps(sorted(all_metiers_slugs), ensure_ascii=False)
     html_404 = f"""<!DOCTYPE html>
 <html lang="fr">
@@ -880,11 +927,9 @@ a.btn.alt {{ background:#E7E1FD; }}
 
 
 def collect_all_fr_metiers_links(state: dict) -> list[tuple[str, str]]:
-    """Liste dans le Hub /metiers/ aussi bien les pages v4/v5 que les anciennes pages migrées."""
     links: list[tuple[str, str]] = []
     seen_urls: set[str] = set()
 
-    # 1) Pages anciennes présentes sur le disque (affichées en premier dans la liste interne, donc après les récentes une fois inversées)
     metiers_dir = Path("metiers")
     cluster_urls = {c["fr"]["landing_url"] for c in state["clusters"] if "fr" in c}
     if metiers_dir.exists():
@@ -907,7 +952,6 @@ def collect_all_fr_metiers_links(state: dict) -> list[tuple[str, str]]:
             links.append((label, url))
             seen_urls.add(url)
 
-    # 2) Clusters v4/v5 récents ajoutés à la fin pour apparaître tout en haut du Hub
     for c in state["clusters"]:
         if "fr" in c and c["fr"]["landing_url"] not in seen_urls:
             links.append((c["fr"]["name"], c["fr"]["landing_url"]))
@@ -917,10 +961,9 @@ def collect_all_fr_metiers_links(state: dict) -> list[tuple[str, str]]:
 
 
 # ============================================================================
-# SITEMAP AUTOMATIQUE COMPLET (TOUTES LANGUES + ANCIENNES & NOUVELLES PAGES)
+# SITEMAP AUTOMATIQUE COMPLET
 # ============================================================================
 def get_git_lastmod_map() -> dict[str, str]:
-    """Récupère en une seule commande la vraie date du dernier commit Git de chaque fichier du dépôt."""
     dates: dict[str, str] = {}
     try:
         res = subprocess.run(
@@ -945,13 +988,6 @@ def get_git_lastmod_map() -> dict[str, str]:
 
 
 def rebuild_full_sitemap(modified_urls: set[str]) -> int:
-    """
-    Scanne automatiquement tout le dépôt pour indexer :
-    - /, /ar/, /bn/, /de/, /en/, /es/, /hi/, /pt/, /ru/, /zh/ (et tout futur dossier langue) sans les modifier
-    - Toutes les anciennes et nouvelles pages métiers (/metiers/*, /pt/segmentos/*, /en/industries/*)
-    - Tous les hubs et articles de blog (/blog/*, /pt/blog/*, /en/blog/*)
-    - Les pages publiques autonomes (ex: carte-fidelite.html, ia.html) non marquées noindex
-    """
     today_str = date.today().isoformat()
     git_dates = get_git_lastmod_map()
 
@@ -1010,7 +1046,6 @@ def rebuild_full_sitemap(modified_urls: set[str]) -> int:
             dir_slug = "/".join(rel_parts[:-1])
             default_u = f"{BASE_URL}/{dir_slug}/"
             url = default_u
-            # Lecture seule du canonical déclaré sur les pages de langues pour éviter toute divergence
             if len(rel_parts) == 2 and is_lang_dir_name(rel_parts[0]):
                 priority_group = 1
                 can_m = re.search(
@@ -1454,7 +1489,7 @@ def update_llms_files(state: dict):
         f"- [Segmentos no Brasil (PT-BR)]({BASE_URL}/pt/segmentos/) | [Blog Brasil]({BASE_URL}/pt/blog/) | [RSS PT-BR]({BASE_URL}/pt/blog/feed.xml)",
         f"- [Industries (EN)]({BASE_URL}/en/industries/) | [Blog EN]({BASE_URL}/en/blog/) | [RSS EN]({BASE_URL}/en/blog/feed.xml)",
     ]
-    for c in state["clusters"][-45:]:
+    for c in state["clusters"][-60:]:
         if all(k in c for k in ("fr", "pt", "en")):
             lines.append(
                 f"- {c['fr']['name']}: [FR]({c['fr']['landing_url']}) | [Guide FR]({c['fr']['blog_url']}) | "
@@ -1524,8 +1559,8 @@ def collect_rich_blogs(state: dict, lang: str) -> list[dict]:
     return items
 
 
-def find_existing_cluster_index(state: dict, niche_fr: str) -> int | None:
-    target_slug = slugify(niche_fr)
+def find_existing_cluster_index(state: dict, niche_fr: str, forced_fr_slug: str | None = None) -> int | None:
+    target_slug = forced_fr_slug or slugify(niche_fr)
     for idx, c in enumerate(state["clusters"]):
         if c.get("niche_fr") == niche_fr:
             return idx
@@ -1537,10 +1572,22 @@ def find_existing_cluster_index(state: dict, niche_fr: str) -> int | None:
     return None
 
 
-def run_phase1_cluster(state: dict, niche_fr: str, today_str: str, force_refresh: bool = False) -> list[str]:
-    existing_idx = find_existing_cluster_index(state, niche_fr) if force_refresh else None
+def run_phase1_cluster(
+    state: dict,
+    niche_fr: str,
+    today_str: str,
+    force_refresh: bool = False,
+    forced_fr_slug: str | None = None,
+) -> list[str]:
+    existing_idx = find_existing_cluster_index(state, niche_fr, forced_fr_slug) if force_refresh else None
     existing_cluster = state["clusters"][existing_idx] if existing_idx is not None else None
-    mode_lbl = "MISE À NIVEAU V5" if existing_cluster else "NOUVEAU CLUSTER V5"
+
+    if forced_fr_slug and existing_cluster is None:
+        mode_lbl = f"REFONTE ANCIEN MÉTIER -> STANDING V5 (/metiers/{forced_fr_slug}/)"
+    elif existing_cluster is not None:
+        mode_lbl = "MISE À JOUR CLUSTER V5"
+    else:
+        mode_lbl = "NOUVEAU CLUSTER V5"
     print(f"=== Phase 1 ({mode_lbl}) : {niche_fr} (FR / PT-BR / EN) ===")
 
     packages: dict[str, MarketClusterPackage] = {}
@@ -1593,7 +1640,12 @@ def run_phase1_cluster(state: dict, niche_fr: str, today_str: str, force_refresh
             l_slug = existing_cluster[lang]["landing_url"].rstrip("/").split("/")[-1]
             b_slug = existing_cluster[lang]["blog_url"].rstrip("/").split("/")[-1]
         else:
-            l_slug = slugify(niche_fr) if lang == "fr" else slugify(pkg.landing_slug)
+            if lang == "fr":
+                l_slug = forced_fr_slug or slugify(niche_fr)
+            else:
+                l_slug = slugify(pkg.landing_slug)
+                if (mkt["landing_base_dir"] / l_slug).exists():
+                    l_slug = f"{l_slug}-{len(state['clusters']) + 1}"
             b_slug = slugify(pkg.blog_slug)
             if b_slug == l_slug or (mkt["blog_dir"] / b_slug).exists():
                 b_slug = f"{b_slug}-{len(state['clusters']) + 1}"
@@ -1821,11 +1873,11 @@ def run_phase1_cluster(state: dict, niche_fr: str, today_str: str, force_refresh
 
     if existing_idx is not None:
         state["clusters"][existing_idx] = cluster_record
-        if niche_fr not in state["completed_fr_niches"]:
-            state["completed_fr_niches"].append(niche_fr)
     else:
-        state["completed_fr_niches"].append(niche_fr)
         state["clusters"].append(cluster_record)
+
+    if niche_fr not in state["completed_fr_niches"]:
+        state["completed_fr_niches"].append(niche_fr)
 
     if TMP_CHECKPOINT.exists():
         TMP_CHECKPOINT.unlink(missing_ok=True)
@@ -1908,7 +1960,7 @@ def run_post_deploy_pings():
     print(f"Vérification de la mise en ligne effective sur GitHub Pages ({probe_url})...")
     for attempt in range(1, 11):
         try:
-            req = urllib.request.Request(probe_url, headers={"User-Agent": "SpinToKeep-SEO-Monitor/5.0"}, method="HEAD")
+            req = urllib.request.Request(probe_url, headers={"User-Agent": "SpinToKeep-SEO-Monitor/5.1"}, method="HEAD")
             with urllib.request.urlopen(req, timeout=10) as r:
                 if r.status == 200:
                     print(f"  URL en ligne confirmée (HTTP 200) après {attempt * 10}s.")
@@ -1964,40 +2016,71 @@ def main():
     today_str = date.today().isoformat()
     all_new_urls: list[str] = []
 
-    # 1) Rangement automatique des anciens dossiers métiers de la racine vers /metiers/<slug>/
+    # 1) Rangement automatique d'éventuels dossiers métiers restés à la racine
     all_metiers_slugs, migrated_urls = migrate_root_niches_to_metiers(state)
     all_new_urls.extend(migrated_urls)
 
-    # 2) Génération des nouveaux clusters du jour (ou 0 si lancement dédié uniquement au nettoyage)
+    # 2) Détection des anciennes pages dans /metiers/ qui n'ont pas encore le standing v5
+    initial_legacy = detect_legacy_metiers()
+    print(f"[Audit Standing v5] {len(initial_legacy)} ancien(s) métier(s) détecté(s) à mettre au nouveau standing.")
+
     force_niche = os.environ.get("FORCE_REFRESH_NICHE", "").strip()
-    raw_runs = os.environ.get("RUNS_COUNT", "1").strip()
-    runs_count = max(0, min(5, int(raw_runs if raw_runs != "" else "1")))
+    raw_runs = os.environ.get("RUNS_COUNT", "auto").strip().lower()
+    if raw_runs in ("", "auto"):
+        # En automatique : 2 refontes par nuit tant qu'il reste d'anciennes pages, puis 1/nuit en croisière
+        runs_count = 2 if initial_legacy else 1
+    else:
+        runs_count = max(0, min(12, int(raw_runs)))
 
     if force_niche:
         targets = [t.strip() for t in force_niche.split(",") if t.strip()]
         for target in targets:
-            matched = next((n for n in NICHES_FR if slugify(n) == slugify(target)), target)
-            urls = run_phase1_cluster(state, matched, today_str, force_refresh=True)
+            t_slug = slugify(target)
+            matched = next((n for n in NICHES_FR if slugify(n) == t_slug), target)
+            forced_slug = t_slug if (Path("metiers") / t_slug / "index.html").exists() else None
+            urls = run_phase1_cluster(state, matched, today_str, force_refresh=True, forced_fr_slug=forced_slug)
             all_new_urls.extend(urls)
-            all_metiers_slugs.add(slugify(matched))
+            all_metiers_slugs.add(forced_slug or slugify(matched))
             atomic_write(STATE_FILE, json.dumps(state, indent=2, ensure_ascii=False))
     elif runs_count > 0:
+        processed_slugs: set[str] = set()
         for _ in range(runs_count):
-            pending = [n for n in NICHES_FR if n not in state["completed_fr_niches"]]
-            if pending:
-                urls = run_phase1_cluster(state, pending[0], today_str, force_refresh=False)
-                all_metiers_slugs.add(slugify(pending[0]))
+            legacy_queue = detect_legacy_metiers(exclude_slugs=processed_slugs)
+            if legacy_queue:
+                # Priorité 1 : Remettre chaque ancien métier existant au standing v5 complet (FR + PT-BR + EN + Blog)
+                niche_label, exact_slug = legacy_queue[0]
+                processed_slugs.add(exact_slug)
+                print(f"-> Mise à niveau ancien métier : {niche_label} (/metiers/{exact_slug}/) — reste {len(legacy_queue) - 1} après celui-ci.")
+                urls = run_phase1_cluster(
+                    state,
+                    niche_label,
+                    today_str,
+                    force_refresh=True,
+                    forced_fr_slug=exact_slug,
+                )
+                all_metiers_slugs.add(exact_slug)
             else:
-                urls = run_phase2_continuous_blogs(state, today_str)
+                # Priorité 2 : Créer les nouveaux métiers inédits de NICHES_FR, puis passer au blog continu
+                completed_slugs = {slugify(n) for n in state["completed_fr_niches"]} | {
+                    c.get("fr", {}).get("landing_url", "").rstrip("/").split("/")[-1]
+                    for c in state["clusters"]
+                    if "fr" in c
+                }
+                pending = [n for n in NICHES_FR if slugify(n) not in completed_slugs]
+                if pending:
+                    urls = run_phase1_cluster(state, pending[0], today_str, force_refresh=False)
+                    all_metiers_slugs.add(slugify(pending[0]))
+                else:
+                    urls = run_phase2_continuous_blogs(state, today_str)
 
             all_new_urls.extend(urls)
             atomic_write(STATE_FILE, json.dumps(state, indent=2, ensure_ascii=False))
 
-    # 3) Maillage interne rétroactif + redirection 404 intelligente pour anciennes URLs racine
+    # 3) Maillage interne rétroactif + redirection 404 pour anciennes URLs racine
     refresh_mesh_ring(state)
     update_smart_404_redirector(all_metiers_slugs)
 
-    # 4) Mise à jour des 6 pages Hubs (avec l'ensemble des métiers FR anciens + nouveaux) et flux RSS
+    # 4) Mise à jour des 6 pages Hubs et des 3 flux RSS
     sectors_hub_urls = {lg: MARKETS[lg]["sectors_index_url"] for lg in MARKETS}
     blog_hub_urls = {lg: f"{MARKETS[lg]['blog_url_prefix']}/" for lg in MARKETS}
 
@@ -2031,12 +2114,13 @@ def main():
         feed_url = write_rss_feed(mkt, rich_bl)
         all_new_urls.extend([mkt["sectors_index_url"], f"{mkt['blog_url_prefix']}/", feed_url])
 
-    # 5) Sitemap complet auto-scanné (toutes langues + ancien + futur) & fichiers GEO
+    # 5) Sitemap complet auto-scanné & fichiers GEO
     total_indexed = rebuild_full_sitemap(set(all_new_urls))
     update_llms_files(state)
 
+    remaining_after = len(detect_legacy_metiers())
     TMP_INDEXNOW_QUEUE.write_text(json.dumps(list(dict.fromkeys(all_new_urls))), encoding="utf-8")
-    print(f"Terminé (v5) : arborescence rangée, {total_indexed} URLs actives dans sitemap.xml, {len(all_new_urls)} URLs en file IndexNow.")
+    print(f"Terminé (v5.1) : {total_indexed} URLs dans sitemap.xml | Anciens métiers restants à moderniser : {remaining_after}.")
 
 
 if __name__ == "__main__":
