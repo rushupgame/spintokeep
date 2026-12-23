@@ -2,16 +2,16 @@ name: SpinToKeep Daily SEO Agent
 
 on:
   schedule:
-    # 03h37 UTC (04h37 Paris hiver / 00h37 Brésil) : créneau creux anti-503
+    # 03h37 UTC (04h37 Paris hiver / 00h37 Brésil) : modernise auto 2 anciens métiers/nuit puis 1 nouveau/nuit
     - cron: '37 3 * * *'
   workflow_dispatch:
     inputs:
       runs_count:
-        description: 'Nombre de clusters à générer (mets 0 pour juste ranger l arbo + reconstruire le sitemap, ou 1 par défaut)'
+        description: 'auto (2 refontes anciens metiers ou 1 nouveau), ou nombre de 0 a 12 pour accelerer'
         required: false
-        default: '1'
+        default: 'auto'
       force_refresh_niche:
-        description: 'Optionnel : métiers déjà créés à régénérer séparés par virgule (ex: Boulangerie, Restaurant)'
+        description: 'Optionnel : forcer un ou plusieurs metiers precis separes par virgule (ex: Barbier, Fleuriste)'
         required: false
         default: ''
 
@@ -25,7 +25,7 @@ concurrency:
 jobs:
   daily-seo-generation:
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 35
     steps:
       - name: Récupérer le dépôt complet (avec dates historiques pour le sitemap)
         uses: actions/checkout@v4
@@ -40,10 +40,10 @@ jobs:
       - name: Installer les dépendances Python
         run: pip install --prefer-binary --quiet google-genai pydantic
 
-      - name: Ranger l'arborescence + Générer SEO/GEO + Sitemap complet
+      - name: Refondre les anciens métiers + Générer SEO/GEO + Sitemap complet
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
-          RUNS_COUNT: ${{ github.event.inputs.runs_count || '1' }}
+          RUNS_COUNT: ${{ github.event.inputs.runs_count || 'auto' }}
           FORCE_REFRESH_NICHE: ${{ github.event.inputs.force_refresh_niche || '' }}
         run: python agent_seo.py
 
@@ -54,7 +54,7 @@ jobs:
           git config user.email "contact@spintokeep.com"
           git add -A
           if ! git diff --staged --quiet; then
-            git commit -m "feat(seo): arborescence propre /metiers/ + sitemap complet auto v5"
+            git commit -m "feat(seo): refonte progressive anciens metiers vers standing v5 + sitemap auto"
             git pull --rebase -X theirs origin main
             git push origin main
             echo "pushed=true" >> "$GITHUB_OUTPUT"
