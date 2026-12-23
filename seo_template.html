@@ -131,45 +131,46 @@
         }
         .nav-cta:hover { transform: translate(2px, 2px); box-shadow: 1px 1px 0 var(--ink); }
 
-        .container { max-width: 1120px; margin: 0 auto; padding: 2.2rem 1.4rem; }
+        .container { max-width: 1120px; margin: 0 auto; padding: 1.9rem 1.4rem; }
         .cv-auto { content-visibility: auto; contain-intrinsic-size: auto 520px; }
-        .breadcrumb { font-size: .88rem; font-weight: 700; margin-bottom: 1.2rem; color: #36393D; }
+        .breadcrumb { font-size: .88rem; font-weight: 700; margin-bottom: 1rem; color: #36393D; }
         .breadcrumb a { color: var(--violet); text-decoration: none; }
         .breadcrumb a:hover { text-decoration: underline; }
 
-        .hero-grid { display: grid; grid-template-columns: 1.13fr .87fr; gap: 2.2rem; align-items: center; }
-        h1, h2 { font-family: var(--font-display); text-transform: uppercase; font-weight: 900; line-height: 1.04; margin: 0 0 1rem; letter-spacing: .3px; }
-        h1 { font-size: clamp(2.25rem, 1.2rem + 3.3vw, 3.85rem); }
-        h2 { font-size: clamp(1.85rem, 1.1rem + 2.3vw, 2.85rem); text-align: center; }
+        .hero-grid { display: grid; grid-template-columns: 1.15fr .85fr; gap: 2.2rem; align-items: start; }
+        h1, h2 { font-family: var(--font-display); text-transform: uppercase; font-weight: 900; line-height: 1.05; margin: 0 0 .85rem; letter-spacing: .3px; }
+        h1 { font-size: clamp(2.05rem, 1.15rem + 2.6vw, 3.25rem); }
+        h2 { font-size: clamp(1.8rem, 1.1rem + 2.2vw, 2.75rem); text-align: center; }
         .kicker {
             display: inline-block; background: var(--lilac); border: 2.5px solid var(--ink); border-radius: 12px;
             padding: 4px 14px; font-weight: 800; font-size: .88rem; box-shadow: 3px 3px 0 var(--ink);
-            transform: rotate(-1.5deg); margin-bottom: .8rem;
+            transform: rotate(-1.5deg); margin-bottom: .7rem;
         }
-        .proof-line { font-weight: 700; font-size: .94rem; margin-bottom: .7rem; }
-        .proof-line .stars { color: #F2B705; -webkit-text-stroke: 1px var(--ink); font-size: 1.1rem; margin-right: 6px; }
-        .hero-sub { font-size: 1.11rem; color: #2F3236; margin: 0 0 1rem; font-weight: 500; }
-        .geo-capsule {
-            background: #fff; border-left: 5px solid var(--violet); border-top: 2px solid var(--ink);
-            border-right: 2px solid var(--ink); border-bottom: 2px solid var(--ink);
-            border-radius: 14px; padding: .85rem 1.05rem; margin: 0 0 1.3rem; font-size: .94rem; color: #2B2D2F;
-            box-shadow: 3px 3px 0 var(--ink);
-        }
+        .proof-line { font-weight: 700; font-size: .93rem; margin-bottom: .6rem; }
+        .proof-line .stars { color: #F2B705; -webkit-text-stroke: 1px var(--ink); font-size: 1.08rem; margin-right: 6px; }
+        .hero-sub { font-size: 1.08rem; color: #2F3236; margin: 0 0 1.15rem; font-weight: 500; }
         .btn-main {
-            display: inline-block; background: var(--butter); color: var(--ink); font-weight: 800; font-size: 1.06rem;
-            text-decoration: none; padding: 15px 26px; border: var(--bw) solid var(--ink); border-radius: 20px;
+            display: inline-block; background: var(--butter); color: var(--ink); font-weight: 800; font-size: 1.05rem;
+            text-decoration: none; padding: 14px 25px; border: var(--bw) solid var(--ink); border-radius: 20px;
             box-shadow: var(--sh); transition: transform .12s ease, box-shadow .12s ease; cursor: pointer;
         }
         .btn-main:hover { transform: translate(3px, 3px); box-shadow: 3px 3px 0 var(--ink); }
         .trial-tag {
-            display: inline-block; margin-top: .85rem; font-size: .88rem; font-weight: 700;
+            display: inline-block; margin-top: .75rem; font-size: .86rem; font-weight: 700;
             background: var(--salmon-soft); border: 2px solid var(--ink); border-radius: 12px; padding: 5px 12px;
+        }
+        .geo-capsule {
+            background: #fff; border-left: 5px solid var(--violet); border-top: 2px solid var(--ink);
+            border-right: 2px solid var(--ink); border-bottom: 2px solid var(--ink);
+            border-radius: 14px; padding: .85rem 1.05rem; margin: 1.15rem 0 0; font-size: .92rem; color: #2B2D2F;
+            box-shadow: 3px 3px 0 var(--ink);
         }
 
         /* Roue Canvas Retina Interactive */
         .wheel-card {
             background: #fff; border: 4px solid var(--ink); border-radius: 28px;
             box-shadow: 8px 8px 0 var(--ink); padding: 1.35rem 1.35rem 1.2rem; text-align: center;
+            margin-top: .25rem;
         }
         .wheel-card-title { font-family: var(--font-display); font-size: 1.5rem; text-transform: uppercase; margin: 0 0 .2rem; }
         .wheel-stage { position: relative; width: 228px; height: 228px; margin: .65rem auto .85rem; }
@@ -382,9 +383,9 @@
                 <div class="proof-line"><span class="stars" aria-hidden="true">★★★★★</span> {{UI_SOCIAL_PROOF}}</div>
                 <h1>{{HERO_H1}}</h1>
                 <p class="hero-sub">{{HERO_SUB}}</p>
-                <aside id="geo-capsule" class="geo-capsule">{{GEO_CAPSULE_TEXT}}</aside>
                 <a href="{{CTA_URL}}" class="btn-main" onclick="trackCta('hero')">{{UI_CTA_MAIN}} ➡️</a><br>
                 <span class="trial-tag">{{UI_TRIAL_BADGE}}</span>
+                <aside id="geo-capsule" class="geo-capsule">{{GEO_CAPSULE_TEXT}}</aside>
             </div>
 
             <aside class="wheel-card" aria-label="{{UI_PRIZE_TITLE}}">
@@ -405,7 +406,7 @@
         </div>
     </section>
 
-    <section class="container" style="padding-top:0;">
+    <section class="container" style="padding-top:.4rem;">
         <div class="games-strip">
             <strong>{{UI_GAMES_STRIP_LABEL}}</strong>
             <div class="games-pills">{{UI_GAMES_PILLS_HTML}}</div>
@@ -525,7 +526,7 @@ function drawDemoWheel() {
     ctx.clearRect(0, 0, canvas.width, canvas.height);
 
     for (let i = 0; i < n; i++) {
-        const start = i * arc, end = start + arc;
+        const start = i * arc, end = start + arc, mid = start + arc / 2;
         ctx.beginPath();
         ctx.moveTo(cx, cy);
         ctx.arc(cx, cy, r, start, end);
@@ -536,16 +537,17 @@ function drawDemoWheel() {
         ctx.strokeStyle = '#2B2D2F';
         ctx.stroke();
 
+        const flip = mid > Math.PI / 2 && mid < (3 * Math.PI) / 2;
         ctx.save();
         ctx.translate(cx, cy);
-        ctx.rotate(start + arc / 2);
-        ctx.textAlign = 'right';
+        ctx.rotate(flip ? mid + Math.PI : mid);
+        ctx.textAlign = flip ? 'left' : 'right';
         ctx.textBaseline = 'middle';
         ctx.fillStyle = '#2B2D2F';
-        ctx.font = '700 21px Outfit, system-ui, sans-serif';
-        const raw = WHEEL_PRIZES[i].label || '';
-        const txt = raw.length > 18 ? raw.slice(0, 17) + '…' : raw;
-        ctx.fillText(txt, r - 20, 0);
+        ctx.font = '800 20px Outfit, system-ui, sans-serif';
+        const clean = (WHEEL_PRIZES[i].label || '').replace(/^[^\p{L}\p{N}+\-€$%]+/u, '').trim();
+        const txt = clean.length > 16 ? clean.slice(0, 15) + '…' : clean;
+        ctx.fillText(txt, flip ? -(r - 24) : (r - 24), 0);
         ctx.restore();
     }
 }
