@@ -39,7 +39,6 @@ INDEXNOW_KEY_FILE = Path(f"{INDEXNOW_KEY}.txt")
 TMP_INDEXNOW_QUEUE = Path("/tmp/spintokeep_indexnow_urls.json")
 TMP_CHECKPOINT = Path("/tmp/spintokeep_cluster_checkpoint.json")
 
-# Dossiers de langues et dossiers système protégés à la racine
 PROTECTED_LANG_DIRS = {
     "ar", "bn", "de", "en", "es", "fr", "hi", "it", "ja", "ko",
     "nl", "pl", "pt", "pt-br", "ru", "tr", "uk", "vi", "zh",
@@ -71,7 +70,6 @@ def get_client() -> genai.Client:
     return _GENAI_CLIENT
 
 
-# Liste complète des métiers triés par potentiel de conversion SaaS B2B
 NICHES_FR = [
     "Boulangerie", "Restaurant", "Coiffeur", "Barbier", "Pizzeria a emporter",
     "Institut de beaute", "Bar a ongles", "Kebab et restauration rapide",
@@ -277,7 +275,7 @@ MARKETS = {
         ],
         "persona": (
             "Você é especialista em SEO local, GEO (otimização para motores de IA), UX de varejo e fidelização no Brasil. "
-            "Escreva em Português do Brasil autêntico, direto e profissional, sem trocadilhos artificiais ou palavras inventadas (vocabulário local: balcão, caixa, comanda, ticket médio, Lista VIP de WhatsApp, Google Perfil da Empresa / Google Maps, Instagram, LGPD). "
+            "Escreva em Português do Brasil autêntico, direto e profissional, sem trocadilhos artificiais, sem palavras inventadas e sem deixar nenhuma palavra em francês nos slugs ou títulos (vocabulário local: balcão, caixa, comanda, ticket médio, Lista VIP de WhatsApp, Google Perfil da Empresa / Google Maps, Instagram, LGPD). "
             "Mostre como exportar o CSV para acionar clientes no WhatsApp nos dias fracos e depender menos das taxas altas de apps de delivery quando aplicável. "
             "Se o nicho tiver restrição no Brasil (como CBD ou vape), adapte naturalmente para 'Tabacaria / Loja de Produtos Naturais e Bem-Estar' respeitando as normas locais; "
             "para clínicas médicas e odontológicas, respeite o código de ética profissional (sem descontos promocionais em procedimentos clínicos). "
@@ -347,7 +345,7 @@ MARKETS = {
             ("Grow reviews & CRM contacts", "Customers scan at checkout with no app download: verify wins at the counter and export opt-in CSV leads."),
         ],
         "persona": (
-            "You are a local SEO, GEO (AI search optimization), retail UX, and customer retention specialist writing in sharp, concrete, professional English (no invented words or awkward puns). "
+            "You are a local SEO, GEO (AI search optimization), retail UX, and customer retention specialist writing in sharp, concrete, professional English (no invented words, no awkward puns, and no French words left in URL slugs). "
             "Weave natural search intent terms: Google Business Profile reviews, Google Maps Local Pack, QR code spin the wheel, digital scratch card, in-store customer retention, average order value, slow hours, GDPR first-party CRM export. "
             "For healthcare clinics, keep rewards strictly ethical and compliant with medical advertising rules. "
             "Pricing: 7-day free trial ($0 today), then €9.90/month (~$11/mo), cancel anytime in one click. "
@@ -395,7 +393,6 @@ MARKETS = {
 }
 
 
-# --- Schémas Pydantic ---
 class WheelPrize(BaseModel):
     label: str = Field(description="Nom court du lot commençant par 1 émoji suivi d'un texte court (12 à 20 caractères max)")
     weight_percent: int = Field(description="Probabilité entière entre 5 et 60 (la somme des 4 lots doit faire 100)")
@@ -432,7 +429,7 @@ class BlogSection(BaseModel):
 
 
 class StandaloneBlogArticle(BaseModel):
-    blog_slug: str = Field(description="Slug URL court sans accent avec tirets dans la langue cible (3 à 7 mots)")
+    blog_slug: str = Field(description="Slug URL court sans accent avec tirets, intégralement dans la langue cible (3 à 6 mots)")
     blog_seo_title: str = Field(description="Balise Title SEO accrocheuse entre 48 et 60 caractères")
     blog_seo_desc: str = Field(description="Meta description orientée clic entre 135 et 155 caractères")
     article_h1: str = Field(description="Titre H1 clair, professionnel et naturel incluant le métier (aucun mot inventé ni calembour)")
@@ -450,7 +447,12 @@ class StandaloneBlogArticle(BaseModel):
 
 class MarketClusterPackage(StandaloneBlogArticle):
     localized_niche_name: str = Field(description="Nom naturel du métier dans la langue cible")
-    landing_slug: str = Field(description="Slug URL court du métier sans accent avec tirets dans la langue cible")
+    landing_slug: str = Field(
+        description=(
+            "Slug URL court (1 à 3 mots) du métier traduit dans la langue cible, sans accent et avec tirets "
+            "(ex PT-BR: 'salao-de-beleza', ex EN: 'hair-salon' — aucun mot français résiduel en PT ou EN)"
+        )
+    )
     landing_seo_title: str = Field(description="Balise Title SEO Landing Page entre 48 et 60 caractères")
     landing_seo_desc: str = Field(description="Meta description Landing Page entre 135 et 155 caractères")
     hero_h1: str = Field(
@@ -494,7 +496,6 @@ def is_lang_dir_name(name: str) -> bool:
 
 
 def is_protected_core_file(path: Path) -> bool:
-    """Verrou de protection sur /index.html et les /<lang>/index.html (/es, /pt, /en, /de, etc.)."""
     try:
         rel_parts = path.resolve().relative_to(Path.cwd().resolve()).parts
     except ValueError:
@@ -516,10 +517,13 @@ def atomic_write(path: Path, content: str):
 
 
 def generate_resilient(prompt: str, system_instruction: str, schema, temperature: float = 0.35):
+    """Bascule rapide vers gemini-3.5-flash / 2.5-flash dès 2 pics 503 pour éviter les runs de 17 min."""
     client = get_client()
     last_error = None
-    for model_name in MODEL_CANDIDATES:
-        for attempt in range(1, 5):
+    for m_idx, model_name in enumerate(MODEL_CANDIDATES):
+        is_last_model = m_idx == (len(MODEL_CANDIDATES) - 1)
+        max_attempts = 4 if is_last_model else 2
+        for attempt in range(1, max_attempts + 1):
             try:
                 resp = client.models.generate_content(
                     model=model_name,
@@ -541,12 +545,13 @@ def generate_resilient(prompt: str, system_instruction: str, schema, temperature
                     print(f"  [Modèle {model_name} indisponible (404)] Passage au modèle suivant...")
                     break
                 retryable = any(c in err_str for c in ("503", "429", "UNAVAILABLE", "RESOURCE_EXHAUSTED", "overloaded", "500", "502", "504"))
-                if retryable and attempt < 4:
-                    wait_s = (12 * (2 ** (attempt - 1))) + random.uniform(1.5, 5.0)
-                    print(f"  [{model_name} essai {attempt}/4] Pic API ({err_str[:65]}...). Pause {wait_s:.1f}s...")
+                if retryable and attempt < max_attempts:
+                    base_wait = 10 if is_last_model else 6
+                    wait_s = (base_wait * (2 ** (attempt - 1))) + random.uniform(1.0, 2.5)
+                    print(f"  [{model_name} essai {attempt}/{max_attempts}] Pic API ({err_str[:65]}...). Pause {wait_s:.1f}s...")
                     time.sleep(wait_s)
                 else:
-                    print(f"  [Erreur sur {model_name}] {err_str[:110]}")
+                    print(f"  [Bascule depuis {model_name}] {err_str[:95]}")
                     break
     raise RuntimeError(f"Échec après cascade complète des modèles : {last_error}")
 
@@ -709,11 +714,7 @@ def org_schema_node() -> dict:
     }
 
 
-# ============================================================================
-# DÉTECTION & REFONTE DES ANCIENS MÉTIERS VERS LE STANDING V5
-# ============================================================================
 def is_v5_upgraded_landing(index_path: Path) -> bool:
-    """Vérifie si une page /metiers/<slug>/index.html possède déjà le gabarit v4/v5 (roue canvas + anneau mesh)."""
     if not index_path.exists():
         return False
     txt = index_path.read_text(encoding="utf-8", errors="ignore")
@@ -721,10 +722,6 @@ def is_v5_upgraded_landing(index_path: Path) -> bool:
 
 
 def detect_legacy_metiers(exclude_slugs: set[str] | None = None) -> list[tuple[str, str]]:
-    """
-    Scanne /metiers/*/index.html et retourne la file ordonnée [(nom_metier_fr, slug_exact_dossier), ...]
-    de tous les anciens métiers qui ne sont pas encore au nouveau standing v5.
-    """
     metiers_dir = Path("metiers")
     if not metiers_dir.exists():
         return []
@@ -744,14 +741,12 @@ def detect_legacy_metiers(exclude_slugs: set[str] | None = None) -> list[tuple[s
     ordered_legacy: list[tuple[str, str]] = []
     seen_slugs: set[str] = set()
 
-    # 1) Ordre prioritaire business selon NICHES_FR
     for niche_fr in NICHES_FR:
         s = slugify(niche_fr)
         if s in legacy_slugs_on_disk and s not in seen_slugs:
             ordered_legacy.append((niche_fr, s))
             seen_slugs.add(s)
 
-    # 2) Tout éventuel ancien dossier métier hors liste NICHES_FR pour n'en laisser aucun derrière
     for s in sorted(legacy_slugs_on_disk):
         if s not in seen_slugs:
             label = PRETTY_FR_LABELS.get(s)
@@ -769,9 +764,6 @@ def detect_legacy_metiers(exclude_slugs: set[str] | None = None) -> list[tuple[s
     return ordered_legacy
 
 
-# ============================================================================
-# MIGRATION & RANGEMENT AUTOMATIQUE DE L'ARBORESCENCE RACINE -> /metiers/<slug>/
-# ============================================================================
 def rewrite_root_metier_urls(html_text: str, all_slugs: set[str]) -> str:
     if not all_slugs:
         return html_text
@@ -960,9 +952,6 @@ def collect_all_fr_metiers_links(state: dict) -> list[tuple[str, str]]:
     return links
 
 
-# ============================================================================
-# SITEMAP AUTOMATIQUE COMPLET
-# ============================================================================
 def get_git_lastmod_map() -> dict[str, str]:
     dates: dict[str, str] = {}
     try:
@@ -1085,9 +1074,6 @@ def rebuild_full_sitemap(modified_urls: set[str]) -> int:
     return len(ordered_urls)
 
 
-# ============================================================================
-# RENDU DES PAGES V5 (LANDING PAGES, BLOGS, HUBS, RSS, LLMS.TXT)
-# ============================================================================
 def render_blog_file(
     lang: str,
     art: StandaloneBlogArticle,
@@ -1629,7 +1615,7 @@ def run_phase1_cluster(
             )
             checkpoint[lang] = pkg.model_dump()
             TMP_CHECKPOINT.write_text(json.dumps({"niche_fr": niche_fr, "langs": checkpoint}, ensure_ascii=False), encoding="utf-8")
-            time.sleep(2.2)
+            time.sleep(2.0)
 
         pkg.hero_h1 = sanitize_heading(pkg.hero_h1, lang, pkg.localized_niche_name)
         pkg.problematique_h2 = sanitize_heading(pkg.problematique_h2, lang, pkg.localized_niche_name)
@@ -1923,7 +1909,7 @@ def run_phase2_continuous_blogs(state: dict, today_str: str) -> list[str]:
             art.blog_slug = b_slug
             articles[lang] = art
             blog_urls[lang] = f"{mkt['blog_url_prefix']}/{b_slug}/"
-            time.sleep(2.2)
+            time.sleep(2.0)
 
         record = {"cluster_index": c_idx, "date": today_str}
         for lang in MARKETS:
@@ -1960,7 +1946,7 @@ def run_post_deploy_pings():
     print(f"Vérification de la mise en ligne effective sur GitHub Pages ({probe_url})...")
     for attempt in range(1, 11):
         try:
-            req = urllib.request.Request(probe_url, headers={"User-Agent": "SpinToKeep-SEO-Monitor/5.1"}, method="HEAD")
+            req = urllib.request.Request(probe_url, headers={"User-Agent": "SpinToKeep-SEO-Monitor/5.2"}, method="HEAD")
             with urllib.request.urlopen(req, timeout=10) as r:
                 if r.status == 200:
                     print(f"  URL en ligne confirmée (HTTP 200) après {attempt * 10}s.")
@@ -2009,25 +1995,32 @@ def main():
         run_post_deploy_pings()
         return
 
-    if not INDEXNOW_KEY_FILE.exists():
-        atomic_write(INDEXNOW_KEY_FILE, INDEXNOW_KEY)
+    daily_guard = os.environ.get("DAILY_GUARD", "false").strip().lower() == "true"
+    force_niche = os.environ.get("FORCE_REFRESH_NICHE", "").strip()
 
     state = load_state()
     today_str = date.today().isoformat()
+
+    # Verrou anti-doublon journalier pour les déclenchements automatiques (cron GitHub + Google Apps Script)
+    if daily_guard and not force_niche and state.get("last_auto_run_date") == today_str:
+        if TMP_INDEXNOW_QUEUE.exists():
+            TMP_INDEXNOW_QUEUE.unlink(missing_ok=True)
+        print(f"[Verrou Quotidien] La fournée automatique du {today_str} a déjà tourné. Arrêt propre sans doublon.")
+        return
+
+    if not INDEXNOW_KEY_FILE.exists():
+        atomic_write(INDEXNOW_KEY_FILE, INDEXNOW_KEY)
+
     all_new_urls: list[str] = []
 
-    # 1) Rangement automatique d'éventuels dossiers métiers restés à la racine
     all_metiers_slugs, migrated_urls = migrate_root_niches_to_metiers(state)
     all_new_urls.extend(migrated_urls)
 
-    # 2) Détection des anciennes pages dans /metiers/ qui n'ont pas encore le standing v5
     initial_legacy = detect_legacy_metiers()
-    print(f"[Audit Standing v5] {len(initial_legacy)} ancien(s) métier(s) détecté(s) à mettre au nouveau standing.")
+    print(f"[Audit Standing v5.2] {len(initial_legacy)} ancien(s) métier(s) détecté(s) à mettre au nouveau standing.")
 
-    force_niche = os.environ.get("FORCE_REFRESH_NICHE", "").strip()
     raw_runs = os.environ.get("RUNS_COUNT", "auto").strip().lower()
     if raw_runs in ("", "auto"):
-        # En automatique : 2 refontes par nuit tant qu'il reste d'anciennes pages, puis 1/nuit en croisière
         runs_count = 2 if initial_legacy else 1
     else:
         runs_count = max(0, min(12, int(raw_runs)))
@@ -2047,7 +2040,6 @@ def main():
         for _ in range(runs_count):
             legacy_queue = detect_legacy_metiers(exclude_slugs=processed_slugs)
             if legacy_queue:
-                # Priorité 1 : Remettre chaque ancien métier existant au standing v5 complet (FR + PT-BR + EN + Blog)
                 niche_label, exact_slug = legacy_queue[0]
                 processed_slugs.add(exact_slug)
                 print(f"-> Mise à niveau ancien métier : {niche_label} (/metiers/{exact_slug}/) — reste {len(legacy_queue) - 1} après celui-ci.")
@@ -2060,7 +2052,6 @@ def main():
                 )
                 all_metiers_slugs.add(exact_slug)
             else:
-                # Priorité 2 : Créer les nouveaux métiers inédits de NICHES_FR, puis passer au blog continu
                 completed_slugs = {slugify(n) for n in state["completed_fr_niches"]} | {
                     c.get("fr", {}).get("landing_url", "").rstrip("/").split("/")[-1]
                     for c in state["clusters"]
@@ -2076,11 +2067,13 @@ def main():
             all_new_urls.extend(urls)
             atomic_write(STATE_FILE, json.dumps(state, indent=2, ensure_ascii=False))
 
-    # 3) Maillage interne rétroactif + redirection 404 pour anciennes URLs racine
+        if daily_guard:
+            state["last_auto_run_date"] = today_str
+            atomic_write(STATE_FILE, json.dumps(state, indent=2, ensure_ascii=False))
+
     refresh_mesh_ring(state)
     update_smart_404_redirector(all_metiers_slugs)
 
-    # 4) Mise à jour des 6 pages Hubs et des 3 flux RSS
     sectors_hub_urls = {lg: MARKETS[lg]["sectors_index_url"] for lg in MARKETS}
     blog_hub_urls = {lg: f"{MARKETS[lg]['blog_url_prefix']}/" for lg in MARKETS}
 
@@ -2114,13 +2107,12 @@ def main():
         feed_url = write_rss_feed(mkt, rich_bl)
         all_new_urls.extend([mkt["sectors_index_url"], f"{mkt['blog_url_prefix']}/", feed_url])
 
-    # 5) Sitemap complet auto-scanné & fichiers GEO
     total_indexed = rebuild_full_sitemap(set(all_new_urls))
     update_llms_files(state)
 
     remaining_after = len(detect_legacy_metiers())
     TMP_INDEXNOW_QUEUE.write_text(json.dumps(list(dict.fromkeys(all_new_urls))), encoding="utf-8")
-    print(f"Terminé (v5.1) : {total_indexed} URLs dans sitemap.xml | Anciens métiers restants à moderniser : {remaining_after}.")
+    print(f"Terminé (v5.2) : {total_indexed} URLs dans sitemap.xml | Anciens métiers restants à moderniser : {remaining_after}.")
 
 
 if __name__ == "__main__":
