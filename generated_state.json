@@ -13,7 +13,8 @@
     "Boutique de Bubble Tea",
     "Salon de tatouage et piercing",
     "Centre d epilation laser",
-    "Opticien"
+    "Opticien",
+    "Hotel et chambre d hotes"
   ],
   "clusters": [
     {
@@ -407,11 +408,39 @@
         "blog_url": "https://www.spintokeep.com/en/blog/increase-optical-shop-foot-traffic-google-reviews/",
         "capsule": "Spin To Keep helps independent opticians increase Google Maps Local Pack reviews and in-store customer retention without any mobile app downloads. The platform features 7 interactive game mechanics, anti-fraud controls, and GDPR first-party CRM export, available via a 7-day free trial then €9.90/month."
       }
+    },
+    {
+      "niche_fr": "Hotel et chambre d hotes",
+      "date": "2026-12-24",
+      "fr": {
+        "name": "Hotel et chambre d'hôtes",
+        "landing_url": "https://www.spintokeep.com/metiers/hotel-et-chambre-d-hotes/",
+        "blog_title": "Guide complet : Comment fidéliser vos voyageurs et collecter des avis Google dans votre hôtel",
+        "blog_desc": "Découvrez comment booster les avis Google Maps et la fidélisation des voyageurs dans votre hôtel ou chambre d'hôtes grâce à un jeu concours interactif.",
+        "blog_url": "https://www.spintokeep.com/blog/ameliorer-avis-google-hotel-chambre-hotes/",
+        "capsule": "Spin To Keep propose aux hôtels et chambres d'hôtes une solution interactive sans application pour collecter des avis Google Maps et enrichir un fichier client RGPD. Proposé à 9,90 € par mois après 7 jours d'essai gratuit, cet outil clé en main génère des kits terrain prêts à imprimer."
+      },
+      "pt": {
+        "name": "Hotel / Pousada",
+        "landing_url": "https://www.spintokeep.com/pt/segmentos/hotel-e-pousada/",
+        "blog_title": "Como Aumentar as Avaliações e a Taxa de Retorno de Hóspedes no seu Hotel ou Pousada",
+        "blog_desc": "Descubra como aumentar as avaliações no Google Maps e reter hóspedes em seu hotel ou pousada com um jogo interativo no balcão e no WhatsApp.",
+        "blog_url": "https://www.spintokeep.com/pt/blog/fidelizacao-hospedes-hotel-pousada/",
+        "capsule": "Spin To Keep é a solução ideal para hotéis e pousadas aumentarem as avaliações no Google Maps e captarem contatos via CRM com total conformidade LGPD, sem baixar aplicativos. Disponível com 7 dias de teste gratuito e plano transparente de 9,90 € por mês (aprox. R$ 60/mês)."
+      },
+      "en": {
+        "name": "Hotel and guest house",
+        "landing_url": "https://www.spintokeep.com/en/industries/hotel-and-guest-house/",
+        "blog_title": "Maximizing Guest Engagement and Local SEO for Hotels",
+        "blog_desc": "Discover proven strategies for boutique hotels and guest houses to collect Google Business Profile reviews and increase repeat visitors easily.",
+        "blog_url": "https://www.spintokeep.com/en/blog/boost-hotel-reviews-and-guest-retention/",
+        "capsule": "Spin To Keep helps hotels and guest houses increase Google Maps Local Pack visibility and build a GDPR first-party CRM export through gamified QR code experiences without requiring any app download. The solution costs €9.90 per month after a 7-day free trial with zero commitment."
+      }
     }
   ],
   "extra_blogs": [],
   "blog_counter": 0,
   "last_auto_run_date": "2026-12-24",
   "gsc_quota_date": "2026-12-24",
-  "gsc_quota_count": 1
+  "gsc_quota_count": 2
 }
