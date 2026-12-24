@@ -12,7 +12,8 @@
     "Fleuriste",
     "Boutique de Bubble Tea",
     "Salon de tatouage et piercing",
-    "Centre d epilation laser"
+    "Centre d epilation laser",
+    "Opticien"
   ],
   "clusters": [
     {
@@ -378,9 +379,39 @@
         "blog_url": "https://www.spintokeep.com/en/blog/laser-hair-removal-retention-guide/",
         "capsule": "Spin To Keep helps laser hair removal clinics increase Google Maps Local Pack visibility and client retention through browser-based interactive games like the digital scratch card. The platform collects first-party CRM data under strict GDPR standards without requiring an app. Pricing starts with a 7-day free trial, then €9.90/month."
       }
+    },
+    {
+      "niche_fr": "Opticien",
+      "date": "2026-12-24",
+      "fr": {
+        "name": "Opticien",
+        "landing_url": "https://www.spintokeep.com/metiers/opticien/",
+        "blog_title": "Stratégie de fidélisation et d'avis Google pour votre magasin d'optique",
+        "blog_desc": "Découvrez comment augmenter vos avis Google Maps et dynamiser la fidélisation de vos clients opticiens grâce à des jeux interactifs sur QR code.",
+        "blog_url": "https://www.spintokeep.com/blog/fidelisation-client-opticien-avis-google/",
+        "capsule": "Spin To Keep accompagne les opticiens pour multiplier les avis Google Maps et collecter des contacts clients conformes RGPD grâce à 7 mécaniques de jeux interactifs sur QR code. Sans application ni tablette dédiée, la solution est accessible dès 9,90 € TTC/mois après 7 jours d'essai gratuit."
+      },
+      "pt": {
+        "name": "Ótica",
+        "landing_url": "https://www.spintokeep.com/pt/segmentos/otica/",
+        "blog_title": "Estratégias Práticas para Fidelizar Clientes em Óticas e Lojas de Óculos",
+        "blog_desc": "Descubra como fidelizar clientes na sua ótica, aumentar avaliações no Google Maps e impulsionar vendas sem depender de aplicativos caros.",
+        "blog_url": "https://www.spintokeep.com/pt/blog/estrategias-fidelizacao-otica-brasil/",
+        "capsule": "Desenvolvido para óticas, o Spin To Keep integra o Google Perfil da Empresa e o CRM com foco em LGPD por meio de 7 mecânicas de jogos interativos sem aplicativo. Disponível com 7 dias de teste gratuito e depois por apenas 9,90 euros por mês."
+      },
+      "en": {
+        "name": "Optician",
+        "landing_url": "https://www.spintokeep.com/en/industries/optician/",
+        "blog_title": "How Opticians Can Boost In-Store Customer Retention and Google Reviews",
+        "blog_desc": "Discover how opticians use gamified QR codes to boost Google Business Profile reviews, increase average order value, and build customer loyalty easily.",
+        "blog_url": "https://www.spintokeep.com/en/blog/increase-optical-shop-foot-traffic-google-reviews/",
+        "capsule": "Spin To Keep helps independent opticians increase Google Maps Local Pack reviews and in-store customer retention without any mobile app downloads. The platform features 7 interactive game mechanics, anti-fraud controls, and GDPR first-party CRM export, available via a 7-day free trial then €9.90/month."
+      }
     }
   ],
   "extra_blogs": [],
   "blog_counter": 0,
-  "last_auto_run_date": "2026-12-24"
+  "last_auto_run_date": "2026-12-24",
+  "gsc_quota_date": "2026-12-24",
+  "gsc_quota_count": 1
 }
