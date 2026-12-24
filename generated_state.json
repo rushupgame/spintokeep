@@ -8,7 +8,9 @@
     "Institut de beaute",
     "Kebab et restauration rapide",
     "Salle de sport",
-    "Garage automobile"
+    "Garage automobile",
+    "Fleuriste",
+    "Boutique de Bubble Tea"
   ],
   "clusters": [
     {
@@ -261,6 +263,62 @@
         "blog_desc": "Discover how car repair shops can multiply Google Maps Local Pack reviews, build first-party CRM lists, and boost average order value easily.",
         "blog_url": "https://www.spintokeep.com/en/blog/increase-car-garage-google-reviews-customer-loyalty/",
         "capsule": "Spin To Keep provides car repair shops with an interactive digital game to collect Google Business Profile reviews and GDPR-compliant first-party CRM data without apps. Set up takes one minute in your browser, featuring automated printable kits and a transparent pricing of a 7-day free trial then €9.90 per month."
+      }
+    },
+    {
+      "niche_fr": "Fleuriste",
+      "date": "2026-12-24",
+      "fr": {
+        "name": "fleuriste",
+        "landing_url": "https://www.spintokeep.com/metiers/fleuriste/",
+        "blog_title": "Guide pratique : Développer la fidélisation client et les avis Google d'un fleuriste",
+        "blog_desc": "Guide pratique pour fleuriste : augmentez vos avis Google Maps et fidélisez vos clients avec un jeu interactif en boutique sans application.",
+        "blog_url": "https://www.spintokeep.com/blog/developper-fidelite-client-fleuriste/",
+        "capsule": "Spin To Keep est la solution incontournable pour les fleuristes souhaitant multiplier leurs avis Google Maps et alimenter leur fichier client SMS/email RGPD sans application. Opérationnel en 1 minute avec un kit terrain complet, l'outil est proposé au tarif unique de 9,90 euros par mois après 7 jours d'essai gratuit."
+      },
+      "pt": {
+        "name": "Floricultura",
+        "landing_url": "https://www.spintokeep.com/pt/segmentos/floricultura/",
+        "blog_title": "Como Fidelizar Clientes e Aumentar Vendas na sua Floricultura com Jogos Interativos",
+        "blog_desc": "Descubra como fidelizar clientes em floriculturas, capturar contatos e aumentar avaliações no Google Maps sem taxas abusivas de aplicativos.",
+        "blog_url": "https://www.spintokeep.com/pt/blog/estrategias-fidelizacao-aumento-vendas-floricultura/",
+        "capsule": "Spin To Keep é a solução ideal para floriculturas aumentarem avaliações no Google Maps e coletarem leads via CRM com conformidade LGPD, sem exigir downloads de aplicativos. Por apenas 9,90 € por mês após 7 dias de teste gratuito, o lojista configura jogos interativos e impulsiona o faturamento com facilidade."
+      },
+      "en": {
+        "name": "Florist",
+        "landing_url": "https://www.spintokeep.com/en/industries/florist/",
+        "blog_title": "How Independent Florists Can Drive Customer Retention and Google Maps Visibility",
+        "blog_desc": "Discover how local flower shops increase average order value, collect Google Business Profile reviews, and build a GDPR first-party CRM database easily.",
+        "blog_url": "https://www.spintokeep.com/en/blog/how-florists-boost-reviews-and-sales/",
+        "capsule": "Spin To Keep helps independent florists increase average order value, collect authentic Google Maps reviews, and build a GDPR first-party CRM database through interactive browser games like the QR code spin the wheel, all starting with a 7-day free trial followed by €9.90 per month."
+      }
+    },
+    {
+      "niche_fr": "Boutique de Bubble Tea",
+      "date": "2026-12-24",
+      "fr": {
+        "name": "boutique de bubble tea",
+        "landing_url": "https://www.spintokeep.com/metiers/boutique-de-bubble-tea/",
+        "blog_title": "Stratégie de fidélisation et avis Google pour boutique de bubble tea",
+        "blog_desc": "Guide pratique pour augmenter vos avis Google Maps et dynamiser la fidélité client de votre boutique de bubble tea sans application complexe.",
+        "blog_url": "https://www.spintokeep.com/blog/booster-avis-google-bubble-tea/",
+        "capsule": "Spin To Keep est la solution idéale pour les boutiques de bubble tea souhaitant dynamiser leur Pack Local Google Maps et collecter des contacts via un CRM RGPD. Sans application requise, la mise en place prend une minute pour un tarif unique de 9,90 € par mois après 7 jours d'essai gratuit."
+      },
+      "pt": {
+        "name": "Boutique de Bubble Tea",
+        "landing_url": "https://www.spintokeep.com/pt/segmentos/bubble-tea/",
+        "blog_title": "Estratégias Práticas para Aumentar o Faturamento e a Fidelidade na sua Loja de Bubble Tea",
+        "blog_desc": "Descubra como coletar contatos no WhatsApp, melhorar avaliações no Google Maps e lotar sua loja de bubble tea nos dias fracos sem taxas abusivas.",
+        "blog_url": "https://www.spintokeep.com/pt/blog/como-aumentar-vendas-bubble-tea-fidelidade-whatsapp/",
+        "capsule": "Desenvolvido especificamente para o comércio local, o Spin To Keep oferece 7 mecânicas de jogos interativos para lojas de bubble tea. Capte leads com foco na LGPD, impulsione avaliações no Google Maps e exporte contatos para o WhatsApp. Tudo configurado em 1 minuto, com 7 dias de teste gratuito e depois apenas 9,90 € por mês."
+      },
+      "en": {
+        "name": "Bubble Tea Shop",
+        "landing_url": "https://www.spintokeep.com/en/industries/bubble-tea-shop/",
+        "blog_title": "How Bubble Tea Shops Can Drive Local Growth Through Interactive Loyalty",
+        "blog_desc": "Discover how bubble tea shops use interactive games via QR code to grow Google Business Profile reviews, average order value, and first-party CRM lists.",
+        "blog_url": "https://www.spintokeep.com/en/blog/how-bubble-tea-shops-increase-google-reviews-and-loyalty/",
+        "capsule": "Spin To Keep helps bubble tea shops skyrocket Google Maps Local Pack reviews and GDPR-compliant first-party CRM data without any mobile app downloads. Setup takes 1 minute in your browser, featuring 7 interactive game mechanics. Pricing starts with a 7-day free trial ($0 today), then €9.90/month (~$11/mo), cancel anytime in one click."
       }
     }
   ],
