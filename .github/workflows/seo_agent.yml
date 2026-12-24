@@ -2,18 +2,23 @@ name: SpinToKeep Daily SEO Agent
 
 on:
   schedule:
-    # 03h37 UTC (04h37 Paris hiver / 00h37 Brésil) : modernise auto 2 anciens métiers/nuit puis 1 nouveau/nuit
     - cron: '37 3 * * *'
+    - cron: '23 5 * * *'
+    - cron: '14 7 * * *'
   workflow_dispatch:
     inputs:
       runs_count:
-        description: 'auto (2 refontes anciens metiers ou 1 nouveau), ou nombre de 0 a 12 pour accelerer'
+        description: 'auto (2 refontes anciens metiers ou 1 nouveau), ou nombre de 0 a 12'
         required: false
         default: 'auto'
       force_refresh_niche:
-        description: 'Optionnel : forcer un ou plusieurs metiers precis separes par virgule (ex: Barbier, Fleuriste)'
+        description: 'Optionnel : forcer un ou plusieurs metiers separes par virgule'
         required: false
         default: ''
+      daily_guard:
+        description: 'Verrou anti-doublon journalier (laisser false en manuel, true pour reveil auto)'
+        required: false
+        default: 'false'
 
 permissions:
   contents: write
@@ -45,6 +50,7 @@ jobs:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           RUNS_COUNT: ${{ github.event.inputs.runs_count || 'auto' }}
           FORCE_REFRESH_NICHE: ${{ github.event.inputs.force_refresh_niche || '' }}
+          DAILY_GUARD: ${{ github.event_name == 'schedule' && 'true' || github.event.inputs.daily_guard || 'false' }}
         run: python agent_seo.py
 
       - name: Publier sur GitHub Pages
@@ -54,7 +60,7 @@ jobs:
           git config user.email "contact@spintokeep.com"
           git add -A
           if ! git diff --staged --quiet; then
-            git commit -m "feat(seo): refonte progressive anciens metiers vers standing v5 + sitemap auto"
+            git commit -m "feat(seo): refonte progressive anciens metiers vers standing v5.2 + sitemap auto"
             git pull --rebase -X theirs origin main
             git push origin main
             echo "pushed=true" >> "$GITHUB_OUTPUT"
