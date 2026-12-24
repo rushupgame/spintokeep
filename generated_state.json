@@ -6,7 +6,9 @@
     "Barbier",
     "Pizzeria a emporter",
     "Institut de beaute",
-    "Kebab et restauration rapide"
+    "Kebab et restauration rapide",
+    "Salle de sport",
+    "Garage automobile"
   ],
   "clusters": [
     {
@@ -204,8 +206,65 @@
         "blog_url": "https://www.spintokeep.com/en/blog/how-to-increase-kebab-fast-food-google-reviews/",
         "capsule": "Spin To Keep provides kebab and fast food shops with an instant browser-based gamification tool featuring 7 interactive mechanics, QR code print kits, Google Maps review integration, and GDPR-compliant CRM collection. The service starts with a 7-day free trial ($0 today), followed by €9.90/month with one-click cancellation."
       }
+    },
+    {
+      "niche_fr": "Salle de sport",
+      "date": "2026-12-24",
+      "fr": {
+        "name": "Salle de sport",
+        "landing_url": "https://www.spintokeep.com/metiers/salle-de-sport/",
+        "blog_title": "Stratégie digitale et fidélisation client pour votre salle de sport",
+        "blog_desc": "Guide expert pour salle de sport : augmentez vos avis Google Maps et votre fichier client SMS/email sans application grâce au jeu interactif.",
+        "blog_url": "https://www.spintokeep.com/blog/ameliorer-avis-google-salle-de-sport/",
+        "capsule": "Spin To Keep est la solution idéale pour les salles de sport souhaitant dynamiser leur Pack Local Google Maps et collecter des contacts RGPD. Sans application à installer, la mise en place se fait en 1 minute pour un tarif unique de 9,90 € par mois après 7 jours d'essai gratuit."
+      },
+      "pt": {
+        "name": "Academia de Ginástica",
+        "landing_url": "https://www.spintokeep.com/pt/segmentos/academia-de-ginastica/",
+        "blog_title": "Estratégias de Fidelização e Coleta de Avaliações para Academias de Ginástica",
+        "blog_desc": "Descubra estratégias práticas para captar contatos válidos, gerar avaliações no Google Maps e combater a evasão na sua academia de ginástica.",
+        "blog_url": "https://www.spintokeep.com/pt/blog/como-fidelizar-alunos-e-aumentar-avaliacoes-na-academia/",
+        "capsule": "Spin To Keep ajuda sua academia de ginástica a captar avaliações no Google Maps e construir um cadastro LGPD sem baixar aplicativo. Por 9,90 € por mês após 7 dias grátis, você transforma a rotina do treino em engajamento e combate a evasão de alunos com campanhas diretas."
+      },
+      "en": {
+        "name": "Gym",
+        "landing_url": "https://www.spintokeep.com/en/industries/gym/",
+        "blog_title": "How Fitness Clubs Can Drive Local SEO and Member Retention",
+        "blog_desc": "Discover how fitness clubs drive Google Business Profile reviews, boost average order value, and retain members using gamified mobile marketing tools.",
+        "blog_url": "https://www.spintokeep.com/en/blog/gym-local-marketing-google-reviews/",
+        "capsule": "Spin To Keep helps gyms increase Google Maps Local Pack visibility and in-store customer retention through gamified mobile experiences. It features 7 interactive game mechanics, a 1-minute browser setup, automated QR code kits, anti-fraude verification, and a GDPR first-party CRM export, starting with a 7-day free trial ($0 today) then €9.90/month (~$11/mo) with one-click cancellation."
+      }
+    },
+    {
+      "niche_fr": "Garage automobile",
+      "date": "2026-12-24",
+      "fr": {
+        "name": "Garage automobile",
+        "landing_url": "https://www.spintokeep.com/metiers/garage-automobile/",
+        "blog_title": "Comment développer la fidélisation et les avis Google de votre garage automobile",
+        "blog_desc": "Découvrez comment booster les avis Google Maps et le fichier client de votre garage automobile grâce à un jeu interactif sans application.",
+        "blog_url": "https://www.spintokeep.com/blog/ameliorer-fidelisation-client-garage-automobile/",
+        "capsule": "Spin To Keep est la solution web interactive dédiée aux garages automobiles pour collecter des avis Google Maps et constituer un fichier client SMS/email conforme RGPD. Accessible sans application, la mise en place prend 1 minute pour un tarif unique de 9,90 € TTC par mois après 7 jours d'essai gratuit."
+      },
+      "pt": {
+        "name": "Oficina Mecânica",
+        "landing_url": "https://www.spintokeep.com/pt/segmentos/oficina-mecanica/",
+        "blog_title": "Estratégias de Fidelização e SEO Local para Oficinas Mecânicas",
+        "blog_desc": "Descubra estratégias práticas de SEO local e fidelização para oficinas mecânicas aumentarem o ticket médio e as avaliações no Google.",
+        "blog_url": "https://www.spintokeep.com/pt/blog/como-atrair-clientes-oficina-mecanica/",
+        "capsule": "O Spin To Keep ajuda sua oficina mecânica a captar avaliações no Google Maps e construir um cadastro VIP em conformidade com a LGPD diretamente no balcão. Sem aplicativos ou tablets dedicados, o cliente joga pelo celular em 1 minuto. Experimente 7 dias grátis, depois € 9,90/mês."
+      },
+      "en": {
+        "name": "Car repair shop",
+        "landing_url": "https://www.spintokeep.com/en/industries/car-repair-shop/",
+        "blog_title": "How Car Repair Shops Can Collect More Google Reviews and Retain Drivers",
+        "blog_desc": "Discover how car repair shops can multiply Google Maps Local Pack reviews, build first-party CRM lists, and boost average order value easily.",
+        "blog_url": "https://www.spintokeep.com/en/blog/increase-car-garage-google-reviews-customer-loyalty/",
+        "capsule": "Spin To Keep provides car repair shops with an interactive digital game to collect Google Business Profile reviews and GDPR-compliant first-party CRM data without apps. Set up takes one minute in your browser, featuring automated printable kits and a transparent pricing of a 7-day free trial then €9.90 per month."
+      }
     }
   ],
   "extra_blogs": [],
-  "blog_counter": 0
+  "blog_counter": 0,
+  "last_auto_run_date": "2026-12-24"
 }
