@@ -3,12 +3,12 @@ name: SpinToKeep Daily SEO Agent
 on:
   schedule:
     - cron: '37 3 * * *'
-    - cron: '23 5 * * *'
-    - cron: '14 7 * * *'
+    - cron: '23 9 * * *'
+    - cron: '14 15 * * *'
   workflow_dispatch:
     inputs:
       runs_count:
-        description: 'auto (2 refontes anciens metiers ou 1 nouveau), ou nombre de 0 a 12'
+        description: 'auto (regule a 4/jour en refonte puis 1/jour), ou 0 pour lancer uniquement le correcteur GSC'
         required: false
         default: 'auto'
       force_refresh_niche:
@@ -16,7 +16,7 @@ on:
         required: false
         default: ''
       daily_guard:
-        description: 'Verrou anti-doublon journalier (laisser false en manuel, true pour reveil auto)'
+        description: 'Gere automatiquement par gsc_fixer.py (compatibilite Apps Script)'
         required: false
         default: 'false'
 
@@ -45,13 +45,24 @@ jobs:
       - name: Installer les dépendances Python
         run: pip install --prefer-binary --quiet google-genai pydantic
 
-      - name: Refondre les anciens métiers + Générer SEO/GEO + Sitemap complet
+      - name: Réguler le budget de crawl Google (Pre-Check)
+        env:
+          RAW_RUNS_COUNT: ${{ github.event.inputs.runs_count }}
+          FORCE_REFRESH_NICHE: ${{ github.event.inputs.force_refresh_niche }}
+        run: python gsc_fixer.py --pre-check
+
+      - name: Refondre les anciens métiers + Générer SEO/GEO
+        if: env.SKIP_SEO_GEN != 'true' && env.SMART_RUNS_COUNT != '0'
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
-          RUNS_COUNT: ${{ github.event.inputs.runs_count || 'auto' }}
-          FORCE_REFRESH_NICHE: ${{ github.event.inputs.force_refresh_niche || '' }}
-          DAILY_GUARD: ${{ github.event_name == 'schedule' && 'true' || github.event.inputs.daily_guard || 'false' }}
+          RUNS_COUNT: ${{ env.SMART_RUNS_COUNT }}
+          FORCE_REFRESH_NICHE: ${{ github.event.inputs.force_refresh_niche }}
+          DAILY_GUARD: 'false'
         run: python agent_seo.py
+
+      - name: Corriger les balises GSC (Canonicals, Hreflang, Liens, Maillage & Sitemap)
+        if: env.SKIP_SEO_GEN != 'true'
+        run: python gsc_fixer.py
 
       - name: Publier sur GitHub Pages
         id: publish
@@ -60,7 +71,7 @@ jobs:
           git config user.email "contact@spintokeep.com"
           git add -A
           if ! git diff --staged --quiet; then
-            git commit -m "feat(seo): refonte progressive anciens metiers vers standing v5.2 + sitemap auto"
+            git commit -m "feat(seo): generation v5.2 + auto-correction GSC (canonicals, maillage, sitemap)"
             git pull --rebase -X theirs origin main
             git push origin main
             echo "pushed=true" >> "$GITHUB_OUTPUT"
