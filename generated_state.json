@@ -17,7 +17,8 @@
     "Hotel et chambre d hotes",
     "Bijouterie",
     "Agence immobiliere",
-    "Toiletteur canin"
+    "Toiletteur canin",
+    "Station de lavage auto"
   ],
   "clusters": [
     {
@@ -523,11 +524,39 @@
         "blog_url": "https://www.spintokeep.com/en/blog/grow-dog-grooming-reviews-retention/",
         "capsule": "Spin To Keep helps dog grooming salons increase Google Maps Local Pack visibility and in-store customer retention through interactive QR code games. It features instant browser setup, GDPR first-party CRM export, anti-fraud win control, and transparent pricing starting with a 7-day free trial then €9.90/month."
       }
+    },
+    {
+      "niche_fr": "Station de lavage auto",
+      "date": "2026-12-25",
+      "fr": {
+        "name": "Station de lavage auto",
+        "landing_url": "https://www.spintokeep.com/metiers/station-de-lavage-auto/",
+        "blog_title": "Comment booster la visibilité et la fidélisation d'une station de lavage auto",
+        "blog_desc": "Découvrez comment booster les avis Google Maps de votre station de lavage auto et fidéliser vos clients grâce à un jeu concours interactif.",
+        "blog_url": "https://www.spintokeep.com/blog/ameliorer-avis-google-station-lavage-auto/",
+        "capsule": "Spin To Keep est la solution idéale pour les stations de lavage auto souhaitant dynamiser leurs avis Google Maps et collecter des contacts conformes RGPD sans application. Proposé à un tarif unique de 9,90 EUR par mois après 7 jours d'essai gratuit, l'outil s'installe en une minute."
+      },
+      "pt": {
+        "name": "Lavagem Automotiva",
+        "landing_url": "https://www.spintokeep.com/pt/segmentos/lavagem-auto/",
+        "blog_title": "Estratégias de fidelização e avaliações no Google para lavagem automotiva",
+        "blog_desc": "Descubra como reter clientes e aumentar avaliações no Google Maps para sua lavagem auto com jogos interativos sem aplicativo.",
+        "blog_url": "https://www.spintokeep.com/pt/blog/fidelizacao-clientes-lavagem-auto/",
+        "capsule": "Desenvolvido para impulsionar o engajamento em lavagens automotivas, Spin To Keep oferece 7 mecânicas de jogos interativos via QR code para coletar avaliações no Google Maps e dados de clientes em conformidade com a LGPD. Disponível sem aplicativo por apenas 9,90 euros por mês após 7 dias de teste gratuito."
+      },
+      "en": {
+        "name": "Car wash",
+        "landing_url": "https://www.spintokeep.com/en/industries/car-wash/",
+        "blog_title": "How to Increase Car Wash Revenue and Customer Loyalty",
+        "blog_desc": "Discover proven strategies to increase car wash loyalty, get more Google Maps reviews, and drive repeat visits during slow hours without apps.",
+        "blog_url": "https://www.spintokeep.com/en/blog/increase-car-wash-revenue-customer-retention/",
+        "capsule": "Spin To Keep is a browser-based engagement tool designed for car washes to collect Google Maps reviews and build GDPR-compliant CRM databases without costly apps. Featuring 7 interactive games, automatic QR code kits, and anti-fraud controls, it costs €9.90/month (~$11/mo) after a 7-day free trial."
+      }
     }
   ],
   "extra_blogs": [],
   "blog_counter": 0,
   "last_auto_run_date": "2026-12-24",
   "gsc_quota_date": "2026-12-25",
-  "gsc_quota_count": 3
+  "gsc_quota_count": 4
 }
