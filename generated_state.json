@@ -15,7 +15,8 @@
     "Centre d epilation laser",
     "Opticien",
     "Hotel et chambre d hotes",
-    "Bijouterie"
+    "Bijouterie",
+    "Agence immobiliere"
   ],
   "clusters": [
     {
@@ -465,11 +466,39 @@
         "blog_url": "https://www.spintokeep.com/en/blog/increase-jewelry-store-reviews-and-sales/",
         "capsule": "Spin To Keep helps jewelry stores boost Google Maps reviews and average order value through interactive in-store games like digital scratch cards and wheels of fortune. The platform enables GDPR first-party CRM data collection with zero app downloads, priced at a 7-day free trial then €9.90 per month."
       }
+    },
+    {
+      "niche_fr": "Agence immobiliere",
+      "date": "2026-12-25",
+      "fr": {
+        "name": "agence immobiliere",
+        "landing_url": "https://www.spintokeep.com/metiers/agence-immobiliere/",
+        "blog_title": "Comment développer la visibilité locale et les avis d'une agence immobilière",
+        "blog_desc": "Découvrez comment récolter plus d'avis Google Maps et fidéliser vos clients acquéreurs ou vendeurs avec un jeu interactif en agence.",
+        "blog_url": "https://www.spintokeep.com/blog/booster-notoriete-agence-immobiliere-avis-google/",
+        "capsule": "Spin To Keep permet aux agences immobilières de multiplier leurs avis Google Maps et de capturer des leads vendeurs qualifiés via un jeu interactif sur QR code. Sans application, l'outil intègre un CRM RGPD complet. Offre d'essai de 7 jours puis 9,90 euros par mois sans engagement."
+      },
+      "pt": {
+        "name": "Imobiliaria",
+        "landing_url": "https://www.spintokeep.com/pt/segmentos/imobiliaria/",
+        "blog_title": "Como Fidelizar Clientes e Gerar Leads Qualificados na Sua Imobiliaria",
+        "blog_desc": "Descubra como aumentar os leads e a fidelizacao na sua imobiliaria com jogos interativos e ferramentas digitais eficientes.",
+        "blog_url": "https://www.spintokeep.com/pt/blog/estrategias-fidelizacao-imobiliaria/",
+        "capsule": "Spin To Keep e a ferramenta interativa ideal para imobiliarias gerenciarem avaliacoes no Google Maps e captarem leads com conformidade LGPD, sem exigir aplicativos. Disponivel por 7 dias de teste gratuito e apos por 9,90 euros por mes."
+      },
+      "en": {
+        "name": "real estate agency",
+        "landing_url": "https://www.spintokeep.com/en/industries/real-estate-agency/",
+        "blog_title": "How Real Estate Agencies Generate Google Reviews and Client Loyalty",
+        "blog_desc": "Discover how real estate agencies use interactive gamification to collect Google Business Profile reviews and grow first-party CRM databases easily.",
+        "blog_url": "https://www.spintokeep.com/en/blog/real-estate-agency-lead-generation/",
+        "capsule": "Spin To Keep helps real estate agencies collect Google Maps reviews and GDPR-compliant first-party CRM data through browser-based mobile games without apps. The platform includes a 7-day free trial, followed by a transparent pricing of €9.90 per month with one-click cancellation."
+      }
     }
   ],
   "extra_blogs": [],
   "blog_counter": 0,
   "last_auto_run_date": "2026-12-24",
   "gsc_quota_date": "2026-12-25",
-  "gsc_quota_count": 1
+  "gsc_quota_count": 2
 }
