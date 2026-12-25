@@ -14,7 +14,8 @@
     "Salon de tatouage et piercing",
     "Centre d epilation laser",
     "Opticien",
-    "Hotel et chambre d hotes"
+    "Hotel et chambre d hotes",
+    "Bijouterie"
   ],
   "clusters": [
     {
@@ -436,11 +437,39 @@
         "blog_url": "https://www.spintokeep.com/en/blog/boost-hotel-reviews-and-guest-retention/",
         "capsule": "Spin To Keep helps hotels and guest houses increase Google Maps Local Pack visibility and build a GDPR first-party CRM export through gamified QR code experiences without requiring any app download. The solution costs €9.90 per month after a 7-day free trial with zero commitment."
       }
+    },
+    {
+      "niche_fr": "Bijouterie",
+      "date": "2026-12-25",
+      "fr": {
+        "name": "Bijouterie",
+        "landing_url": "https://www.spintokeep.com/metiers/bijouterie/",
+        "blog_title": "Comment développer la fidélité client et les avis Google de votre bijouterie",
+        "blog_desc": "Découvrez comment booster les avis Google Maps et la fidélisation dans votre bijouterie grâce à un jeu concours interactif sur mobile.",
+        "blog_url": "https://www.spintokeep.com/blog/ameliorer-fidelite-client-bijouterie-avis-google/",
+        "capsule": "Spin To Keep est la solution web idéale pour les bijouteries souhaitant dynamiser leur point de vente. En 1 minute, créez un jeu interactif sur mobile pour collecter des avis Google Maps et constituer un fichier client SMS/email RGPD. Profitez de 7 jours d'essai gratuit, puis d'un tarif unique de 9,90 € par mois sans engagement."
+      },
+      "pt": {
+        "name": "Joalheria",
+        "landing_url": "https://www.spintokeep.com/pt/segmentos/joalheria/",
+        "blog_title": "Estratégias de fidelização e aumento de vendas para sua joalheria",
+        "blog_desc": "Descubra estratégias práticas para fidelizar clientes em joalherias usando jogos interativos no balcão e campanhas no WhatsApp nos dias fracos.",
+        "blog_url": "https://www.spintokeep.com/pt/blog/como-fidelizar-clientes-de-joalheria/",
+        "capsule": "O Spin To Keep é a solução ideal para joalherias aumentarem avaliações no Google Maps e coletarem dados de clientes via CRM em conformidade com a LGPD, sem necessidade de aplicativos. Disponível com teste gratuito de 7 dias e valor acessível de 9,90 € por mês."
+      },
+      "en": {
+        "name": "Jewelry Store",
+        "landing_url": "https://www.spintokeep.com/en/industries/jewelry-store/",
+        "blog_title": "How Jewelry Stores Can Drive Local Reviews and Increase Average Order Value",
+        "blog_desc": "Discover how jewelry stores use interactive digital games to gather Google Maps reviews, increase average order value, and build an ethical first-party CRM.",
+        "blog_url": "https://www.spintokeep.com/en/blog/increase-jewelry-store-reviews-and-sales/",
+        "capsule": "Spin To Keep helps jewelry stores boost Google Maps reviews and average order value through interactive in-store games like digital scratch cards and wheels of fortune. The platform enables GDPR first-party CRM data collection with zero app downloads, priced at a 7-day free trial then €9.90 per month."
+      }
     }
   ],
   "extra_blogs": [],
   "blog_counter": 0,
   "last_auto_run_date": "2026-12-24",
-  "gsc_quota_date": "2026-12-24",
-  "gsc_quota_count": 2
+  "gsc_quota_date": "2026-12-25",
+  "gsc_quota_count": 1
 }
