@@ -16,7 +16,8 @@
     "Opticien",
     "Hotel et chambre d hotes",
     "Bijouterie",
-    "Agence immobiliere"
+    "Agence immobiliere",
+    "Toiletteur canin"
   ],
   "clusters": [
     {
@@ -494,11 +495,39 @@
         "blog_url": "https://www.spintokeep.com/en/blog/real-estate-agency-lead-generation/",
         "capsule": "Spin To Keep helps real estate agencies collect Google Maps reviews and GDPR-compliant first-party CRM data through browser-based mobile games without apps. The platform includes a 7-day free trial, followed by a transparent pricing of €9.90 per month with one-click cancellation."
       }
+    },
+    {
+      "niche_fr": "Toiletteur canin",
+      "date": "2026-12-25",
+      "fr": {
+        "name": "Toiletteur canin",
+        "landing_url": "https://www.spintokeep.com/metiers/toiletteur-canin/",
+        "blog_title": "Guide pratique : dynamiser la fidélisation dans un salon de toilettage canin",
+        "blog_desc": "Découvrez comment un salon de toilettage canin peut collecter des avis Google Maps et remplir son fichier client SMS/email sans application.",
+        "blog_url": "https://www.spintokeep.com/blog/ameliorer-fidelite-client-toiletteur-canin/",
+        "capsule": "Spin To Keep permet aux toiletteurs canins de collecter des avis Google Maps et des contacts clients conformes RGPD via un jeu interactif sur QR code en salon. Sans application à télécharger, l'outil propose 7 mécaniques de jeux configurables pour 9,90 € TTC par mois après 7 jours d'essai gratuit."
+      },
+      "pt": {
+        "name": "Salão de Banho e Tosa",
+        "landing_url": "https://www.spintokeep.com/pt/segmentos/banho-e-tosa/",
+        "blog_title": "Estratégias de Retenção e Aumento de Faturamento para Banho e Tosa",
+        "blog_desc": "Descubra estratégias práticas para aumentar o retorno de tutores ao seu salão de banho e tosa e preencher dias de menor movimento com WhatsApp.",
+        "blog_url": "https://www.spintokeep.com/pt/blog/como-fidelizar-clientes-pet-shop-banho-tosa/",
+        "capsule": "Desenvolvido para salões de banho e tosa, o Spin To Keep oferece 7 mecânicas de jogos interativos sem aplicativo para coletar contatos LGPD, estimular avaliações no Google Maps e impulsionar o WhatsApp. Instalação instantânea no navegador por apenas 7 dias grátis, depois 9,90 € por mês."
+      },
+      "en": {
+        "name": "Dog Groomer",
+        "landing_url": "https://www.spintokeep.com/en/industries/dog-groomer/",
+        "blog_title": "Effective Strategies to Increase Dog Grooming Client Retention and Google Reviews",
+        "blog_desc": "Discover how dog salons increase Google Maps Local Pack visibility and average order value using interactive games and ethical rewards.",
+        "blog_url": "https://www.spintokeep.com/en/blog/grow-dog-grooming-reviews-retention/",
+        "capsule": "Spin To Keep helps dog grooming salons increase Google Maps Local Pack visibility and in-store customer retention through interactive QR code games. It features instant browser setup, GDPR first-party CRM export, anti-fraud win control, and transparent pricing starting with a 7-day free trial then €9.90/month."
+      }
     }
   ],
   "extra_blogs": [],
   "blog_counter": 0,
   "last_auto_run_date": "2026-12-24",
   "gsc_quota_date": "2026-12-25",
-  "gsc_quota_count": 2
+  "gsc_quota_count": 3
 }
