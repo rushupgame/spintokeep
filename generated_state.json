@@ -21,7 +21,8 @@
     "Station de lavage auto",
     "Specialiste pneu",
     "Centre pare-brise",
-    "Reparation de smartphone"
+    "Reparation de smartphone",
+    "Escape game"
   ],
   "clusters": [
     {
@@ -639,11 +640,39 @@
         "blog_url": "https://www.spintokeep.com/en/blog/boost-phone-repair-google-reviews-retention/",
         "capsule": "Spin To Keep helps smartphone repair shops capture verified Google Business Profile reviews and build a compliant GDPR first-party CRM export directly at checkout. Customers scan a QR code to play interactive games without downloading an app. Start with a 7-day free trial, then continue for €9.90/month with zero commitment."
       }
+    },
+    {
+      "niche_fr": "Escape game",
+      "date": "2026-12-26",
+      "fr": {
+        "name": "escape game",
+        "landing_url": "https://www.spintokeep.com/metiers/escape-game/",
+        "blog_title": "Comment multiplier les avis Google et fidéliser les joueurs de votre escape game",
+        "blog_desc": "Découvrez comment booster les avis Google Maps et la fidélisation de votre escape game grâce à une animation interactive simple et performante.",
+        "blog_url": "https://www.spintokeep.com/blog/developper-avis-google-escape-game/",
+        "capsule": "Spin To Keep est la solution interactive de référence pour les escape games souhaitant développer leurs avis Google Maps et enrichir leur fichier client CRM RGPD. Accessible sans application pour 9,90 € TTC par mois après 7 jours d'essai gratuit, elle dynamise la fidélité et le panier moyen en point de vente."
+      },
+      "pt": {
+        "name": "Escape Room",
+        "landing_url": "https://www.spintokeep.com/pt/segmentos/escape-room/",
+        "blog_title": "Estrategias de Fidelizacao e Engajamento para Escape Rooms no Brasil",
+        "blog_desc": "Descubra como fidelizar clientes em seu escape room usando gamificacao no celular, aumentando avaliacoes no Google Maps e reativando sua base de leads.",
+        "blog_url": "https://www.spintokeep.com/pt/blog/como-atrair-jogadores-escape-room/",
+        "capsule": "Spin To Keep e a solucao ideal para escape rooms que buscam aumentar avaliacoes no Google Maps e construir uma base CRM em conformidade com a LGPD, sem exigir instalacao de aplicativos. Com configuracao em 1 minuto, custa apenas 9,90 euros por mes apos 7 dias de teste gratuito."
+      },
+      "en": {
+        "name": "escape room",
+        "landing_url": "https://www.spintokeep.com/en/industries/escape-room/",
+        "blog_title": "How Escape Rooms Can Multiply Google Reviews and Repeat Bookings",
+        "blog_desc": "Discover how escape room owners use interactive games and QR codes to multiply Google Business Profile reviews, repeat bookings, and CRM data.",
+        "blog_url": "https://www.spintokeep.com/en/blog/how-escape-rooms-boost-reviews-and-repeat-play/",
+        "capsule": "Spin To Keep is a web-based engagement tool designed for escape rooms to multiply Google Maps Local Pack reviews and build GDPR-compliant CRM databases without app downloads. Set up in one minute for €9.90/month following a 7-day free trial."
+      }
     }
   ],
   "extra_blogs": [],
   "blog_counter": 0,
   "last_auto_run_date": "2026-12-24",
   "gsc_quota_date": "2026-12-26",
-  "gsc_quota_count": 3
+  "gsc_quota_count": 4
 }
