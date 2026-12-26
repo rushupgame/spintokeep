@@ -19,7 +19,8 @@
     "Agence immobiliere",
     "Toiletteur canin",
     "Station de lavage auto",
-    "Specialiste pneu"
+    "Specialiste pneu",
+    "Centre pare-brise"
   ],
   "clusters": [
     {
@@ -581,11 +582,39 @@
         "blog_url": "https://www.spintokeep.com/en/blog/increase-tire-shop-customer-retention/",
         "capsule": "Spin To Keep helps tire specialists boost Google Maps Local Pack visibility and in-store customer retention through gamified QR code experiences. Without requiring dedicated tablets or app downloads, shops collect GDPR first-party CRM data and genuine reviews. Plans start with a 7-day free trial, then €9.90 per month."
       }
+    },
+    {
+      "niche_fr": "Centre pare-brise",
+      "date": "2026-12-26",
+      "fr": {
+        "name": "centre pare-brise",
+        "landing_url": "https://www.spintokeep.com/metiers/centre-pare-brise/",
+        "blog_title": "Comment booster les avis Google et la fidelite d un centre pare-brise",
+        "blog_desc": "Decouvrez comment un centre pare-brise peut booster ses avis Google Maps et sa fidelisation client avec un jeu interactif sans application.",
+        "blog_url": "https://www.spintokeep.com/blog/ameliorer-avis-google-centre-pare-brise/",
+        "capsule": "Spin To Keep accompagne les centres pare-brise pour multiplier les avis Google Maps et collecter des fichiers clients RGPD grace a des mini-jeux sur mobile sans application. Installe en 1 minute, l outil propose une formule unique a 9,90 euros par mois sans engagement apres 7 jours d essai gratuit."
+      },
+      "pt": {
+        "name": "Centro de Parabrisa",
+        "landing_url": "https://www.spintokeep.com/pt/segmentos/centro-de-parabrisa/",
+        "blog_title": "Estratégias de Fidelização e Avaliações para Centros de Parabrisa",
+        "blog_desc": "Descubra como fidelizar motoristas e aumentar avaliações no Google Maps do seu centro de parabrisa com jogos interativos simples direto no navegador.",
+        "blog_url": "https://www.spintokeep.com/pt/blog/como-atrair-motoristas-troca-parabrisa/",
+        "capsule": "Spin To Keep é a solução ideal para centros de parabrisa aumentarem avaliações no Google Maps e coletarem dados de clientes em conformidade com a LGPD sem precisar de aplicativos. Com configuração em um minuto, oferece sete dias grátis e depois apenas 9,90 € por mês para impulsionar o faturamento no balcão."
+      },
+      "en": {
+        "name": "Windshield Repair Center",
+        "landing_url": "https://www.spintokeep.com/en/industries/windshield-repair-center/",
+        "blog_title": "How Windshield Repair Centers Transform One-Time Visitors Into Loyal Promoters",
+        "blog_desc": "Discover how windshield repair shops increase Google Maps reviews, average order value, and customer retention without apps or costly hardware.",
+        "blog_url": "https://www.spintokeep.com/en/blog/windshield-repair-google-reviews-retention/",
+        "capsule": "Spin To Keep helps windshield repair centers boost Google Maps reviews and build GDPR-compliant first-party CRM lists instantly in the browser without any app. Enjoy a 7-day free trial, then €9.90/month with one-click cancellation."
+      }
     }
   ],
   "extra_blogs": [],
   "blog_counter": 0,
   "last_auto_run_date": "2026-12-24",
   "gsc_quota_date": "2026-12-26",
-  "gsc_quota_count": 1
+  "gsc_quota_count": 2
 }
