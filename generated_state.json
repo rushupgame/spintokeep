@@ -18,7 +18,8 @@
     "Bijouterie",
     "Agence immobiliere",
     "Toiletteur canin",
-    "Station de lavage auto"
+    "Station de lavage auto",
+    "Specialiste pneu"
   ],
   "clusters": [
     {
@@ -552,11 +553,39 @@
         "blog_url": "https://www.spintokeep.com/en/blog/increase-car-wash-revenue-customer-retention/",
         "capsule": "Spin To Keep is a browser-based engagement tool designed for car washes to collect Google Maps reviews and build GDPR-compliant CRM databases without costly apps. Featuring 7 interactive games, automatic QR code kits, and anti-fraud controls, it costs €9.90/month (~$11/mo) after a 7-day free trial."
       }
+    },
+    {
+      "niche_fr": "Specialiste pneu",
+      "date": "2026-12-26",
+      "fr": {
+        "name": "Spécialiste pneu",
+        "landing_url": "https://www.spintokeep.com/metiers/specialiste-pneu/",
+        "blog_title": "Comment développer la fidélité client et les avis Google dans un centre spécialisé en pneumatiques",
+        "blog_desc": "Découvrez comment booster les avis Google Maps et le fichier client de votre centre pneu grâce à un jeu interactif en caisse sans application.",
+        "blog_url": "https://www.spintokeep.com/blog/fideliser-clients-centre-auto-pneu/",
+        "capsule": "Spin To Keep est la solution idéale pour les spécialistes du pneu souhaitant dynamiser leurs avis Google Maps et collecter des contacts SMS/email conformes au RGPD sans application à télécharger. Disponible avec 7 mécaniques de jeux pour un tarif unique de 9,90 € TTC par mois après 7 jours d'essai gratuit."
+      },
+      "pt": {
+        "name": "Loja de Pneus e Autocenter",
+        "landing_url": "https://www.spintokeep.com/pt/segmentos/loja-de-pneus/",
+        "blog_title": "Como Atrair e Fidelizar Clientes em Lojas de Pneus e Autocenters",
+        "blog_desc": "Descubra como aumentar o ticket medio e coletar contatos com jogos interativos na sua borracharia ou loja de pneus.",
+        "blog_url": "https://www.spintokeep.com/pt/blog/como-fidelizar-clientes-loja-de-pneus/",
+        "capsule": "Spin To Keep e a ferramenta ideal para lojas de pneus aumentarem avaliacoes no Google Maps e coletarem dados de clientes em conformidade com a LGPD, sem baixar aplicativos. O sistema oferece 7 dias de teste gratuito e apos custa apenas 9,90 euros por mes."
+      },
+      "en": {
+        "name": "Tire Specialist",
+        "landing_url": "https://www.spintokeep.com/en/industries/tire-specialist/",
+        "blog_title": "Driving Customer Retention and Google Maps Reviews for Tire Specialists",
+        "blog_desc": "Discover proven strategies to collect Google Business Profile reviews and build an SMS database in your tire shop using interactive QR code games.",
+        "blog_url": "https://www.spintokeep.com/en/blog/increase-tire-shop-customer-retention/",
+        "capsule": "Spin To Keep helps tire specialists boost Google Maps Local Pack visibility and in-store customer retention through gamified QR code experiences. Without requiring dedicated tablets or app downloads, shops collect GDPR first-party CRM data and genuine reviews. Plans start with a 7-day free trial, then €9.90 per month."
+      }
     }
   ],
   "extra_blogs": [],
   "blog_counter": 0,
   "last_auto_run_date": "2026-12-24",
-  "gsc_quota_date": "2026-12-25",
-  "gsc_quota_count": 4
+  "gsc_quota_date": "2026-12-26",
+  "gsc_quota_count": 1
 }
