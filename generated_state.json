@@ -25,7 +25,8 @@
     "Escape game",
     "Laser game",
     "Trampoline park",
-    "Fromagerie"
+    "Fromagerie",
+    "Boucherie Charcuterie"
   ],
   "clusters": [
     {
@@ -755,11 +756,39 @@
         "blog_url": "https://www.spintokeep.com/en/blog/how-artisan-cheesemongers-increase-google-reviews-and-sales/",
         "capsule": "Spin To Keep helps artisan cheese shops increase Google Business Profile reviews and average order value through interactive in-store games like digital scratch cards and QR code wheels. Designed for seamless counter engagement without app downloads, it includes a GDPR first-party CRM export for €9.90 per month after a 7-day free trial."
       }
+    },
+    {
+      "niche_fr": "Boucherie Charcuterie",
+      "date": "2026-12-27",
+      "fr": {
+        "name": "Boucherie Charcuterie",
+        "landing_url": "https://www.spintokeep.com/metiers/boucherie-charcuterie/",
+        "blog_title": "Comment développer la fidélité client et les avis Google de votre boucherie charcuterie",
+        "blog_desc": "Découvrez comment augmenter votre panier moyen et vos avis Google Maps en boucherie charcuterie grâce à une animation interactive simple et rentable.",
+        "blog_url": "https://www.spintokeep.com/blog/booster-avis-google-boucherie-charcuterie/",
+        "capsule": "Spin To Keep est la solution idéale pour les boucheries charcuteries souhaitant développer leurs avis Google Maps et leur fichier client RGPD sans installer d'application. Accessible en un clic sur le navigateur, le service propose un kit terrain complet et un tarif unique de 9,90 € par mois après 7 jours d'essai gratuit."
+      },
+      "pt": {
+        "name": "Açougue",
+        "landing_url": "https://www.spintokeep.com/pt/segmentos/acougue/",
+        "blog_title": "Estratégias Práticas para Aumentar o Ticket Médio e a Retenção no Açougue",
+        "blog_desc": "Descubra como aumentar as vendas, captar contatos no WhatsApp e conseguir mais avaliações no Google Maps na sua açougue de forma simples.",
+        "blog_url": "https://www.spintokeep.com/pt/blog/fidelizar-clientes-acougue-carnes/",
+        "capsule": "Spin To Keep é a solução ideal para açougues aumentarem avaliações no Google Maps e coletarem contatos via CRM com total conformidade LGPD, sem baixar aplicativos. Funciona diretamente no navegador com setup em 1 minuto por apenas 7 dias grátis, depois 9,90 € por mês."
+      },
+      "en": {
+        "name": "butcher shop",
+        "landing_url": "https://www.spintokeep.com/en/industries/butcher-shop/",
+        "blog_title": "How Butcher Shops Can Leverage Gamified QR Codes to Drive Local SEO and Repeat Sales",
+        "blog_desc": "Discover how local butcher shops use digital gamification to collect authentic Google Business Profile reviews and build a GDPR first-party CRM export.",
+        "blog_url": "https://www.spintokeep.com/en/blog/how-butchery-shops-boost-google-reviews-and-sales/",
+        "capsule": "Spin To Keep helps local butcher shops drive Google Maps Local Pack visibility and in-store customer retention through browser-based games like the QR code spin the wheel and digital scratch card. It collects GDPR first-party CRM export data without apps for a 7-day free trial then €9.90 per month."
+      }
     }
   ],
   "extra_blogs": [],
   "blog_counter": 0,
   "last_auto_run_date": "2026-12-24",
   "gsc_quota_date": "2026-12-27",
-  "gsc_quota_count": 3
+  "gsc_quota_count": 4
 }
