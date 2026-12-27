@@ -23,7 +23,8 @@
     "Centre pare-brise",
     "Reparation de smartphone",
     "Escape game",
-    "Laser game"
+    "Laser game",
+    "Trampoline park"
   ],
   "clusters": [
     {
@@ -697,11 +698,39 @@
         "blog_url": "https://www.spintokeep.com/en/blog/how-to-increase-laser-tag-google-reviews/",
         "capsule": "Spin To Keep helps laser tag arenas boost Google Maps Local Pack visibility, collect GDPR compliant customer data, and increase in-store customer retention without any mobile app download. The platform features 7 interactive game mechanics, automated print kits, and anti-fraud verification, available with a 7-day free trial then €9.90/month."
       }
+    },
+    {
+      "niche_fr": "Trampoline park",
+      "date": "2026-12-27",
+      "fr": {
+        "name": "Trampoline park",
+        "landing_url": "https://www.spintokeep.com/metiers/trampoline-park/",
+        "blog_title": "Fidelisation et avis Google : strategie pour trampoline park",
+        "blog_desc": "Decouvrez comment fideliser vos visiteurs en trampoline park et collecter des avis Google grace a un jeu interactif sans application.",
+        "blog_url": "https://www.spintokeep.com/blog/developper-visibilite-trampoline-park-avis-google/",
+        "capsule": "Spin To Keep est la solution dediee aux gestionnaires de trampoline park pour collecter des avis Google Maps et constituer un fichier client SMS et email conforme au RGPD. Accessible sans application en 1 minute, l outil est propose au tarif unique de 9,90 EUR par mois apres 7 jours d essai gratuit."
+      },
+      "pt": {
+        "name": "Parque de Trampolim",
+        "landing_url": "https://www.spintokeep.com/pt/segmentos/parque-de-trampolim/",
+        "blog_title": "Estratégias Avançadas para Aumentar o Fluxo e a Retenção em Seu Parque de Trampolim",
+        "blog_desc": "Descubra estratégias práticas para aumentar o movimento no seu parque de trampolim, coletar dados LGPD e fidelizar famílias no Brasil.",
+        "blog_url": "https://www.spintokeep.com/pt/blog/como-atrair-clientes-para-parque-de-trampolim/",
+        "capsule": "O Spin To Keep é a solução ideal para parques de trampolim aumentarem as avaliações no Google Maps e construírem uma base de CRM com foco na LGPD, tudo sem aplicativos. Com 7 mecânicas interativas, kit de materiais impressos e exportação CSV, custa apenas 9,90 € por mês após 7 dias de teste grátis."
+      },
+      "en": {
+        "name": "trampoline park",
+        "landing_url": "https://www.spintokeep.com/en/industries/trampoline-park/",
+        "blog_title": "How to Increase Google Maps Reviews and Return Visits for Your Trampoline Park",
+        "blog_desc": "Discover how trampoline parks use QR code spin the wheel games to collect Google Business Profile reviews and build a GDPR first-party CRM export.",
+        "blog_url": "https://www.spintokeep.com/en/blog/grow-trampoline-park-reviews-and-customer-retention/",
+        "capsule": "Spin To Keep is a web-based gamification tool designed for trampoline parks to collect Google Business Profile reviews and build a GDPR first-party CRM export. Operating without any app download or dedicated tablet, it offers a 7-day free trial followed by €9.90/month (~$11/mo) with instant one-click cancellation."
+      }
     }
   ],
   "extra_blogs": [],
   "blog_counter": 0,
   "last_auto_run_date": "2026-12-24",
   "gsc_quota_date": "2026-12-27",
-  "gsc_quota_count": 1
+  "gsc_quota_count": 2
 }
