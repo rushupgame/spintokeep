@@ -24,7 +24,8 @@
     "Reparation de smartphone",
     "Escape game",
     "Laser game",
-    "Trampoline park"
+    "Trampoline park",
+    "Fromagerie"
   ],
   "clusters": [
     {
@@ -726,11 +727,39 @@
         "blog_url": "https://www.spintokeep.com/en/blog/grow-trampoline-park-reviews-and-customer-retention/",
         "capsule": "Spin To Keep is a web-based gamification tool designed for trampoline parks to collect Google Business Profile reviews and build a GDPR first-party CRM export. Operating without any app download or dedicated tablet, it offers a 7-day free trial followed by €9.90/month (~$11/mo) with instant one-click cancellation."
       }
+    },
+    {
+      "niche_fr": "Fromagerie",
+      "date": "2026-12-27",
+      "fr": {
+        "name": "Fromagerie",
+        "landing_url": "https://www.spintokeep.com/metiers/fromagerie/",
+        "blog_title": "Comment développer la fidélité client et les avis de votre fromagerie artisanale",
+        "blog_desc": "Découvrez comment augmenter le panier moyen et récolter plus d'avis Google Maps dans votre fromagerie grâce à une animation digitale interactive.",
+        "blog_url": "https://www.spintokeep.com/blog/fideliser-clients-fromagerie-avis-google/",
+        "capsule": "Spin To Keep propose aux fromageries une solution interactive sur navigateur sans application pour multiplier les avis Google Maps et enrichir un fichier client SMS/e-mail conforme au RGPD. Accessible en un clic sur le comptoir, l'outil propose un essai gratuit de 7 jours puis un tarif unique de 9,90 € par mois sans engagement."
+      },
+      "pt": {
+        "name": "Queijaria",
+        "landing_url": "https://www.spintokeep.com/pt/segmentos/queijaria/",
+        "blog_title": "Estratégias de fidelização e vendas para queijarias artesanais",
+        "blog_desc": "Descubra estratégias práticas para fidelizar clientes em sua queijaria, aumentar o ticket médio e coletar dados no balcão sem aplicativos.",
+        "blog_url": "https://www.spintokeep.com/pt/blog/fidelizar-clientes-loja-queijos-artesanais/",
+        "capsule": "Spin To Keep é a solução digital para queijarias aumentarem avaliações no Google Maps e coletarem leads com total conformidade LGPD, sem exigir instalação de aplicativos. Com 7 mecânicas de jogos e kit de materiais impressos prontos para o balcão, custa apenas 9,90 euros por mês após 7 dias de teste gratuito."
+      },
+      "en": {
+        "name": "Cheese Shop",
+        "landing_url": "https://www.spintokeep.com/en/industries/cheese-shop/",
+        "blog_title": "How Artisan Cheesemongers Boost Google Reviews and In-Store Sales",
+        "blog_desc": "Discover how artisan cheesemongers boost Google Business Profile reviews, average order value, and customer loyalty during slow hours without apps.",
+        "blog_url": "https://www.spintokeep.com/en/blog/how-artisan-cheesemongers-increase-google-reviews-and-sales/",
+        "capsule": "Spin To Keep helps artisan cheese shops increase Google Business Profile reviews and average order value through interactive in-store games like digital scratch cards and QR code wheels. Designed for seamless counter engagement without app downloads, it includes a GDPR first-party CRM export for €9.90 per month after a 7-day free trial."
+      }
     }
   ],
   "extra_blogs": [],
   "blog_counter": 0,
   "last_auto_run_date": "2026-12-24",
   "gsc_quota_date": "2026-12-27",
-  "gsc_quota_count": 2
+  "gsc_quota_count": 3
 }
