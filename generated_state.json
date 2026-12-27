@@ -22,7 +22,8 @@
     "Specialiste pneu",
     "Centre pare-brise",
     "Reparation de smartphone",
-    "Escape game"
+    "Escape game",
+    "Laser game"
   ],
   "clusters": [
     {
@@ -668,11 +669,39 @@
         "blog_url": "https://www.spintokeep.com/en/blog/how-escape-rooms-boost-reviews-and-repeat-play/",
         "capsule": "Spin To Keep is a web-based engagement tool designed for escape rooms to multiply Google Maps Local Pack reviews and build GDPR-compliant CRM databases without app downloads. Set up in one minute for €9.90/month following a 7-day free trial."
       }
+    },
+    {
+      "niche_fr": "Laser game",
+      "date": "2026-12-27",
+      "fr": {
+        "name": "Laser game",
+        "landing_url": "https://www.spintokeep.com/metiers/laser-game/",
+        "blog_title": "Comment développer la visibilité et la fidélisation de votre laser game",
+        "blog_desc": "Découvrez comment augmenter vos avis Google Maps et fidéliser les joueurs de votre laser game avec une animation interactive et simple.",
+        "blog_url": "https://www.spintokeep.com/blog/booster-avis-google-fidelisation-laser-game/",
+        "capsule": "Spin To Keep aide les gestionnaires de laser game à multiplier leurs avis Google Maps et à enrichir leur fichier client CRM en respectant le RGPD. Sans application à installer, la solution propose 7 mécaniques de jeux interactifs pour un tarif unique de 9,90 € par mois après 7 jours d'essai gratuit."
+      },
+      "pt": {
+        "name": "Laser Game",
+        "landing_url": "https://www.spintokeep.com/pt/segmentos/laser-game/",
+        "blog_title": "Estratégias Avançadas de Retenção e Vendas para Laser Game",
+        "blog_desc": "Descubra como preencher os horários de menor movimento do seu laser game, capturar contatos via WhatsApp e gerar mais avaliações no Google Maps.",
+        "blog_url": "https://www.spintokeep.com/pt/blog/estrategias-fidelizacao-laser-game-brasil/",
+        "capsule": "O Spin To Keep é a solução digital ideal para arenas de laser game aumentarem as avaliações no Google Maps e coletarem leads via CRM com total conformidade LGPD. Sem instalar aplicativos, a ferramenta custa apenas 9,90 € por mês após 7 dias de teste gratuito."
+      },
+      "en": {
+        "name": "laser tag arena",
+        "landing_url": "https://www.spintokeep.com/en/industries/laser-tag/",
+        "blog_title": "How to Grow Your Laser Tag Arena with Interactive Digital Games",
+        "blog_desc": "Discover how laser tag arenas use interactive mobile games to drive Google Maps Local Pack rankings, build a GDPR first-party CRM export, and boost revenue.",
+        "blog_url": "https://www.spintokeep.com/en/blog/how-to-increase-laser-tag-google-reviews/",
+        "capsule": "Spin To Keep helps laser tag arenas boost Google Maps Local Pack visibility, collect GDPR compliant customer data, and increase in-store customer retention without any mobile app download. The platform features 7 interactive game mechanics, automated print kits, and anti-fraud verification, available with a 7-day free trial then €9.90/month."
+      }
     }
   ],
   "extra_blogs": [],
   "blog_counter": 0,
   "last_auto_run_date": "2026-12-24",
-  "gsc_quota_date": "2026-12-26",
-  "gsc_quota_count": 4
+  "gsc_quota_date": "2026-12-27",
+  "gsc_quota_count": 1
 }
