@@ -1,5 +1,5 @@
 {
-  "matrix_cursor": 3,
+  "matrix_cursor": 4,
   "history": [
     {
       "date": "2026-12-28",
@@ -71,12 +71,42 @@
           "status": "ok"
         }
       ]
+    },
+    {
+      "date": "2026-12-28",
+      "schedule_phase": "Exécution manuelle / Test Brouillon",
+      "sector": "restaurant",
+      "angle": "STOP_PLAQUE_IGNOREE",
+      "hook_style": "QUESTION_TERRAIN",
+      "voice_persona": "HOMME_FONDATEUR",
+      "music_mood": "POP_SUNNY_116",
+      "opening_line": "Marre des plaques d'avis ignorées en salle",
+      "broll_mode": "Pixabay Thematic HD (restaurant waiter) + Pixabay Thematic HD (restaurant dining)",
+      "voice_engine": "Microsoft Edge Neural HD (fr-FR-RemyMultilingualNeural)",
+      "size_mb": 4.62,
+      "dry_run": true,
+      "buffer_results": [
+        {
+          "service": "tiktok",
+          "channel": "spintokeep",
+          "post_id": "6b3281bf308dc3a0c627664a",
+          "status": "ok"
+        },
+        {
+          "service": "linkedin",
+          "channel": "Spin To Keep",
+          "post_id": "6b3281bf342c77b881331a1b",
+          "status": "ok"
+        }
+      ]
     }
   ],
   "used_broll_ids": [
-    "pixabay_233390",
-    "pixabay_10808",
+    "pixabay_1192",
+    "pixabay_59291",
     "pixabay_1360",
-    "pixabay_59291"
+    "pixabay_2339",
+    "pixabay_233390",
+    "pixabay_10808"
   ]
 }
