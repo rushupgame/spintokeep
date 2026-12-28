@@ -167,117 +167,321 @@ MARKET_CONFIG = {
     },
 }
 
-# 12 High-ROI Professions WITH English Pexels Video Search Queries for Real Human B-Roll!
+# ==============================================================================
+# 24 PRE-CALIBRATED B2B PROFESSIONS (+ AUTO-SYNC WITH `/metiers/<slug>/` SEO PAGES!)
+# Concise 1-2 word Pixabay tag queries + strict thematic keywords (ZERO coffee-shop leak!)
+# ==============================================================================
 PRIORITY_TIKTOK_SECTORS = [
     {
-        "slug": "restaurant", "label": "Restaurateurs & Brasseries",
-        "pexels_merchant_q": "smiling cafe owner apron counter",
-        "pexels_customer_q": "happy customer smartphone cafe table",
-        "sample_win": "-15% REMISE",
+        "slug": "restaurant", "label": "Restaurants & Brasseries",
+        "pixabay_cat": "food", "allow_animals": False, "sample_win": "CAFE GOURMAND",
+        "scene1_queries": ["restaurant waiter", "chef cooking", "restaurant kitchen", "bistro"],
+        "scene2_queries": ["restaurant dining", "serving food", "dinner table", "restaurant"],
+        "theme_tags": ["restaurant", "chef", "waiter", "dining", "food", "kitchen", "dish", "meal", "bistro", "plate"],
     },
     {
         "slug": "coiffeur", "label": "Salons de Coiffure & Barbiers",
-        "pexels_merchant_q": "smiling hairdresser hair salon",
-        "pexels_customer_q": "happy client smartphone hair salon",
-        "sample_win": "SOIN OFFERT",
+        "pixabay_cat": "fashion", "allow_animals": False, "sample_win": "SOIN AU BAC",
+        "scene1_queries": ["hairdresser", "barber", "haircut", "hair salon"],
+        "scene2_queries": ["hair styling", "barbershop", "hairstyle", "comb hair"],
+        "theme_tags": ["hair", "hairdresser", "barber", "barbershop", "haircut", "salon", "scissors", "stylist", "shave"],
+    },
+    {
+        "slug": "boulangerie", "label": "Boulangeries & Pâtisseries",
+        "pixabay_cat": "food", "allow_animals": False, "sample_win": "VIENNOISERIE",
+        "scene1_queries": ["bakery", "baker bread", "croissant", "pastry chef"],
+        "scene2_queries": ["bread", "pastry", "cake shop", "dough"],
+        "theme_tags": ["bread", "bakery", "baker", "croissant", "pastry", "dough", "flour", "oven", "baguette", "cake"],
     },
     {
         "slug": "institut-de-beaute", "label": "Instituts de Beauté & Spa",
-        "pexels_merchant_q": "smiling beauty salon owner reception",
-        "pexels_customer_q": "happy woman smartphone beauty spa",
-        "sample_win": "-20% SOIN",
+        "pixabay_cat": "health", "allow_animals": False, "sample_win": "-20% SOIN",
+        "scene1_queries": ["facial spa", "skincare", "spa massage", "beauty salon"],
+        "scene2_queries": ["cosmetics", "wellness spa", "makeup artist", "beauty"],
+        "theme_tags": ["spa", "massage", "skincare", "facial", "cosmetics", "wellness", "beauty", "skin", "makeup", "relax"],
     },
     {
-        "slug": "pizzeria-a-emporter", "label": "Pizzerias, Burgers & Fast-Casual",
-        "pexels_merchant_q": "smiling chef restaurant counter",
-        "pexels_customer_q": "friends smiling smartphone restaurant",
-        "sample_win": "DESSERT OFFERT",
+        "slug": "pizzeria-a-emporter", "label": "Pizzerias, Burgers & Street-Food",
+        "pixabay_cat": "food", "allow_animals": False, "sample_win": "DESSERT OFFERT",
+        "scene1_queries": ["pizza", "pizzeria", "burger", "fast food"],
+        "scene2_queries": ["eating pizza", "french fries", "hamburger", "food truck"],
+        "theme_tags": ["pizza", "pizzeria", "burger", "hamburger", "cheese", "fries", "snack", "fast food", "dough"],
     },
     {
-        "slug": "boulangerie", "label": "Boulangeries & Coffee Shops",
-        "pexels_merchant_q": "smiling baker barista coffee shop counter",
-        "pexels_customer_q": "customer paying smartphone coffee shop",
-        "sample_win": "CAFÉ OFFERT",
+        "slug": "garage-automobile", "label": "Garages & Centres Auto",
+        "pixabay_cat": "transportation", "allow_animals": False, "sample_win": "BILAN OFFERT",
+        "scene1_queries": ["car mechanic", "auto repair", "car service", "mechanic"],
+        "scene2_queries": ["car workshop", "tire", "car engine", "automobile"],
+        "theme_tags": ["mechanic", "car", "auto", "garage", "repair", "engine", "tire", "vehicle", "workshop", "wheel"],
     },
     {
-        "slug": "fleuriste", "label": "Boutiques, Fleuristes & Concept Stores",
-        "pexels_merchant_q": "smiling boutique shopkeeper apron counter",
-        "pexels_customer_q": "happy shopper smartphone boutique store",
-        "sample_win": "-15% BOUTIQUE",
-    },
-    {
-        "slug": "escape-game", "label": "Escape Games & Loisirs Indoor",
-        "pexels_merchant_q": "happy team smiling reception indoor",
-        "pexels_customer_q": "friends celebrating smartphone indoor",
-        "sample_win": "-15% MISSION",
-    },
-    {
-        "slug": "bowling", "label": "Bowlings & Complexes de Loisirs",
-        "pexels_merchant_q": "friends bowling alley smiling",
-        "pexels_customer_q": "happy group smartphone bar counter",
-        "sample_win": "1 PARTIE OFFERTE",
+        "slug": "fleuriste", "label": "Fleuristes & Boutiques Déco",
+        "pixabay_cat": "places", "allow_animals": False, "sample_win": "-15% BOUQUET",
+        "scene1_queries": ["florist", "flower shop", "bouquet", "arranging flowers"],
+        "scene2_queries": ["roses bouquet", "flowers", "plant shop", "tulips"],
+        "theme_tags": ["florist", "flower", "bouquet", "rose", "plant", "petal", "bloom", "floral", "vase"],
     },
     {
         "slug": "salle-de-sport", "label": "Salles de Sport & Studios Fitness",
-        "pexels_merchant_q": "smiling fitness coach gym reception",
-        "pexels_customer_q": "happy athlete smartphone gym",
-        "sample_win": "SÉANCE OFFERTE",
+        "pixabay_cat": "sports", "allow_animals": False, "sample_win": "SEANCE AMI",
+        "scene1_queries": ["gym workout", "fitness", "dumbbells", "personal trainer"],
+        "scene2_queries": ["treadmill", "crossfit", "yoga studio", "exercise"],
+        "theme_tags": ["gym", "fitness", "workout", "sport", "exercise", "dumbbell", "training", "muscle", "athlete", "yoga"],
     },
     {
-        "slug": "bar-a-ongles", "label": "Bars à Ongles & Esthétique",
-        "pexels_merchant_q": "nail salon manicure smiling",
-        "pexels_customer_q": "happy woman holding phone salon",
-        "sample_win": "-15% POSE",
+        "slug": "bar-a-ongles", "label": "Bars à Ongles & Prothésistes",
+        "pixabay_cat": "fashion", "allow_animals": False, "sample_win": "-15% POSE",
+        "scene1_queries": ["manicure", "nail polish", "nail salon", "nails"],
+        "scene2_queries": ["hands manicure", "pedicure", "cosmetics", "beauty"],
+        "theme_tags": ["manicure", "nail", "polish", "pedicure", "hand", "salon", "cosmetics", "beauty"],
     },
     {
-        "slug": "opticien", "label": "Opticiens & Commerces Spécialisés",
-        "pexels_merchant_q": "optician eyeglasses store smiling",
-        "pexels_customer_q": "customer trying glasses smiling store",
-        "sample_win": "-20% SOLAIRE",
+        "slug": "opticien", "label": "Opticiens & Lunetiers",
+        "pixabay_cat": "health", "allow_animals": False, "sample_win": "-20% SOLAIRE",
+        "scene1_queries": ["eyeglasses", "optician", "glasses", "spectacles"],
+        "scene2_queries": ["sunglasses", "eye exam", "wearing glasses", "eyewear"],
+        "theme_tags": ["glasses", "eyeglasses", "optician", "sunglasses", "spectacles", "vision", "eye", "lens", "frame"],
     },
     {
-        "slug": "garage-automobile", "label": "Centres Auto & Garages",
-        "pexels_merchant_q": "friendly mechanic auto shop smiling",
-        "pexels_customer_q": "happy driver car keys smartphone",
-        "sample_win": "BILAN OFFERT",
+        "slug": "cafe-coffee-shop", "label": "Cafés, Salons de Thé & Coffee Shops",
+        "pixabay_cat": "food", "allow_animals": False, "sample_win": "COOKIE OFFERT",
+        "scene1_queries": ["barista", "espresso", "coffee shop", "latte art"],
+        "scene2_queries": ["drinking coffee", "cafe", "cappuccino", "tea cup"],
+        "theme_tags": ["coffee", "barista", "cafe", "espresso", "latte", "cappuccino", "cup", "beans", "tea"],
+    },
+    {
+        "slug": "bowling", "label": "Bowlings, Kartings & Complexes Loisirs",
+        "pixabay_cat": "sports", "allow_animals": False, "sample_win": "1 PARTIE OFFERTE",
+        "scene1_queries": ["bowling", "bowling alley", "arcade", "karting"],
+        "scene2_queries": ["billiards", "amusement", "friends game", "neon"],
+        "theme_tags": ["bowling", "ball", "pins", "arcade", "game", "kart", "billiards", "sport", "play", "leisure"],
+    },
+    {
+        "slug": "escape-game", "label": "Escape Games & Laser Games",
+        "pixabay_cat": "people", "allow_animals": False, "sample_win": "-15% MISSION",
+        "scene1_queries": ["mystery", "padlock", "clockwork", "laser"],
+        "scene2_queries": ["teamwork", "friends cheering", "puzzle", "neon"],
+        "theme_tags": ["puzzle", "lock", "key", "mystery", "team", "game", "laser", "clock", "friends", "neon"],
+    },
+    {
+        "slug": "boucherie-charcuterie", "label": "Boucheries, Charcuteries & Traiteurs",
+        "pixabay_cat": "food", "allow_animals": False, "sample_win": "-10% COMMANDE",
+        "scene1_queries": ["butcher", "steak meat", "cutting meat", "barbecue meat"],
+        "scene2_queries": ["roast meat", "delicatessen", "sausage", "chef knife"],
+        "theme_tags": ["meat", "butcher", "steak", "beef", "sausage", "knife", "grill", "food", "pork", "chef"],
+    },
+    {
+        "slug": "chocolatier", "label": "Chocolatiers, Glaciers & Confiseurs",
+        "pixabay_cat": "food", "allow_animals": False, "sample_win": "BALLOTIN OFFERT",
+        "scene1_queries": ["chocolate", "praline", "ice cream", "dessert"],
+        "scene2_queries": ["melting chocolate", "gelato", "candy shop", "pastry"],
+        "theme_tags": ["chocolate", "cocoa", "praline", "sweet", "ice cream", "gelato", "dessert", "candy", "truffle"],
+    },
+    {
+        "slug": "fromagerie", "label": "Fromageries & Épiceries Fines",
+        "pixabay_cat": "food", "allow_animals": False, "sample_win": "DEGUSTATION",
+        "scene1_queries": ["cheese", "cheese board", "gourmet food", "delicatessen"],
+        "scene2_queries": ["wine cheese", "olive oil", "market stall", "grocery"],
+        "theme_tags": ["cheese", "gourmet", "dairy", "delicatessen", "market", "food", "wine", "board", "artisan"],
+    },
+    {
+        "slug": "primeur", "label": "Primeurs & Magasins Bio",
+        "pixabay_cat": "food", "allow_animals": False, "sample_win": "PANIER FRUIT",
+        "scene1_queries": ["fruit market", "vegetables", "grocery store", "fresh fruit"],
+        "scene2_queries": ["apples", "strawberries", "farmers market", "organic food"],
+        "theme_tags": ["fruit", "vegetable", "market", "organic", "fresh", "apple", "tomato", "grocery", "produce", "basket"],
+    },
+    {
+        "slug": "caviste", "label": "Cavistes & Bars à Vin",
+        "pixabay_cat": "food", "allow_animals": False, "sample_win": "-10% CUVEE",
+        "scene1_queries": ["wine cellar", "pouring wine", "red wine", "sommelier"],
+        "scene2_queries": ["wine glass", "wine bottles", "toast glasses", "vineyard"],
+        "theme_tags": ["wine", "bottle", "glass", "cellar", "sommelier", "champagne", "drink", "grape", "bar", "toast"],
+    },
+    {
+        "slug": "boutique-mode", "label": "Boutiques de Mode & Prêt-à-Porter",
+        "pixabay_cat": "fashion", "allow_animals": False, "sample_win": "-15% COLLECTION",
+        "scene1_queries": ["clothing store", "fashion boutique", "clothes rack", "shopping"],
+        "scene2_queries": ["shopping bags", "dress", "fashion", "retail store"],
+        "theme_tags": ["clothing", "fashion", "boutique", "clothes", "dress", "shopping", "shirt", "store", "retail", "style"],
+    },
+    {
+        "slug": "bijouterie", "label": "Bijouteries & Horlogeries",
+        "pixabay_cat": "fashion", "allow_animals": False, "sample_win": "NETTOYAGE OFFERT",
+        "scene1_queries": ["jewelry", "gold ring", "diamond", "necklace"],
+        "scene2_queries": ["wristwatch", "earrings", "luxury gift", "bracelet"],
+        "theme_tags": ["jewelry", "ring", "gold", "diamond", "necklace", "watch", "bracelet", "luxury", "gem", "earring"],
+    },
+    {
+        "slug": "pharmacie", "label": "Pharmacies & Parapharmacies",
+        "pixabay_cat": "health", "allow_animals": False, "sample_win": "TROUSSE SOIN",
+        "scene1_queries": ["pharmacist", "pharmacy", "medicine", "drugstore"],
+        "scene2_queries": ["skincare cream", "vitamins", "healthcare", "laboratory"],
+        "theme_tags": ["pharmacy", "pharmacist", "medicine", "health", "medical", "cream", "care", "pill", "clinic"],
+    },
+    {
+        "slug": "hotel", "label": "Hôtels, Gîtes & Chambres d'Hôtes",
+        "pixabay_cat": "travel", "allow_animals": False, "sample_win": "PETIT-DEJ OFFERT",
+        "scene1_queries": ["hotel reception", "luxury hotel", "hotel room", "concierge"],
+        "scene2_queries": ["hotel breakfast", "suitcase hotel", "resort pool", "hospitality"],
+        "theme_tags": ["hotel", "room", "reception", "lobby", "resort", "bed", "breakfast", "luggage", "hospitality"],
+    },
+    {
+        "slug": "animalerie", "label": "Toiletteurs & Animaleries",
+        "pixabay_cat": "animals", "allow_animals": True, "sample_win": "FRIANDISE OFFERTE",
+        "scene1_queries": ["dog grooming", "puppy", "pet shop", "cute dog"],
+        "scene2_queries": ["cat", "golden retriever", "pet owner", "veterinarian"],
+        "theme_tags": ["dog", "puppy", "cat", "pet", "grooming", "animal", "fur", "cute", "collar", "vet"],
+    },
+    {
+        "slug": "agence-immobiliere", "label": "Agences Immobilières & Services",
+        "pixabay_cat": "buildings", "allow_animals": False, "sample_win": "CARTE CADEAU",
+        "scene1_queries": ["real estate", "house keys", "modern apartment", "handshake"],
+        "scene2_queries": ["living room", "architect", "interior design", "office meeting"],
+        "theme_tags": ["house", "home", "apartment", "keys", "interior", "office", "handshake", "modern", "living", "estate"],
     },
 ]
 
+# 9 Distinct Marketing Discourse Axes (prevents repetitive messaging across months!)
 COMMUNICATION_AXES = [
     {
-        "id": "SPOT_COMPTOIR_15S",
-        "name": "Le parcours magique en 15s en boutique (Scan -> Avis 5★ -> Roue -> Client heureux)",
-        "directive": "Rythme publicitaire ultra-punchy façon spot TikTok 15s : interpelle le commerçant dès la 1re seconde ('Booste ton commerce dès maintenant !'), montre qu'un avis Google + un tour de roue rend le client heureux et booste la visibilité et les ventes.",
-    },
-    {
         "id": "STOP_PLAQUE_IGNOREE",
-        "name": "Remplacer la plaque Avis Google que personne ne scanne par le jeu",
-        "directive": "Explique avec enthousiasme qu'au lieu de supplier pour un avis Google, offrir un tour de roue en 15 secondes au comptoir transforme chaque client content en avis 5 étoiles et en habitué.",
+        "name": "Le chevalet Avis Google classique ignoré vs le réflexe Roue",
+        "directive": "Explique pourquoi 9 clients sur 10 ignorent une simple plaque 'Laissez un avis', alors qu'une roue interactive avec cadeau à la clé déclenche une pluie d'avis 5 étoiles en 15 secondes.",
     },
     {
-        "id": "CADEAU_2E_VISITE",
-        "name": "Le cadeau valable au prochain passage : 0€ perdu aujourd'hui, un client qui revient",
-        "directive": "Mets en avant la double victoire : le client adore gagner sa remise ou son cadeau sur la roue, et le commerçant le fait revenir dépenser une deuxième fois tout en grimpant sur Google Maps.",
+        "id": "CADEAU_2E_VISITE_MARGE",
+        "name": "L'astuce du gain valable au 2e passage : 0€ de marge perdue aujourd'hui",
+        "directive": "Mets en avant le secret business : le cadeau gagné sur la roue est à utiliser lors de la PROCHAINE visite. Tu ne perds rien sur l'addition du jour, tu récoltes l'avis 5★ et le client revient dépenser.",
     },
     {
-        "id": "EXPLOSION_VISIBILITE_MAPS",
-        "name": "Passer n°1 sur Google Maps dans son quartier grâce au fun en magasin",
-        "directive": "Montre comment l'expérience ludique en caisse fait exploser le nombre d'avis Google 5 étoiles chaque semaine et attire de nouveaux clients automatiquement.",
+        "id": "TOP3_GOOGLE_MAPS",
+        "name": "Dépasser les concurrents du quartier dans le Top 3 Google Maps",
+        "directive": "Montre que sur Google Maps, ce sont les commerces avec des avis 5 étoiles frais chaque semaine qui raflent les nouveaux clients du quartier en pilote automatique.",
+    },
+    {
+        "id": "ANTI_COMMISSION_PLATEFORMES",
+        "name": "Reprendre ses clients en direct sans payer 20% de commission aux plateformes",
+        "directive": "Montre comment convertir chaque client de passage en abonné fidèle et en avis Google 5 étoiles pour multiplier les réservations et visites en direct sans commission.",
+    },
+    {
+        "id": "EXPERIENCE_ATTENTE_15S",
+        "name": "Transformer les 15 secondes d'attente en caisse en moment fun",
+        "directive": "Fais vivre l'effet wahou pendant l'encaissement ou l'attente : le client scanne sans installer d'appli, tourne la roue, sourit et laisse son 5 étoiles avant même de sortir.",
+    },
+    {
+        "id": "FICHIER_CLIENT_VIP_RGPD",
+        "name": "Bâtir automatiquement son fichier clients SMS/Email pour remplir les jours creux",
+        "directive": "Rappelle qu'en plus de l'avis Google, chaque tour de roue collecte l'email et le téléphone avec consentement RGPD pour relancer ses clients lors des journées creuses ou des fêtes.",
+    },
+    {
+        "id": "SOULAGER_EQUIPE_VENTE",
+        "name": "Ne plus forcer son équipe à quémander maladroitement un avis Google",
+        "directive": "Parle du soulagement pour le gérant et son équipe : fini la gêne de réclamer un avis à l'oral en caisse, le chevalet QR de la roue attire tout seul la curiosité des clients.",
+    },
+    {
+        "id": "BOOST_ABONNES_RESEAUX",
+        "name": "Convertir le trafic physique du magasin en abonnés Instagram & TikTok",
+        "directive": "Explique qu'on peut alterner en 1 clic l'objectif du QR code entre Avis Google 5 étoiles et Abonnés Instagram/TikTok pour faire grandir sa communauté locale.",
+    },
+    {
+        "id": "ROI_1_CLIENT_REMBOURSE",
+        "name": "Rentabilité immédiate : 1 seul client revenu rembourse l'outil",
+        "directive": "Argument financier direct : à moins d'un café par jour après les 7 jours d'essai gratuit, un seul client qui revient grâce à son gain rembourse largement tout le mois.",
     },
 ]
+
+# 5 Distinct Spoken Hook Formulas so consecutive videos never open the same way
+HOOK_STYLES = [
+    {"id": "QUESTION_TERRAIN", "instruction": "Ouvre par une question directe et piquante qui parle du quotidien précis de ce métier."},
+    {"id": "SCENE_CLIENT_POV", "instruction": "Ouvre en décrivant en 1 phrase vivante le client qui fait tourner la roue sur son téléphone devant le comptoir."},
+    {"id": "VERITE_CHIFFREE", "instruction": "Ouvre par un contraste concret ('15 secondes au comptoir pour tripler tes avis Google...')."},
+    {"id": "CONFIDENCE_PRO", "instruction": "Ouvre sur le ton d'une astuce maligne que les meilleurs commerçants du secteur utilisent déjà."},
+    {"id": "AVANT_APRES", "instruction": "Ouvre en opposant l'ancienne méthode qui ne marche plus au réflexe ludique de la roue QR code."},
+]
+
+# 3 Distinct Royalty-Free Pop Commercial Musical Progressions (112, 116, 120 BPM)
+MUSIC_MOODS = [
+    {
+        "id": "POP_SUNNY_116",
+        "bpm": 116.0,
+        "chords": [
+            (130.81, [261.63, 329.63, 392.00, 523.25]),  # C
+            (98.00,  [246.94, 293.66, 392.00, 587.33]),  # G
+            (110.00, [261.63, 329.63, 440.00, 523.25]),  # Am
+            (87.31,  [261.63, 349.23, 440.00, 523.25]),  # F
+        ],
+    },
+    {
+        "id": "GROOVE_WARM_112",
+        "bpm": 112.0,
+        "chords": [
+            (87.31,  [261.63, 349.23, 440.00, 523.25]),  # F
+            (130.81, [261.63, 329.63, 392.00, 523.25]),  # C
+            (146.83, [293.66, 349.23, 440.00, 587.33]),  # Dm
+            (116.54, [233.08, 293.66, 349.23, 466.16]),  # Bb
+        ],
+    },
+    {
+        "id": "UPBEAT_DRIVE_120",
+        "bpm": 120.0,
+        "chords": [
+            (98.00,  [246.94, 293.66, 392.00, 587.33]),  # G
+            (146.83, [293.66, 369.99, 440.00, 587.33]),  # D
+            (82.41,  [246.94, 329.63, 392.00, 493.88]),  # Em
+            (130.81, [261.63, 329.63, 392.00, 523.25]),  # C
+        ],
+    },
+]
+
+# Alternating Natural Voice Personas (Female UGC Creator <-> Male SaaS Founder)
+VOICE_PERSONAS = {
+    "FR": [
+        {"id": "FEMME_UGC", "gemini_voice": "Aoede", "edge_voices": ["fr-FR-VivienneMultilingualNeural", "fr-FR-DeniseNeural"]},
+        {"id": "HOMME_FONDATEUR", "gemini_voice": "Puck", "edge_voices": ["fr-FR-RemyMultilingualNeural", "fr-FR-HenriNeural"]},
+    ],
+    "PT": [
+        {"id": "FEMME_UGC", "gemini_voice": "Aoede", "edge_voices": ["pt-BR-ThalitaMultilingualNeural", "pt-BR-FranciscaNeural"]},
+        {"id": "HOMME_FONDATEUR", "gemini_voice": "Puck", "edge_voices": ["pt-BR-AntonioNeural", "pt-PT-DuarteNeural"]},
+    ],
+    "EN": [
+        {"id": "FEMME_UGC", "gemini_voice": "Aoede", "edge_voices": ["en-US-AvaMultilingualNeural", "en-US-EmmaMultilingualNeural"]},
+        {"id": "HOMME_FONDATEUR", "gemini_voice": "Puck", "edge_voices": ["en-US-AndrewMultilingualNeural", "en-GB-RyanNeural"]},
+    ],
+    "ES": [
+        {"id": "FEMME_UGC", "gemini_voice": "Aoede", "edge_voices": ["es-ES-ArabellaMultilingualNeural", "es-MX-DaliaNeural"]},
+        {"id": "HOMME_FONDATEUR", "gemini_voice": "Puck", "edge_voices": ["es-ES-AlvaroNeural", "es-MX-JorgeNeural"]},
+    ],
+}
+
+OFFTOPIC_PIXABAY_BLACKLIST = {
+    "drone", "aerial", "landscape", "mountain", "ocean", "sea", "beach", "forest",
+    "sunset", "sunrise", "galaxy", "space", "planet", "wildlife", "bird", "insect",
+    "spider", "snake", "war", "soldier", "explosion", "fireworks", "skeleton", "skull",
+    "3d", "cartoon", "anime", "fractal", "abstract", "background loop", " cemetery",
+}
+ANIMAL_TAGS_BLACKLIST = {"dog", "puppy", "cat", "kitten", "horse", "cow", "sheep", "pig", "goat", "monkey"}
+HUMAN_RETAIL_BONUS_TAGS = {
+    "person", "woman", "man", "people", "customer", "client", "worker", "shop",
+    "store", "indoor", "smiling", "happy", "portrait", "hands", "service", "business",
+}
 
 
 class CommercialSpotScript(BaseModel):
     spoken_full_script: str = Field(
         description="Complete 15-second upbeat spoken commercial voiceover (36 to 46 words total) following THIS exact order: 1) Hook immediately about customers spinning your prize wheel on their phone, 2) Quick QR code scan & 5-star Google review in 15 seconds, 3) More loyal clients & 7-day free trial on Spin To Keep."
     )
-    shot1_pop_caption: str = Field(description="Punchy 3-5 word uppercase TikTok hook for Shot 1 while the wheel spins (e.g. 'FAIS TOURNER TA ROUE !' or 'BOOSTE TES AVIS GOOGLE !')")
+    shot1_pop_caption: str = Field(description="Punchy 3-5 word uppercase TikTok hook for Shot 1 while the wheel spins (e.g. 'FAIS TOURNER TA ROUE !')")
     shot2_pop_caption: str = Field(description="Punchy 3-5 word uppercase TikTok overlay for Shot 2 QR easel at counter (e.g. '1 SCAN EN CAISSE = 1 JEU')")
     shot3_pop_caption: str = Field(description="Punchy 4-6 word uppercase TikTok overlay for Shot 3 5-star Google review on phone (e.g. 'AVIS GOOGLE 5★ EN 15 SEC')")
-    shot4_pop_caption: str = Field(description="Punchy 4-6 word uppercase TikTok overlay for Shot 4 happy merchant reaction (e.g. '+ D\'AVIS = + DE CLIENTS !')")
-    wheel_slices: list[str] = Field(description="Exactly 6 ultra-short wheel slice labels (<= 12 chars each, no emoji, e.g. '-20% REMISE', 'CAFE OFFERT', '-10% REMISE', 'PERDU', 'CADEAU VIP', 'DESSERT')")
+    shot4_pop_caption: str = Field(description="Punchy 4-6 word uppercase TikTok overlay for Shot 4 happy merchant reaction (e.g. '+ D\\'AVIS = + DE CLIENTS !')")
+    wheel_slices: list[str] = Field(description="Exactly 6 ultra-short wheel slice labels tailored to THIS exact profession (<= 12 chars each, no emoji)")
     winning_slice_index: int = Field(description="Index 0..5 of the winning prize slice (NEVER index of 'PERDU')")
-    tiktok_caption: str = Field(description="Engaging TikTok & Reels caption (45-80 words) mentioning spintokeep.com + 5 hashtags")
+    google_review_snippet: str = Field(description="Realistic 13-18 word 5-star Google review written by a happy customer of THIS exact profession mentioning their experience + winning on the QR wheel")
+    pixabay_queries_scene1: list[str] = Field(description="3 concise 1-to-2 word English noun queries for Pixabay video search showing THIS exact profession's workplace/craft (NO adjectives like smiling/happy, e.g. ['hairdresser', 'barber', 'haircut'])")
+    pixabay_queries_scene2: list[str] = Field(description="3 concise 1-to-2 word English noun queries for Pixabay video search showing products, clients or interior of THIS exact profession")
+    theme_keywords_en: list[str] = Field(description="6 single-word English lowercase tags that visually identify THIS exact profession on Pixabay (e.g. ['hair', 'barber', 'scissors', 'salon', 'stylist', 'comb'])")
+    tiktok_caption: str = Field(description="Engaging TikTok & Reels caption (45-80 words) tailored to this profession, mentioning spintokeep.com + 5 hashtags")
     youtube_shorts_title: str = Field(description="Punchy YouTube Shorts title under 70 chars ending with #Shorts")
 
 
@@ -406,17 +610,46 @@ def check_custom_dropin_video(repo_root: Path, t_state: dict, work_dir: Path) ->
 
 
 # ==============================================================================
-# 2. MULTI-ENGINE HUMAN B-ROLL FETCHER (Works with ZERO Pexels Key!)
-#    Cascade:
-#      A) Optional Gemini Veo Video API (`USE_GEMINI_VEO=true`, disabled by default to avoid Cloud billing)
-#      B) Pixabay Free Video API (`PIXABAY_API_KEY`, instant free key at pixabay.com/api/docs/)
-#      C) Legacy Pexels API (`PEXELS_API_KEY`, if an existing key is provided)
-#      D) Gemini Native Photorealistic 9:16 Image (`GEMINI_API_KEY` only -> 30 FPS Cinema Motion)
-#      E) Keyless CC0 Public-Domain Human Photography (`Openverse / Wikimedia API`, 0 key -> 30 FPS Cinema Motion)
-#      F) Warm Animated Boutique Bokeh (offline ultimate fallback)
+# 2. STRICT THEMATIC B-ROLL ENGINE v3.4 (Pixabay Tag Scorer + Profession-Pure Fallbacks)
 # ==============================================================================
+def score_pixabay_hit_for_sector(hit: dict, theme_tags: set[str], allow_animals: bool) -> tuple[int, int]:
+    """
+    Inspects Pixabay's `tags` on a video candidate and returns (matched_theme_count, total_score).
+    Returns (-1, -999) if the video contains off-topic tags (drones, landscapes, cartoons, stray pets, etc.).
+    """
+    raw_tags = str(hit.get("tags") or "").lower()
+    tag_tokens = {t.strip() for t in re.split(r"[,;/]+", raw_tags) if t.strip()}
+    all_words = set(re.findall(r"[a-z0-9]+", raw_tags))
+
+    for bad in OFFTOPIC_PIXABAY_BLACKLIST:
+        if bad in raw_tags or bad in all_words:
+            return -1, -999
+    if not allow_animals and (all_words & ANIMAL_TAGS_BLACKLIST):
+        return -1, -999
+
+    dur = float(hit.get("duration") or 0)
+    if dur < 3.0 or dur > 55.0:
+        return -1, -999
+
+    matched_theme = 0
+    for kw in theme_tags:
+        kw_clean = kw.strip().lower()
+        if not kw_clean:
+            continue
+        if kw_clean in all_words or kw_clean in tag_tokens or (len(kw_clean) >= 4 and kw_clean in raw_tags):
+            matched_theme += 1
+
+    human_matches = len(all_words & HUMAN_RETAIL_BONUS_TAGS)
+    med = ((hit.get("videos") or {}).get("medium")) or {}
+    w, h_px = int(med.get("width") or 1280), int(med.get("height") or 720)
+    is_portrait = 1 if h_px >= w else 0
+    likes_bonus = min(18, int(hit.get("likes") or 0) // 15)
+
+    total_score = (matched_theme * 42) + (human_matches * 12) + (is_portrait * 24) + likes_bonus
+    return matched_theme, total_score
+
+
 def _try_gemini_veo_video(prompt_en: str, out_mp4: Path) -> str | None:
-    """Optional: generates a 9:16 live-action B-roll clip via Gemini Veo API if USE_GEMINI_VEO=true."""
     if os.environ.get("USE_GEMINI_VEO", "false").strip().lower() != "true":
         return None
     api_key = os.environ.get("GEMINI_API_KEY", "").strip()
@@ -428,19 +661,11 @@ def _try_gemini_veo_video(prompt_en: str, out_mp4: Path) -> str | None:
 
         client = genai.Client(api_key=api_key)
         veo_models = ["veo-3.0-generate-001", "veo-2.0-generate-001"]
-        try:
-            for m in client.models.list():
-                mid = (getattr(m, "name", "") or "").replace("models/", "").strip()
-                if mid.lower().startswith("veo-") and mid not in veo_models:
-                    veo_models.insert(0, mid)
-        except Exception:
-            pass
-
         full_veo_prompt = (
-            f"Vertical 9:16 cinematic commercial B-roll shot, natural warm boutique lighting, shallow depth of field, "
-            f"photorealistic real human, no text on screen: {prompt_en}"
+            f"Vertical 9:16 cinematic commercial B-roll shot, warm authentic French store lighting, "
+            f"photorealistic real human, NO text on screen: {prompt_en}"
         )
-        for vm in veo_models[:2]:
+        for vm in veo_models:
             try:
                 op = client.models.generate_videos(
                     model=vm,
@@ -461,95 +686,114 @@ def _try_gemini_veo_video(prompt_en: str, out_mp4: Path) -> str | None:
                     if out_mp4.is_file() and out_mp4.stat().st_size > 80_000:
                         return f"Gemini Veo Video ({vm})"
             except Exception as exc:
-                print(f"  [Gemini Veo {vm}] Non activé / hors Free Tier : {str(exc)[:140]}")
                 if "429" in str(exc) or "billing" in str(exc).lower() or "quota" in str(exc).lower():
                     break
-    except Exception as exc:
-        print(f"  [Gemini Veo] Info: {exc}")
+    except Exception:
+        pass
     return None
 
 
-def _try_pixabay_free_video(query: str, out_mp4: Path, used_ids: set) -> str | None:
-    """Downloads real filmed HD MP4 human B-roll via Pixabay's free API (`PIXABAY_API_KEY` or built-in key)."""
+def _try_pixabay_thematic_video(
+    queries: list[str],
+    theme_tags: set[str],
+    pixabay_cat: str,
+    allow_animals: bool,
+    out_mp4: Path,
+    used_ids: set,
+) -> str | None:
+    """
+    Searches Pixabay with concise 1-2 word profession queries, scores all hits by thematic tag relevance,
+    and downloads the highest-scoring clip that genuinely depicts the target profession!
+    """
     pixabay_key = (os.environ.get("PIXABAY_API_KEY") or "").strip() or DEFAULT_PIXABAY_API_KEY
     if not pixabay_key:
         return None
 
-    # Pixabay video search works best with concise 2-3 keyword English queries
-    short_q = " ".join(query.split()[:3])
-    fallback_queries = [
-        query,
-        short_q,
-        "barista coffee shop",
-        "customer smartphone cafe",
-        "waiter restaurant smiling",
-        "hairdresser salon",
-        "shopping store customer",
-    ]
-    seen_q = set()
-    for q_try in fallback_queries:
-        q_clean = q_try.strip()
-        if not q_clean or q_clean in seen_q:
+    clean_queries = []
+    for q in queries:
+        # Keep queries concise (max 2 words) so Pixabay's AND-tag search returns rich pools
+        q_short = " ".join(re.findall(r"[a-zA-Z0-9]+", str(q or "").lower())[:2]).strip()
+        if q_short and q_short not in clean_queries:
+            clean_queries.append(q_short)
+
+    scored_pool: list[tuple[int, int, str, dict]] = []
+    seen_hit_ids: set[str] = set()
+
+    for idx_q, q_clean in enumerate(clean_queries[:6]):
+        # Try with category filter on first 2 queries if provided, plus open category
+        cat_variants = [pixabay_cat, ""] if (pixabay_cat and idx_q < 2) else [""]
+        for cat in cat_variants:
+            try:
+                cat_param = f"&category={urllib.parse.quote(cat)}" if cat else ""
+                url = (
+                    f"https://pixabay.com/api/videos/?key={urllib.parse.quote(pixabay_key)}"
+                    f"&q={urllib.parse.quote(q_clean)}{cat_param}&video_type=film&per_page=20&safesearch=true"
+                )
+                req = urllib.request.Request(url, headers={"User-Agent": "SpinToKeepBot/3.4"})
+                with urllib.request.urlopen(req, timeout=20) as resp:
+                    hits = json.loads(resp.read().decode("utf-8")).get("hits") or []
+
+                for h in hits:
+                    vid_id = f"pixabay_{h.get('id')}"
+                    if vid_id in used_ids or vid_id in seen_hit_ids:
+                        continue
+                    seen_hit_ids.add(vid_id)
+                    m_cnt, tot_sc = score_pixabay_hit_for_sector(h, theme_tags, allow_animals)
+                    if tot_sc > -500:
+                        scored_pool.append((m_cnt, tot_sc, q_clean, h))
+            except Exception as exc:
+                print(f"  [Pixabay API] Info ('{q_clean}'): {exc}")
+
+        # Early stop once we have at least 4 strongly thematic candidates (matched_theme >= 1)
+        if sum(1 for item in scored_pool if item[0] >= 1) >= 4:
+            break
+
+    if not scored_pool:
+        return None
+
+    # Sort strictly by: (1) has at least 1 thematic tag match, (2) total thematic + portrait score
+    scored_pool.sort(key=lambda x: (1 if x[0] >= 1 else 0, x[1]), reverse=True)
+
+    for m_cnt, tot_sc, q_used, h in scored_pool[:6]:
+        # Require at least 1 thematic keyword match so we never show an unrelated industry!
+        if m_cnt < 1 and theme_tags:
             continue
-        seen_q.add(q_clean)
+        vid_id = f"pixabay_{h.get('id')}"
+        vids = h.get("videos") or {}
+        chosen = None
+        for tier in ("large", "medium", "small"):
+            cand = vids.get(tier) or {}
+            sz = int(cand.get("size") or 0)
+            if cand.get("url") and (sz == 0 or sz <= 26_000_000):
+                chosen = cand["url"]
+                break
+        if not chosen:
+            continue
         try:
-            url = (
-                f"https://pixabay.com/api/videos/?key={urllib.parse.quote(pixabay_key)}"
-                f"&q={urllib.parse.quote(q_clean)}&video_type=film&per_page=15&safesearch=true"
-            )
-            req = urllib.request.Request(url, headers={"User-Agent": "SpinToKeepBot/3.2"})
-            with urllib.request.urlopen(req, timeout=20) as resp:
-                hits = json.loads(resp.read().decode("utf-8")).get("hits") or []
+            dl_req = urllib.request.Request(chosen, headers={"User-Agent": "SpinToKeepBot/3.4"})
+            with urllib.request.urlopen(dl_req, timeout=45) as dl_r:
+                out_mp4.write_bytes(dl_r.read())
+            if out_mp4.is_file() and out_mp4.stat().st_size > 80_000:
+                used_ids.add(vid_id)
+                print(f"  [Pixabay Thématique OK] {vid_id} | requête='{q_used}' | score={tot_sc} | tags='{h.get('tags')}'")
+                return f"Pixabay Thematic HD ({q_used})"
+        except Exception:
+            continue
 
-            # Sort to prefer vertical/portrait videos first, then crisp 720p/1080p clips
-            def _rank_hit(item: dict) -> tuple[int, int]:
-                med = ((item.get("videos") or {}).get("medium")) or {}
-                w, h_px = int(med.get("width") or 1280), int(med.get("height") or 720)
-                is_portrait = 1 if h_px >= w else 0
-                return (-is_portrait, -int(item.get("likes") or 0))
-
-            for h in sorted(hits, key=_rank_hit):
-                vid_id = f"pixabay_{h.get('id')}"
-                if vid_id in used_ids:
-                    continue
-                dur = float(h.get("duration") or 0)
-                if dur < 3 or dur > 50:
-                    continue
-                vids = h.get("videos") or {}
-                # Pick medium (720p/1080p fast) or large (< 25 MB) for crisp 9:16 crop without slow downloads
-                chosen = None
-                for tier in ("large", "medium", "small"):
-                    cand = vids.get(tier) or {}
-                    sz = int(cand.get("size") or 0)
-                    if cand.get("url") and (sz == 0 or sz <= 25_000_000):
-                        chosen = cand["url"]
-                        break
-                if not chosen:
-                    continue
-                dl_req = urllib.request.Request(chosen, headers={"User-Agent": "SpinToKeepBot/3.2"})
-                with urllib.request.urlopen(dl_req, timeout=45) as dl_r:
-                    out_mp4.write_bytes(dl_r.read())
-                if out_mp4.is_file() and out_mp4.stat().st_size > 80_000:
-                    used_ids.add(vid_id)
-                    print(f"  [Pixabay HD Video] Plan humain filmé téléchargé ({vid_id} • '{q_clean}')")
-                    return "Pixabay Real Human HD Video"
-        except Exception as exc:
-            print(f"  [Pixabay API] Info ('{q_clean}'): {exc}")
     return None
 
 
-def _try_pexels_legacy_video(query: str, out_mp4: Path, used_ids: set) -> str | None:
-    """Optional support if an existing PEXELS_API_KEY is available."""
+def _try_pexels_legacy_video(queries: list[str], out_mp4: Path, used_ids: set) -> str | None:
     pexels_key = os.environ.get("PEXELS_API_KEY", "").strip()
     if not pexels_key:
         return None
-    for q_try in (query, "smiling shopkeeper cafe counter", "happy customer smartphone store"):
+    for q_try in queries[:3]:
         try:
             url = (
                 "https://api.pexels.com/videos/search?orientation=portrait&size=medium&per_page=10&query="
                 + urllib.parse.quote(q_try)
             )
-            req = urllib.request.Request(url, headers={"Authorization": pexels_key, "User-Agent": "SpinToKeepBot/3.1"})
+            req = urllib.request.Request(url, headers={"Authorization": pexels_key, "User-Agent": "SpinToKeepBot/3.4"})
             with urllib.request.urlopen(req, timeout=20) as resp:
                 videos = json.loads(resp.read().decode("utf-8")).get("videos") or []
             for v in videos:
@@ -563,21 +807,17 @@ def _try_pexels_legacy_video(query: str, out_mp4: Path, used_ids: set) -> str | 
                 dl_link = files[0].get("link")
                 if not dl_link:
                     continue
-                with urllib.request.urlopen(urllib.request.Request(dl_link, headers={"User-Agent": "SpinToKeepBot/3.1"}), timeout=45) as dl_r:
+                with urllib.request.urlopen(urllib.request.Request(dl_link, headers={"User-Agent": "SpinToKeepBot/3.4"}), timeout=45) as dl_r:
                     out_mp4.write_bytes(dl_r.read())
                 if out_mp4.is_file() and out_mp4.stat().st_size > 80_000:
                     used_ids.add(vid_id)
-                    return "Pexels Real Human HD Video"
+                    return f"Pexels Thematic HD ({q_try})"
         except Exception:
             continue
     return None
 
 
 def _try_gemini_photoreal_scene(prompt_en: str, out_img: Path) -> str | None:
-    """
-    Uses ONLY `GEMINI_API_KEY` (0 extra key!) to generate a photorealistic 9:16 boutique human shot
-    via Gemini native image generation (`gemini-*-image*` or `imagen-*`) if available on the key.
-    """
     if os.environ.get("USE_GEMINI_IMAGES", "true").strip().lower() == "false":
         return None
     api_key = os.environ.get("GEMINI_API_KEY", "").strip()
@@ -586,7 +826,7 @@ def _try_gemini_photoreal_scene(prompt_en: str, out_img: Path) -> str | None:
 
     full_img_prompt = (
         f"Vertical 9:16 candid commercial photograph shot on 35mm lens f/1.8, warm natural store lighting, "
-        f"authentic French local business atmosphere, photorealistic human skin texture, NO text, NO words, NO signs: {prompt_en}"
+        f"authentic French local business interior, photorealistic real professional at work, NO text, NO words, NO signs: {prompt_en}"
     )
     try:
         from google import genai
@@ -610,7 +850,6 @@ def _try_gemini_photoreal_scene(prompt_en: str, out_img: Path) -> str | None:
         except Exception:
             pass
 
-        # 1) Try Gemini Native Multimodal Image output (`response_modalities=["IMAGE", "TEXT"]`)
         for im_name in img_models[:3]:
             try:
                 resp = client.models.generate_content(
@@ -625,15 +864,13 @@ def _try_gemini_photoreal_scene(prompt_en: str, out_img: Path) -> str | None:
                         raw = base64.b64decode(inl.data) if isinstance(inl.data, str) else inl.data
                         if len(raw) > 15_000:
                             out_img.write_bytes(raw)
-                            print(f"  [Gemini Image {im_name}] Scène humaine 9:16 générée avec GEMINI_API_KEY !")
-                            return f"Gemini AI Photoreal Cinema ({im_name})"
+                            return f"Gemini AI Thematic Scene ({im_name})"
             except Exception as exc:
                 msg = str(exc).lower()
                 if "429" in msg or "quota" in msg or "billing" in msg:
                     break
                 continue
 
-        # 2) Try Imagen endpoint if enabled on the key
         for ig_name in imagen_models[:1]:
             try:
                 resp = client.models.generate_images(
@@ -646,7 +883,7 @@ def _try_gemini_photoreal_scene(prompt_en: str, out_img: Path) -> str | None:
                     raw = getattr(imgs[0].image, "image_bytes", None)
                     if raw and len(raw) > 15_000:
                         out_img.write_bytes(raw)
-                        return f"Gemini Imagen Cinema ({ig_name})"
+                        return f"Gemini Imagen Scene ({ig_name})"
             except Exception:
                 break
     except Exception:
@@ -654,22 +891,17 @@ def _try_gemini_photoreal_scene(prompt_en: str, out_img: Path) -> str | None:
     return None
 
 
-def _try_keyless_cc0_human_photo(query: str, out_img: Path, used_ids: set) -> str | None:
-    """
-    100% Keyless 0€ fallback: fetches real CC0 / Public-Domain commercial photography of shopkeepers
-    and customers via the official anonymous Openverse REST API (`api.openverse.org`, WordPress Foundation).
-    Requires ZERO registration and ZERO API key!
-    """
-    queries = [query, "barista coffee shop smiling", "shopkeeper counter store", "restaurant waiter smiling"]
-    for q_try in queries:
+def _try_keyless_cc0_thematic_photo(queries: list[str], theme_tags: set[str], out_img: Path, used_ids: set) -> str | None:
+    """Fetches real CC0/Public-Domain photography matching the profession's exact queries (no off-topic coffee fallback!)."""
+    for q_try in queries[:4]:
         try:
             api_u = (
-                "https://api.openverse.org/v1/images/?format=json&license=cc0,pdm&page_size=12&q="
+                "https://api.openverse.org/v1/images/?format=json&license=cc0,pdm&page_size=15&q="
                 + urllib.parse.quote(q_try)
             )
             req = urllib.request.Request(
                 api_u,
-                headers={"User-Agent": "SpinToKeep-CommercialBot/3.1 (+https://www.spintokeep.com)", "Accept": "application/json"},
+                headers={"User-Agent": "SpinToKeep-CommercialBot/3.4 (+https://www.spintokeep.com)", "Accept": "application/json"},
             )
             with urllib.request.urlopen(req, timeout=15) as resp:
                 results = json.loads(resp.read().decode("utf-8")).get("results") or []
@@ -677,59 +909,61 @@ def _try_keyless_cc0_human_photo(query: str, out_img: Path, used_ids: set) -> st
                 oid = f"openverse_{item.get('id')}"
                 if oid in used_ids:
                     continue
-                w = int(item.get("width") or 0)
-                h = int(item.get("height") or 0)
+                w, h = int(item.get("width") or 0), int(item.get("height") or 0)
                 if w < 650 or h < 650:
+                    continue
+                title_tags = (str(item.get("title") or "") + " " + " ".join(
+                    str(t.get("name") or "") for t in (item.get("tags") or []) if isinstance(t, dict)
+                )).lower()
+                if theme_tags and not any(kw in title_tags for kw in theme_tags):
                     continue
                 img_u = item.get("url")
                 if not img_u:
                     continue
-                dl_req = urllib.request.Request(img_u, headers={"User-Agent": "Mozilla/5.0 SpinToKeepBot/3.1"})
+                dl_req = urllib.request.Request(img_u, headers={"User-Agent": "Mozilla/5.0 SpinToKeepBot/3.4"})
                 with urllib.request.urlopen(dl_req, timeout=20) as ir:
                     raw = ir.read()
                 if len(raw) > 25_000:
                     out_img.write_bytes(raw)
-                    # Verify OpenCV/PIL can decode it cleanly
                     test_im = cv2.imread(str(out_img))
                     if test_im is not None and test_im.shape[0] >= 400:
                         used_ids.add(oid)
-                        print(f"  [Openverse CC0 Sans Clé] Photo humaine libre téléchargée ({oid})")
-                        return "Openverse CC0 Human Cinema (0 clé externe)"
-        except Exception as exc:
-            print(f"  [Openverse CC0] Info ('{q_try}'): {str(exc)[:110]}")
+                        return f"Openverse CC0 Thematic ({q_try})"
+        except Exception:
+            continue
     return None
 
 
-def acquire_scene_broll(query_en: str, base_stem: Path, used_ids: set) -> tuple[Path | None, Path | None, str]:
-    """
-    Acquires either a real MP4 clip OR a high-res human scene photo for 30 FPS Cinema animation.
-    Returns (mp4_path_or_None, img_path_or_None, source_label).
-    """
+def acquire_thematic_broll(
+    queries: list[str],
+    theme_tags: set[str],
+    pixabay_cat: str,
+    allow_animals: bool,
+    sector_label_fr: str,
+    base_stem: Path,
+    used_ids: set,
+) -> tuple[Path | None, Path | None, str]:
     mp4_out = base_stem.with_suffix(".mp4")
     img_out = base_stem.with_suffix(".jpg")
+    rich_prompt = f"{queries[0] if queries else sector_label_fr} inside a busy modern {sector_label_fr}"
 
-    # 1. Optional Gemini Veo Video (`USE_GEMINI_VEO=true`)
-    lbl = _try_gemini_veo_video(query_en, mp4_out)
+    lbl = _try_gemini_veo_video(rich_prompt, mp4_out)
     if lbl:
         return mp4_out, None, lbl
 
-    # 2. Pixabay Free Video API (`PIXABAY_API_KEY`)
-    lbl = _try_pixabay_free_video(query_en, mp4_out, used_ids)
+    lbl = _try_pixabay_thematic_video(queries, theme_tags, pixabay_cat, allow_animals, mp4_out, used_ids)
     if lbl:
         return mp4_out, None, lbl
 
-    # 3. Legacy Pexels Video API (`PEXELS_API_KEY` if user has an old one)
-    lbl = _try_pexels_legacy_video(query_en, mp4_out, used_ids)
+    lbl = _try_pexels_legacy_video(queries, mp4_out, used_ids)
     if lbl:
         return mp4_out, None, lbl
 
-    # 4. Gemini Native Photorealistic Image (`GEMINI_API_KEY` only -> 30 FPS Cinema Ken Burns)
-    lbl = _try_gemini_photoreal_scene(query_en, img_out)
+    lbl = _try_gemini_photoreal_scene(rich_prompt, img_out)
     if lbl:
         return None, img_out, lbl
 
-    # 5. Keyless Openverse CC0 Human Photo (0 API key -> 30 FPS Cinema Ken Burns)
-    lbl = _try_keyless_cc0_human_photo(query_en, img_out, used_ids)
+    lbl = _try_keyless_cc0_thematic_photo(queries, theme_tags, img_out, used_ids)
     if lbl:
         return None, img_out, lbl
 
@@ -1022,24 +1256,14 @@ def synthesize_commercial_voice(spoken_text: str, market_cfg: dict, out_wav: Pat
         return wf.getnframes() / float(wf.getframerate()), eng
 
 
-def generate_upbeat_commercial_music_bed(duration_sec: float, sr: int = 44100) -> np.ndarray:
-    """
-    Synthesizes a warm, upbeat, royalty-free 116 BPM pop/marimba commercial backing track
-    (C - G - Am - F progression with warm Rhodes chords, soft bass pulse & light shaker)
-    so the voiceover sits on an energetic bed just like `video_1.mp4`!
-    """
+def generate_upbeat_commercial_music_bed(duration_sec: float, sr: int = 44100, mood_cfg: dict | None = None) -> np.ndarray:
+    """Synthesizes a warm, upbeat royalty-free commercial pop backing track using the selected daily progression & BPM."""
     n = int(math.ceil(duration_sec * sr))
     bed = np.zeros(n, dtype=np.float32)
-    bpm = 116.0
+    mood = mood_cfg or MUSIC_MOODS[0]
+    bpm = float(mood.get("bpm", 116.0))
     beat_s = 60.0 / bpm
-
-    # 4-chord bright commercial pop loop: C major -> G major -> A minor -> F major
-    chords = [
-        (130.81, [261.63, 329.63, 392.00, 523.25]),  # C
-        (98.00,  [246.94, 293.66, 392.00, 587.33]),  # G
-        (110.00, [261.63, 329.63, 440.00, 523.25]),  # Am
-        (87.31,  [261.63, 349.23, 440.00, 523.25]),  # F
-    ]
+    chords = mood.get("chords") or MUSIC_MOODS[0]["chords"]
 
     beat_idx = 0
     while True:
@@ -1098,6 +1322,7 @@ def build_commercial_master_audio(
     win_idx: int,
     out_master_wav: Path,
     ffmpeg_bin: str,
+    mood_cfg: dict | None = None,
 ):
     sr = 44100
     with wave.open(str(voice_wav), "rb") as wf:
@@ -1127,7 +1352,7 @@ def build_commercial_master_audio(
                 music_bed = None
 
     if music_bed is None:
-        music_bed = generate_upbeat_commercial_music_bed(n_tot / float(sr), sr=sr)[:n_tot]
+        music_bed = generate_upbeat_commercial_music_bed(n_tot / float(sr), sr=sr, mood_cfg=mood_cfg)[:n_tot]
 
     # Mix ducked music bed at -17 dB underneath voice, rising slightly on the final 1.2s end-card
     duck_gain = np.full(n_tot, 0.14, dtype=np.float32)
@@ -1574,7 +1799,7 @@ def build_wheel_iphone_shell(market_cfg: dict) -> tuple[Image.Image, tuple[int, 
     return ph_spr, (sx_off + cx, sy_off + w_cy), (sx_off + cx, sy_off + 858)
 
 
-def build_google_5star_iphone_sprite(market_cfg: dict, sector_label: str, lit_stars: int) -> Image.Image:
+def build_google_5star_iphone_sprite(market_cfg: dict, sector_label: str, lit_stars: int, custom_review: str = '') -> Image.Image:
     sc_w, sc_h = PHONE_SCREEN_W, PHONE_SCREEN_H
     sc = Image.new("RGBA", (sc_w, sc_h), (246, 248, 252, 255))
     d = ImageDraw.Draw(sc)
@@ -1600,7 +1825,8 @@ def build_google_5star_iphone_sprite(market_cfg: dict, sector_label: str, lit_st
 
     d.rounded_rectangle([cx1 + 26, cy1 + 245, cx2 - 26, cy1 + 465], radius=20, fill=(248, 250, 253, 255), outline=(226, 232, 240, 255), width=2)
     f_rv = load_font(22, "outfit_med")
-    words = market_cfg["google_review_sample"].split()
+    rev_txt = clean_drawable_text(custom_review) if len(clean_drawable_text(custom_review)) >= 25 else market_cfg["google_review_sample"]
+    words = rev_txt.split()
     lines, curr = [], []
     for w in words:
         cand = " ".join(curr + [w])
@@ -1733,6 +1959,7 @@ def render_5shot_commercial_mp4(
     market_cfg: dict,
     t_state: dict,
     out_mp4: Path,
+    mood_cfg: dict | None = None,
 ) -> dict:
     ffmpeg_bin = shutil.which("ffmpeg")
     if not ffmpeg_bin:
@@ -1761,12 +1988,27 @@ def render_5shot_commercial_mp4(
         slices_clean[win_idx] = sector["sample_win"]
 
     master_wav = TMP_WORK_DIR / "master_commercial.wav"
-    build_commercial_master_audio(repo_root, voice_wav, total_dur, 0.05, t_s1_win, win_idx, master_wav, ffmpeg_bin)
+    build_commercial_master_audio(repo_root, voice_wav, total_dur, 0.05, t_s1_win, win_idx, master_wav, ffmpeg_bin, mood_cfg=mood_cfg)
+
+    # Merge curated profession queries FIRST + Gemini's tailored profession queries as backup
+    s1_queries = list(sector.get("scene1_queries") or []) + list(script.pixabay_queries_scene1 or [])
+    s2_queries = list(sector.get("scene2_queries") or []) + list(script.pixabay_queries_scene2 or [])
+    theme_tags = {
+        t.strip().lower()
+        for t in (list(sector.get("theme_tags") or []) + list(script.theme_keywords_en or []))
+        if t and len(t.strip()) >= 3
+    }
+    pix_cat = str(sector.get("pixabay_cat") or "")
+    allow_anim = bool(sector.get("allow_animals", False))
 
     used_broll = set(t_state.get("used_broll_ids", []))
-    mp4_a, img_a, lbl_a = acquire_scene_broll(sector["pexels_merchant_q"], TMP_WORK_DIR / "scene_merchant", used_broll)
-    mp4_b, img_b, lbl_b = acquire_scene_broll(sector["pexels_customer_q"], TMP_WORK_DIR / "scene_customer", used_broll)
-    t_state["used_broll_ids"] = list(used_broll)[-120:]
+    mp4_a, img_a, lbl_a = acquire_thematic_broll(
+        s1_queries, theme_tags, pix_cat, allow_anim, sector["label"], TMP_WORK_DIR / "scene_merchant", used_broll
+    )
+    mp4_b, img_b, lbl_b = acquire_thematic_broll(
+        s2_queries + s1_queries, theme_tags, pix_cat, allow_anim, sector["label"], TMP_WORK_DIR / "scene_customer", used_broll
+    )
+    t_state["used_broll_ids"] = list(used_broll)[-180:]
 
     sampler_merchant = LiveBrollSampler(mp4_path=mp4_a, photo_path=img_a, seed=1)
     sampler_customer = LiveBrollSampler(
@@ -1780,7 +2022,10 @@ def render_5shot_commercial_mp4(
     hero_chevalet = build_hero_chevalet_qr_sprite(market_cfg)
     wheel_disc, wheel_ov = build_real_wheel_disc_and_overlay(slices_clean, inner_diam=348, rim_w=24)
     wheel_iphone, (ph_wcx, ph_wcy), (ph_tcx, ph_ty) = build_wheel_iphone_shell(market_cfg)
-    google_iphones = {st: build_google_5star_iphone_sprite(market_cfg, sector["label"], st) for st in range(1, 6)}
+    google_iphones = {
+        st: build_google_5star_iphone_sprite(market_cfg, sector["label"], st, custom_review=script.google_review_snippet)
+        for st in range(1, 6)
+    }
 
     full_wheel_preview = Image.new("RGBA", (wheel_ov.width, wheel_ov.height), (0, 0, 0, 0))
     full_wheel_preview.alpha_composite(wheel_disc, ((wheel_ov.width - wheel_disc.width) // 2, (wheel_ov.height - wheel_disc.height) // 2))
@@ -1946,7 +2191,7 @@ def upload_mp4_to_buffer_tus(api_key: str, org_id: str, mp4_path: Path) -> str:
     return asset_id
 
 
-def publish_video_via_buffer(api_key: str, mp4_path: Path, script: CommercialSpotScript, dry_run: bool) -> list[dict]:
+def publish_video_via_buffer(api_key: str, mp4_path: Path, script: CommercialSpotScript, dry_run: bool, active_services: set[str] | None = None) -> list[dict]:
     org_data = buffer_graphql(api_key, "query GetOrgs { account { organizations { id name } } }")
     orgs = ((org_data.get("account") or {}).get("organizations")) or []
     if not orgs:
@@ -1957,7 +2202,7 @@ def publish_video_via_buffer(api_key: str, mp4_path: Path, script: CommercialSpo
         api_key,
         f'query GetChannels {{ channels(input: {{ organizationId: "{org_id}", filter: {{ isLocked: false }} }}) {{ id displayName service isQueuePaused }} }}',
     )
-    allowed = {s.strip().lower() for s in os.environ.get("BUFFER_SERVICES", "tiktok,linkedin,instagram,youtube").split(",") if s.strip()}
+    allowed = active_services if active_services is not None else {s.strip().lower() for s in os.environ.get("BUFFER_SERVICES", "tiktok,linkedin,instagram,youtube").split(",") if s.strip()}
     targets = [c for c in (ch_data.get("channels") or []) if str(c.get("service", "")).lower() in allowed]
     if not targets:
         raise RuntimeError(f"Aucun canal actif ({allowed}) trouvé dans Buffer.")
@@ -2011,34 +2256,223 @@ def publish_video_via_buffer(api_key: str, mp4_path: Path, script: CommercialSpo
     return results
 
 
+# ==============================================================================
+# 7. AUTO-EVOLUTIVE CADENCE & MULTI-DIMENSIONAL ANTI-REPETITION ENGINE (v3.4)
+# ==============================================================================
+def discover_all_sectors(repo_root: Path, market_cfg: dict) -> list[dict]:
+    """
+    Combines the 24 curated B2B sectors with any additional `/metiers/<slug>/` pages
+    automatically generated by `agent_seo.py` so the video catalog grows as your SEO grows!
+    """
+    pool = list(PRIORITY_TIKTOK_SECTORS)
+    known_slugs = {s["slug"] for s in pool}
+
+    metiers_dir = repo_root / market_cfg["base_path"].strip("/")
+    if metiers_dir.is_dir():
+        for d in sorted(metiers_dir.iterdir()):
+            if not d.is_dir() or d.name in known_slugs or not (d / "index.html").is_file():
+                continue
+            pretty = d.name.replace("-", " ").strip().capitalize()
+            is_pet = any(tok in d.name for tok in ("animal", "chien", "chat", "toilett", "veterin"))
+            pool.append({
+                "slug": d.name,
+                "label": pretty,
+                "pixabay_cat": "animals" if is_pet else "",
+                "allow_animals": is_pet,
+                "sample_win": "-15% OFFERT",
+                "scene1_queries": [],  # Gemini dynamically fills concise English Pixabay queries!
+                "scene2_queries": [],
+                "theme_tags": [],
+            })
+            known_slugs.add(d.name)
+    return pool
+
+
+def evaluate_today_schedule(t_state: dict, today_obj: date, force_run: bool, dry_run: bool) -> tuple[bool, set[str], str]:
+    """
+    Determines whether to publish today and on which channels based on `CADENCE_MODE`:
+      - 'auto' (default):
+          * Phase 1 (Days 1..21 — Account Warm-Up): 4 videos/week (Mon, Wed, Fri, Sun) on TikTok + LinkedIn.
+          * Phase 2 (Day 22+ — Cruise Mode): 1 video EVERY DAY (7/7) on TikTok/Reels/Shorts,
+            and 4 B2B weekdays/week (Mon, Tue, Thu, Fri) on LinkedIn to maximize B2B reach without saturation.
+      - '4_per_week': Mon, Wed, Fri, Sun on all configured channels.
+      - 'daily': 7/7 days on all configured channels.
+    """
+    configured = {
+        s.strip().lower()
+        for s in os.environ.get("BUFFER_SERVICES", "tiktok,linkedin,instagram,youtube").split(",")
+        if s.strip()
+    }
+    if force_run or dry_run:
+        return True, configured, "Exécution manuelle / Test Brouillon"
+
+    mode = os.environ.get("CADENCE_MODE", "auto").strip().lower() or "auto"
+    first_str = t_state.get("first_live_date")
+    if not first_str:
+        days_active = 0
+    else:
+        try:
+            days_active = max(0, (today_obj - date.fromisoformat(first_str)).days)
+        except Exception:
+            days_active = 0
+
+    weekday = today_obj.weekday()  # 0=Mon, 1=Tue, 2=Wed, 3=Thu, 4=Fri, 5=Sat, 6=Sun
+
+    if mode == "daily":
+        return True, configured, "Mode Quotidien forcé (7j/7)"
+
+    if mode == "4_per_week" or (mode == "auto" and days_active < 21):
+        phase_lbl = f"Phase 1 Chauffe (Jour {days_active + 1}/21 • 4 vidéos/sem)"
+        if weekday in (0, 2, 4, 6):  # Mon, Wed, Fri, Sun
+            return True, configured, phase_lbl
+        return False, set(), f"{phase_lbl} — Jour de repos algorithmique (prochain spot demain)"
+
+    # Phase 2 (`mode == 'auto'` and `days_active >= 21`): TikTok 7/7, LinkedIn 4 B2B weekdays/week (Mon, Tue, Thu, Fri)
+    active_today = set(configured)
+    if weekday not in (0, 1, 3, 4) and "linkedin" in active_today:
+        active_today.discard("linkedin")
+    # If only LinkedIn was configured and today is Wed/Sat/Sun, skip cleanly
+    if not active_today:
+        return False, set(), "Phase 2 Croisière — Pause LinkedIn hors créneau B2B"
+
+    ch_note = "TikTok + LinkedIn B2B" if "linkedin" in active_today else "TikTok (pause B2B LinkedIn)"
+    return True, active_today, f"Phase 2 Croisière (Jour {days_active + 1} • 1 vidéo/j TikTok • {ch_note})"
+
+
+def pick_next_campaign_variation(repo_root: Path, market_code: str, market_cfg: dict, t_state: dict) -> dict:
+    """
+    Guarantees maximum variety across days with ZERO repetitive loops:
+      1) Picks the least-recently-used profession across all 24+ `/metiers/` pages.
+      2) Pairs it with a marketing discourse axis (among 9) not used in the last 3 videos AND unused on this sector.
+      3) Selects a spoken hook formula (among 5) not used in the last 3 videos.
+      4) Alternates voice persona (Female UGC <-> Male Founder) and musical groove (3 pop progressions).
+    """
+    all_sectors = discover_all_sectors(repo_root, market_cfg)
+    history = [h for h in (t_state.get("history") or []) if not h.get("dry_run")]
+
+    # 1. Least-recently-used sector (never repeats a profession until all others have been covered!)
+    last_seen_sector: dict[str, int] = {}
+    used_pairs: set[tuple[str, str]] = set()
+    for idx, h in enumerate(history):
+        s_slug = str(h.get("sector") or "")
+        a_id = str(h.get("angle") or "")
+        if s_slug:
+            last_seen_sector[s_slug] = idx + 1
+        if s_slug and a_id:
+            used_pairs.add((s_slug, a_id))
+
+    # Preserve curated priority order among never-seen sectors, then oldest-seen first
+    all_sectors_ranked = sorted(
+        enumerate(all_sectors),
+        key=lambda pair: (last_seen_sector.get(pair[1]["slug"], 0), pair[0]),
+    )
+    sector = all_sectors_ranked[0][1]
+
+    # 2. Discourse axis: avoid last 3 axes globally AND prefer axes never paired with this sector
+    recent_axes = {str(h.get("angle") or "") for h in history[-3:]}
+    axis_counts: dict[str, int] = {}
+    for h in history:
+        aid = str(h.get("angle") or "")
+        axis_counts[aid] = axis_counts.get(aid, 0) + 1
+
+    ranked_axes = sorted(
+        enumerate(COMMUNICATION_AXES),
+        key=lambda pair: (
+            1 if pair[1]["id"] in recent_axes else 0,
+            1 if (sector["slug"], pair[1]["id"]) in used_pairs else 0,
+            axis_counts.get(pair[1]["id"], 0),
+            pair[0],
+        ),
+    )
+    angle = ranked_axes[0][1]
+
+    # 3. Spoken Hook Formula: avoid last 3 hook styles
+    recent_hooks = {str(h.get("hook_style") or "") for h in history[-3:]}
+    hook_counts: dict[str, int] = {}
+    for h in history:
+        hid = str(h.get("hook_style") or "")
+        hook_counts[hid] = hook_counts.get(hid, 0) + 1
+    ranked_hooks = sorted(
+        enumerate(HOOK_STYLES),
+        key=lambda pair: (1 if pair[1]["id"] in recent_hooks else 0, hook_counts.get(pair[1]["id"], 0), pair[0]),
+    )
+    hook_style = ranked_hooks[0][1]
+
+    # 4. Alternate Voice Persona & Music Mood cleanly every run
+    run_number = len(t_state.get("history") or [])
+    personas = VOICE_PERSONAS.get(market_code, VOICE_PERSONAS["FR"])
+    persona = personas[run_number % len(personas)]
+    mood = MUSIC_MOODS[run_number % len(MUSIC_MOODS)]
+
+    recent_openings = [
+        str(h.get("opening_line") or "").strip()
+        for h in (t_state.get("history") or [])[-5:]
+        if h.get("opening_line")
+    ]
+
+    return {
+        "sector": sector,
+        "angle": angle,
+        "hook_style": hook_style,
+        "persona": persona,
+        "mood": mood,
+        "recent_openings": recent_openings,
+        "pool_size": len(all_sectors),
+    }
+
+
 def main():
     repo_root = Path.cwd()
     market_code = os.environ.get("TARGET_MARKET", "FR").strip().upper()
-    market_cfg = MARKET_CONFIG.get(market_code, MARKET_CONFIG["FR"])
+    market_cfg = dict(MARKET_CONFIG.get(market_code, MARKET_CONFIG["FR"]))
     dry_run = os.environ.get("DRY_RUN", "false").strip().lower() == "true"
     force_run = os.environ.get("FORCE_POST", "false").strip().lower() == "true"
 
     t_state = json.loads(TIKTOK_STATE_FILE.read_text(encoding="utf-8")) if TIKTOK_STATE_FILE.is_file() else {"matrix_cursor": 0, "history": []}
-    today_str = date.today().isoformat()
+    today_obj = date.today()
+    today_str = today_obj.isoformat()
+
     if t_state.get("last_run_date") == today_str and not force_run and not dry_run:
-        print(f"[SpinToKeep Commercial Video Agent v3.0] Déjà exécuté le {today_str}.")
+        print(f"[SpinToKeep Video Agent v3.4] Spot du {today_str} déjà généré — protection quotas.")
         return
 
-    cursor = int(t_state.get("matrix_cursor", 0))
-    sector = PRIORITY_TIKTOK_SECTORS[cursor % len(PRIORITY_TIKTOK_SECTORS)]
-    angle = COMMUNICATION_AXES[(cursor * 2) % len(COMMUNICATION_AXES)]
-    t_state["matrix_cursor"] = cursor + 1
+    should_run, active_services, schedule_note = evaluate_today_schedule(t_state, today_obj, force_run, dry_run)
+    if not should_run:
+        print(f"[SpinToKeep Video Agent v3.4] {schedule_note} (0 quota Gemini/Pixabay/Buffer consommé).")
+        return
 
-    prompt = f"""Tu es la directrice créative TikTok de Spin To Keep (https://www.spintokeep.com), la roulette digitale par QR code en magasin pour booster les avis Google 5 étoiles, les abonnés et les ventes (essai gratuit 7 jours sans carte bancaire).
+    variation = pick_next_campaign_variation(repo_root, market_code, market_cfg, t_state)
+    sector = variation["sector"]
+    angle = variation["angle"]
+    hook_style = variation["hook_style"]
+    persona = variation["persona"]
+    mood = variation["mood"]
+
+    # Apply today's voice persona (Female UGC <-> Male Founder)
+    market_cfg["gemini_voice"] = persona["gemini_voice"]
+    market_cfg["edge_voices"] = persona["edge_voices"]
+
+    avoid_block = ""
+    if variation["recent_openings"]:
+        joined_op = "\n".join(f"  - {op}" for op in variation["recent_openings"])
+        avoid_block = f"\nINTERDICTION STRICTE de réutiliser la même première phrase ou tournure que ces vidéos récentes :\n{joined_op}\n"
+
+    print(
+        f"[SpinToKeep v3.4] {schedule_note} | Métier={sector['label']} (1/{variation['pool_size']}) | "
+        f"Axe={angle['id']} | Hook={hook_style['id']} | Voix={persona['id']} | Musique={mood['id']}"
+    )
+
+    prompt = f"""Tu es directeur créatif TikTok B2B pour Spin To Keep (https://www.spintokeep.com), la roulette digitale par QR code en point de vente qui booste les avis Google 5 étoiles, les abonnés et la fidélisation client (essai gratuit 7 jours sans carte bancaire, puis 9,90 €/mois).
 
 Langue : {market_cfg['lang_name']}
-Métier mis en avant : {sector['label']} (exemple de gain : {sector['sample_win']})
-Concept du spot 15 secondes : {angle['name']} — {angle['directive']}
-
+Métier ciblé aujourd'hui : {sector['label']} (exemple de lot : {sector['sample_win']})
+Axe marketing du jour : {angle['name']} — {angle['directive']}
+Style d'accroche imposé aujourd'hui : {hook_style['instruction']}{avoid_block}
 Règles strictes :
-1) `spoken_full_script` : 36 à 46 mots MAXIMUM, phrases courtes, souriantes et très rythmées à l'oral, en respectant STRICTEMENT l'ordre visuel du montage qui COMMENCE PAR LA ROUE DÈS 0 SECONDE : (a) accroche immédiate sur la roue de la fortune que le client tourne sur son téléphone pour gagner un cadeau, (b) un simple scan du QR code en caisse et un avis Google 5 étoiles en 15 secondes, (c) plus de clients fidèles + essai gratuit 7 jours sur Spin To Keep.
-2) `shot1_pop_caption` à `shot4_pop_caption` : 3 à 5 mots MAJUSCULES ultra-percutants sans emoji.
-3) `wheel_slices` : exactement 6 lots courts (<= 12 caractères, sans emoji), et `winning_slice_index` sur le meilleur lot gagnant."""
+1) `spoken_full_script` : 36 à 46 mots MAXIMUM, ultra-naturel et rythmé à l'oral, respectant l'ordre exact des images qui COMMENCENT PAR LA ROUE DÈS 0,0 SECONDE : (a) accroche immédiate selon le style imposé en nommant clairement l'univers de `{sector['label']}` et la roue sur téléphone, (b) le scan QR code au comptoir + l'avis Google 5 étoiles en 15 secondes, (c) les clients qui reviennent + essai gratuit 7 jours sur Spin To Keep.
+2) `wheel_slices` : 6 lots courts (<= 12 caractères, sans emoji) hyper-spécifiques au métier `{sector['label']}`, avec `winning_slice_index` sur le meilleur lot gagnant.
+3) `google_review_snippet` : un vrai avis Google 5 étoiles naturel (13 à 18 mots, sans emoji) qu'un client ravi laisserait spécifiquement chez `{sector['label']}` après avoir tourné la roue.
+4) `pixabay_queries_scene1`, `pixabay_queries_scene2` & `theme_keywords_en` : requêtes anglais 1 à 2 noms concrets MAXIMUM (aucun adjectif comme 'smiling' ou 'happy') décrivant visuellement le métier `{sector['label']}` pour trouver des vidéos Pixabay 100% dans le thème."""
 
     script = call_gemini_once(prompt, CommercialSpotScript)
 
@@ -2055,24 +2489,40 @@ Règles strictes :
         if not dry_run:
             t_state.setdefault("posted_custom_videos", []).append(custom_key)
     else:
-        vid_meta = render_5shot_commercial_mp4(repo_root, script, sector, market_cfg, t_state, OUTPUT_MP4_PATH)
+        vid_meta = render_5shot_commercial_mp4(
+            repo_root, script, sector, market_cfg, t_state, OUTPUT_MP4_PATH, mood_cfg=mood
+        )
 
     buffer_key = (os.environ.get("BUFFER_API_KEY") or "").strip() or DEFAULT_BUFFER_API_KEY
-    pub_res = publish_video_via_buffer(buffer_key, OUTPUT_MP4_PATH, script, dry_run=dry_run) if buffer_key else []
+    pub_res = (
+        publish_video_via_buffer(buffer_key, OUTPUT_MP4_PATH, script, dry_run=dry_run, active_services=active_services)
+        if buffer_key
+        else []
+    )
 
     if not dry_run:
         t_state["last_run_date"] = today_str
+        if not t_state.get("first_live_date"):
+            t_state["first_live_date"] = today_str
+
+    first_sentence = re.split(r"[.!?]", script.spoken_full_script.strip())[0].strip()[:110]
+    t_state["matrix_cursor"] = int(t_state.get("matrix_cursor", 0)) + 1
     t_state.setdefault("history", []).append({
         "date": today_str,
+        "schedule_phase": schedule_note,
         "sector": sector["slug"],
         "angle": angle["id"],
+        "hook_style": hook_style["id"],
+        "voice_persona": persona["id"],
+        "music_mood": mood["id"],
+        "opening_line": first_sentence,
         "broll_mode": vid_meta["broll_mode"],
         "voice_engine": vid_meta["voice_engine"],
         "size_mb": vid_meta["size_mb"],
         "dry_run": dry_run,
         "buffer_results": pub_res,
     })
-    t_state["history"] = t_state["history"][-60:]
+    t_state["history"] = t_state["history"][-90:]
     atomic_write(TIKTOK_STATE_FILE, json.dumps(t_state, indent=2, ensure_ascii=False))
 
     summary_path = os.environ.get("GITHUB_STEP_SUMMARY")
@@ -2080,10 +2530,12 @@ Règles strictes :
         ch_lines = "\n".join(f"  - `{r['service'].upper()}` ({r.get('channel')}) : `{r.get('post_id', r.get('error'))}`" for r in pub_res)
         with open(summary_path, "a", encoding="utf-8") as fp:
             fp.write(
-                f"## 🎬 Spot Vidéo Publicitaire v3.0 (5 Plans Humains + Musique + Confettis) — SpinToKeep\n\n"
-                f"- **Métier & Angle** : `{sector['label']}` • `{angle['id']}`\n"
-                f"- **Source Vidéo** : **{vid_meta['broll_mode']}**\n"
-                f"- **Voix & Audio** : **{vid_meta['voice_engine']}** + Musique Pop 116 BPM\n"
+                f"## 🎬 Spot Vidéo Thématique v3.4 — SpinToKeep\n\n"
+                f"- **Cadence** : `{schedule_note}`\n"
+                f"- **Métier ciblé** : `{sector['label']}` (`1 / {variation['pool_size']}` métiers dans la rotation)\n"
+                f"- **Axe & Accroche** : `{angle['id']}` • `{hook_style['id']}`\n"
+                f"- **B-Roll Métier** : **{vid_meta['broll_mode']}**\n"
+                f"- **Voix & Musique** : `{persona['id']}` (**{vid_meta['voice_engine']}**) • `{mood['id']}`\n"
                 f"- **Fichier MP4** : `1080x1920` • `{vid_meta['duration_sec']}s` • `{vid_meta['size_mb']} Mo`\n"
                 f"- **Diffusion Buffer ({'Brouillon' if dry_run else 'Auto'})** :\n{ch_lines}\n"
             )
