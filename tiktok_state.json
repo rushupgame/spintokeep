@@ -1,0 +1,30 @@
+{
+  "matrix_cursor": 1,
+  "history": [
+    {
+      "date": "2026-12-28",
+      "market": "FR",
+      "sector": "restaurant",
+      "angle": "STOP_QR_MORT",
+      "headline": "Arrête de supplier pour des avis Google",
+      "target_url": "https://www.spintokeep.com/metiers/restaurant/",
+      "duration_sec": 22.5,
+      "size_mb": 2.65,
+      "dry_run": true,
+      "buffer_results": [
+        {
+          "service": "tiktok",
+          "channel": "spintokeep",
+          "post_id": "6b323d68566862e1b5c23cec",
+          "status": "ok"
+        },
+        {
+          "service": "linkedin",
+          "channel": "Spin To Keep",
+          "post_id": "6b323d69292e10551fd21169",
+          "status": "ok"
+        }
+      ]
+    }
+  ]
+}
