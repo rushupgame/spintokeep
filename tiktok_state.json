@@ -1,5 +1,5 @@
 {
-  "matrix_cursor": 1,
+  "matrix_cursor": 2,
   "history": [
     {
       "date": "2026-12-28",
@@ -25,6 +25,33 @@
           "status": "ok"
         }
       ]
+    },
+    {
+      "date": "2026-12-28",
+      "sector": "coiffeur",
+      "angle": "CADEAU_2E_VISITE",
+      "broll_mode": "Pixabay Real Human HD Video",
+      "voice_engine": "Microsoft Edge Neural HD (fr-FR-VivienneMultilingualNeural)",
+      "size_mb": 4.27,
+      "dry_run": true,
+      "buffer_results": [
+        {
+          "service": "tiktok",
+          "channel": "spintokeep",
+          "post_id": "6b32697f686bac97309f30ad",
+          "status": "ok"
+        },
+        {
+          "service": "linkedin",
+          "channel": "Spin To Keep",
+          "post_id": "6b32697f0089b5da4176143d",
+          "status": "ok"
+        }
+      ]
     }
+  ],
+  "used_broll_ids": [
+    "pixabay_233390",
+    "pixabay_10808"
   ]
 }
