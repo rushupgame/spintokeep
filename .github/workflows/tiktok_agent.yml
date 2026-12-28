@@ -2,12 +2,12 @@ name: SpinToKeep Autonomous TikTok & Reels Video Agent
 
 on:
   schedule:
-    # 4 vidéos/semaine (Lundi, Mercredi, Vendredi, Dimanche à 09:45 UTC = 10h45/11h45 Paris, juste avant la pause des commerçants)
+    # 4 spots vidéo/semaine (Lundi, Mercredi, Vendredi, Dimanche à 09:45 UTC)
     - cron: '45 9 * * 1,3,5,0'
   workflow_dispatch:
     inputs:
       dry_run:
-        description: 'true = envoie en Brouillon dans Buffer (ideal pour verifier ta 1re video sans publier)'
+        description: 'true = envoie en Brouillon dans Buffer (ideal pour verifier le rendu avant publication)'
         required: false
         default: 'false'
       force_post:
@@ -34,7 +34,7 @@ jobs:
       - name: Récupérer le dépôt SpinToKeep
         uses: actions/checkout@v4
 
-      - name: Vérifier FFmpeg (préinstallé sur Ubuntu)
+      - name: Vérifier FFmpeg
         run: command -v ffmpeg || (sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg)
 
       - name: Installer Python 3.12
@@ -42,13 +42,18 @@ jobs:
         with:
           python-version: '3.12'
 
-      - name: Installer Gemini SDK, Pillow & Voix Neurale (edge-tts)
-        run: pip install --prefer-binary --quiet google-genai pydantic pillow edge-tts gTTS
+      - name: Installer Gemini SDK, OpenCV Vidéo, Pillow, NumPy & Voix Neuronales HD
+        run: pip install --upgrade --prefer-binary --quiet google-genai pydantic pillow numpy opencv-python-headless edge-tts piper-tts
 
-      - name: Générer la vidéo 9:16 animée avec voix off & publier via Buffer API
+      - name: Assembler le Spot Vidéo 5 Plans (Humains HD + Vraie Roue + Musique) & envoyer sur Buffer
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          PIXABAY_API_KEY: ${{ secrets.PIXABAY_API_KEY }}
+          PEXELS_API_KEY: ${{ secrets.PEXELS_API_KEY }}
+          USE_GEMINI_IMAGES: 'true'
+          USE_GEMINI_VEO: ${{ secrets.USE_GEMINI_VEO || 'false' }}
           BUFFER_API_KEY: ${{ secrets.BUFFER_API_KEY }}
+          ELEVENLABS_API_KEY: ${{ secrets.ELEVENLABS_API_KEY }}
           BUFFER_SERVICES: 'tiktok,linkedin,instagram,youtube'
           BUFFER_POST_MODE: 'addToQueue'
           TARGET_MARKET: ${{ github.event.inputs.target_market || 'FR' }}
@@ -56,7 +61,7 @@ jobs:
           FORCE_POST: ${{ github.event.inputs.force_post || 'false' }}
         run: python agent_tiktok.py
 
-      - name: Sauvegarder l'aperçu MP4 en Artifact temporaire (7j, 0 Mo dans Git !)
+      - name: Sauvegarder l'aperçu MP4 en Artifact temporaire (7j, 0 Mo dans Git)
         if: always()
         uses: actions/upload-artifact@v4
         with:
@@ -65,14 +70,14 @@ jobs:
           retention-days: 7
           if-no-files-found: ignore
 
-      - name: Enregistrer uniquement le curseur texte tiktok_state.json
+      - name: Enregistrer le curseur texte tiktok_state.json
         run: |
           git config user.name "SpinToKeep TikTok Bot"
           git config user.email "contact@spintokeep.com"
           if [ -f tiktok_state.json ]; then
             git add tiktok_state.json
             if ! git diff --staged --quiet; then
-              git commit -m "chore(tiktok): journalisation curseur video (0 binaire dans git)"
+              git commit -m "chore(tiktok): journalisation curseur spot video v3.0"
               git pull --rebase -X theirs origin main
               git push origin main
             fi
