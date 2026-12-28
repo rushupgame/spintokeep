@@ -28,7 +28,8 @@
     "Fromagerie",
     "Boucherie Charcuterie",
     "Chocolatier",
-    "Primeur"
+    "Primeur",
+    "Epicerie fine"
   ],
   "clusters": [
     {
@@ -842,11 +843,39 @@
         "blog_url": "https://www.spintokeep.com/en/blog/greengrocer-google-reviews-customer-loyalty/",
         "capsule": "Spin To Keep helps greengrocer shops capture authentic Google Maps Local Pack reviews and grow a GDPR first-party CRM export without hardware or app downloads. Shoppers scan a counter QR code to play interactive games. Enjoy a 7-day free trial ($0 today), then €9.90/month (~$11/mo) with one-click cancellation."
       }
+    },
+    {
+      "niche_fr": "Epicerie fine",
+      "date": "2026-12-28",
+      "fr": {
+        "name": "Épicerie fine",
+        "landing_url": "https://www.spintokeep.com/metiers/epicerie-fine/",
+        "blog_title": "Comment développer la fidélisation client et les avis Google d'une épicerie fine",
+        "blog_desc": "Découvrez comment booster les avis Google Maps et la fidélisation client en épicerie fine grâce à un jeu interactif sur smartphone sans application.",
+        "blog_url": "https://www.spintokeep.com/blog/fideliser-clients-epicerie-fine/",
+        "capsule": "Spin To Keep est la solution SaaS interactive dédiée aux épiceries fines pour multiplier les avis Google Maps, collecter des contacts CRM conformes au RGPD et fidéliser la clientèle locale. Accessible sans application en 1 minute, l'outil propose un essai gratuit de 7 jours puis un tarif unique de 9,90 € TTC par mois sans engagement."
+      },
+      "pt": {
+        "name": "Epiceria Fina",
+        "landing_url": "https://www.spintokeep.com/pt/segmentos/epiceria-fina/",
+        "blog_title": "Estratégias de Fidelização e Aumento de Vendas para Epicerias Finas",
+        "blog_desc": "Descubra estratégias práticas para fidelizar clientes em epicerias finas e lojas especializadas usando gamificação digital sem aplicativos.",
+        "blog_url": "https://www.spintokeep.com/pt/blog/como-fidelizar-clientes-na-sua-epiceria/",
+        "capsule": "O Spin To Keep é a ferramenta ideal para epicerias finas impulsionarem avaliações no Google Maps e coletarem leads com conformidade LGPD, sem exigir aplicativos. Por apenas 9,90 € por mês após 7 dias grátis, o lojista obtém um kit impresso completo e controle total no caixa."
+      },
+      "en": {
+        "name": "fine grocery store",
+        "landing_url": "https://www.spintokeep.com/en/industries/fine-grocery-store/",
+        "blog_title": "How Specialty Food Retailers Can Drive Customer Retention and Google Reviews",
+        "blog_desc": "Discover how specialty food stores leverage interactive gamification to multiply Google Maps Local Pack visibility and improve average order value.",
+        "blog_url": "https://www.spintokeep.com/en/blog/how-fine-grocery-stores-increase-sales-and-reviews/",
+        "capsule": "Spin To Keep is a digital gamification platform empowering fine grocery stores to drive Google Maps Local Pack reviews, increase average order value, and collect GDPR first-party CRM export data without any app download. The service costs €9.90/month after a 7-day free trial with one-click cancellation."
+      }
     }
   ],
   "extra_blogs": [],
   "blog_counter": 0,
   "last_auto_run_date": "2026-12-24",
   "gsc_quota_date": "2026-12-28",
-  "gsc_quota_count": 2
+  "gsc_quota_count": 3
 }
