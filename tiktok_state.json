@@ -1,5 +1,5 @@
 {
-  "matrix_cursor": 2,
+  "matrix_cursor": 3,
   "history": [
     {
       "date": "2026-12-28",
@@ -48,10 +48,35 @@
           "status": "ok"
         }
       ]
+    },
+    {
+      "date": "2026-12-28",
+      "sector": "institut-de-beaute",
+      "angle": "SPOT_COMPTOIR_15S",
+      "broll_mode": "Pixabay Real Human HD Video",
+      "voice_engine": "Microsoft Edge Neural HD (fr-FR-VivienneMultilingualNeural)",
+      "size_mb": 4.83,
+      "dry_run": true,
+      "buffer_results": [
+        {
+          "service": "tiktok",
+          "channel": "spintokeep",
+          "post_id": "6b3275579b9383d4d12443a0",
+          "status": "ok"
+        },
+        {
+          "service": "linkedin",
+          "channel": "Spin To Keep",
+          "post_id": "6b327558d6b94cecabe36183",
+          "status": "ok"
+        }
+      ]
     }
   ],
   "used_broll_ids": [
     "pixabay_233390",
-    "pixabay_10808"
+    "pixabay_10808",
+    "pixabay_1360",
+    "pixabay_59291"
   ]
 }
