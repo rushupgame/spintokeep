@@ -36,7 +36,7 @@ concurrency:
 jobs:
   generate-and-publish-tiktok:
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 20
     steps:
       - name: Récupérer le dépôt SpinToKeep
         uses: actions/checkout@v4
@@ -52,7 +52,7 @@ jobs:
       - name: Installer Gemini SDK, OpenCV Vidéo, Pillow, NumPy & Voix Neuronales HD
         run: pip install --upgrade --prefer-binary --quiet google-genai pydantic pillow numpy opencv-python-headless edge-tts piper-tts
 
-      - name: Assembler le Spot Vidéo Thématique v3.4 & envoyer sur Buffer
+      - name: Assembler le Spot Vidéo Thématique v3.5 & envoyer sur Buffer
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           PIXABAY_API_KEY: ${{ secrets.PIXABAY_API_KEY }}
@@ -85,7 +85,7 @@ jobs:
           if [ -f tiktok_state.json ]; then
             git add tiktok_state.json
             if ! git diff --staged --quiet; then
-              git commit -m "chore(tiktok): journalisation curseur spot video v3.4"
+              git commit -m "chore(tiktok): journalisation curseur spot video v3.5"
               git pull --rebase -X theirs origin main
               git push origin main
             fi
