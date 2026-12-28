@@ -2,8 +2,11 @@ name: SpinToKeep Autonomous TikTok & Reels Video Agent
 
 on:
   schedule:
-    # 4 spots vidéo/semaine (Lundi, Mercredi, Vendredi, Dimanche à 09:45 UTC)
-    - cron: '45 9 * * 1,3,5,0'
+    # Réveil quotidien à 09:45 UTC (10h45 hiver / 11h45 été Paris) :
+    # En mode CADENCE_MODE='auto', l'agent gère tout seul sa montée en puissance :
+    # - Semaines 1 à 3 (chauffe compte neuf) : publie 4j/sem (Lun, Mer, Ven, Dim) sur TikTok + LinkedIn
+    # - Dès la Semaine 4 (croisière) : publie 1 vidéo/jour (7j/7) sur TikTok et 4j ouvrés/sem sur LinkedIn
+    - cron: '45 9 * * *'
   workflow_dispatch:
     inputs:
       dry_run:
@@ -11,7 +14,7 @@ on:
         required: false
         default: 'false'
       force_post:
-        description: 'true = force une nouvelle video meme si une video a deja ete creee aujourd hui'
+        description: 'true = force une nouvelle video immediatement meme sur un jour de pause'
         required: false
         default: 'false'
       target_market:
@@ -45,7 +48,7 @@ jobs:
       - name: Installer Gemini SDK, OpenCV Vidéo, Pillow, NumPy & Voix Neuronales HD
         run: pip install --upgrade --prefer-binary --quiet google-genai pydantic pillow numpy opencv-python-headless edge-tts piper-tts
 
-      - name: Assembler le Spot Vidéo 5 Plans (Humains HD + Vraie Roue + Musique) & envoyer sur Buffer
+      - name: Assembler le Spot Vidéo Thématique v3.4 & envoyer sur Buffer
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           PIXABAY_API_KEY: ${{ secrets.PIXABAY_API_KEY }}
@@ -56,6 +59,7 @@ jobs:
           ELEVENLABS_API_KEY: ${{ secrets.ELEVENLABS_API_KEY }}
           BUFFER_SERVICES: 'tiktok,linkedin,instagram,youtube'
           BUFFER_POST_MODE: 'addToQueue'
+          CADENCE_MODE: 'auto'
           TARGET_MARKET: ${{ github.event.inputs.target_market || 'FR' }}
           DRY_RUN: ${{ github.event.inputs.dry_run || 'false' }}
           FORCE_POST: ${{ github.event.inputs.force_post || 'false' }}
@@ -77,7 +81,7 @@ jobs:
           if [ -f tiktok_state.json ]; then
             git add tiktok_state.json
             if ! git diff --staged --quiet; then
-              git commit -m "chore(tiktok): journalisation curseur spot video v3.0"
+              git commit -m "chore(tiktok): journalisation curseur spot video v3.4"
               git pull --rebase -X theirs origin main
               git push origin main
             fi
