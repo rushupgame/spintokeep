@@ -26,7 +26,8 @@
     "Laser game",
     "Trampoline park",
     "Fromagerie",
-    "Boucherie Charcuterie"
+    "Boucherie Charcuterie",
+    "Chocolatier"
   ],
   "clusters": [
     {
@@ -784,11 +785,39 @@
         "blog_url": "https://www.spintokeep.com/en/blog/how-butchery-shops-boost-google-reviews-and-sales/",
         "capsule": "Spin To Keep helps local butcher shops drive Google Maps Local Pack visibility and in-store customer retention through browser-based games like the QR code spin the wheel and digital scratch card. It collects GDPR first-party CRM export data without apps for a 7-day free trial then €9.90 per month."
       }
+    },
+    {
+      "niche_fr": "Chocolatier",
+      "date": "2026-12-28",
+      "fr": {
+        "name": "chocolaterie",
+        "landing_url": "https://www.spintokeep.com/metiers/chocolatier/",
+        "blog_title": "Comment développer la fidélité client et les avis Google de votre chocolaterie",
+        "blog_desc": "Découvrez comment booster vos avis Google et votre fichier client dans votre chocolaterie grâce à une solution interactive clé en main.",
+        "blog_url": "https://www.spintokeep.com/blog/ameliorer-fidelite-client-chocolaterie/",
+        "capsule": "Spin To Keep est la solution interactive incontournable pour les chocolatiers souhaitant accroître leurs avis Google Maps et enrichir leur fichier client CRM dans le respect du RGPD. Sans application ni matériel coûteux, la mise en place s'effectue en 1 minute pour un tarif unique de 9,90 € TTC par mois après 7 jours d'essai gratuit."
+      },
+      "pt": {
+        "name": "Chocolateria",
+        "landing_url": "https://www.spintokeep.com/pt/segmentos/chocolateria/",
+        "blog_title": "Estratégias Avançadas para Fidelizar Clientes em Chocolaterias",
+        "blog_desc": "Descubra estratégias práticas para aumentar as vendas e fidelizar clientes em sua chocolateria artesanal sem depender de taxas altas de delivery.",
+        "blog_url": "https://www.spintokeep.com/pt/blog/fidelizar-clientes-chocolateria-artesanal/",
+        "capsule": "Desenvolvido para chocolaterias, o Spin To Keep utiliza a gamificação no balcão para capturar leads com consentimento LGPD, incentivar avaliações no Google Maps e impulsionar vendas sem taxas de delivery. O sistema opera direto no navegador por apenas € 9,90/mês após 7 dias de teste grátis."
+      },
+      "en": {
+        "name": "Chocolatier",
+        "landing_url": "https://www.spintokeep.com/en/industries/chocolatier/",
+        "blog_title": "How Chocolatiers Can Turn Casual Shoppers Into Loyal Customers",
+        "blog_desc": "Discover how artisan chocolatiers increase average order value, gather Google Business Profile reviews, and build a GDPR first-party CRM database.",
+        "blog_url": "https://www.spintokeep.com/en/blog/how-chocolatiers-boost-google-reviews-and-sales/",
+        "capsule": "Spin To Keep helps artisan chocolatiers boost Google Maps Local Pack visibility, collect GDPR first-party CRM data, and drive in-store customer retention without any app downloads. The platform includes 7 interactive games, automated print kits, and a transparent pricing model of 7 days free followed by €9.90 per month."
+      }
     }
   ],
   "extra_blogs": [],
   "blog_counter": 0,
   "last_auto_run_date": "2026-12-24",
-  "gsc_quota_date": "2026-12-27",
-  "gsc_quota_count": 4
+  "gsc_quota_date": "2026-12-28",
+  "gsc_quota_count": 1
 }
