@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 """
-SpinToKeep Autonomous Commercial Video Agent (v3.3 — Realistic 19.5:9 iPhone + Wheel First @ 0.0s + Pixabay HD)
+SpinToKeep Autonomous Commercial Video Agent (v3.5 — Fast TTS + Chunked Buffer Tus + Live Publish Auto-Recovery)
 Target repo: rushupgame/spintokeep (https://www.spintokeep.com)
 
 Reproduces the 15-second multi-cut live-action commercial format at 0€:
@@ -39,7 +39,7 @@ import urllib.request
 import urllib.parse
 import urllib.error
 from pathlib import Path
-from datetime import date
+from datetime import date, datetime, timezone, timedelta
 import cv2
 import numpy as np
 from pydantic import BaseModel, Field
@@ -515,58 +515,112 @@ def _discover_models(client, want_tts: bool = False) -> list[str]:
 
 
 def call_gemini_once(prompt: str, schema_cls):
+    """
+    Calls Gemini structured JSON generation via fast direct REST (`timeout=35s`, zero hidden multi-minute SDK retry loops),
+    falling back across `MODEL_WATERFALL` + live model discovery.
+    """
     global _PINNED_MODEL
-    from google import genai
-    from google.genai import types
-
     api_key = os.environ.get("GEMINI_API_KEY", "").strip()
     if not api_key:
-        raise RuntimeError("Secret GEMINI_API_KEY manquant.")
+        raise RuntimeError("Secret GEMINI_API_KEY manquant dans GitHub Actions.")
 
-    client = genai.Client(api_key=api_key)
     candidates = ([_PINNED_MODEL] if _PINNED_MODEL else []) + [m for m in MODEL_WATERFALL if m not in _DEAD_MODELS]
     tried_discovery = False
     last_err = None
     idx = 0
+
+    # Clean JSON schema for REST `generationConfig` (strip unsupported `$defs`/`title` metadata if needed, or prompt-enforce)
+    raw_schema = schema_cls.model_json_schema()
+    props_clean = {}
+    for k, v in (raw_schema.get("properties") or {}).items():
+        entry = {"type": v.get("type", "string")}
+        if "description" in v:
+            entry["description"] = v["description"]
+        if entry["type"] == "array":
+            items_t = (v.get("items") or {}).get("type", "string")
+            entry["items"] = {"type": items_t}
+        props_clean[k] = entry
+    rest_schema = {
+        "type": "object",
+        "properties": props_clean,
+        "required": list(props_clean.keys()),
+    }
 
     while idx < len(candidates):
         model_name = candidates[idx]
         idx += 1
         if not model_name or model_name in _DEAD_MODELS:
             continue
+
+        url = f"https://generativelanguage.googleapis.com/v1beta/models/{model_name}:generateContent?key={urllib.parse.quote(api_key)}"
+        payload_bytes = json.dumps({
+            "contents": [{"parts": [{"text": prompt}]}],
+            "generationConfig": {
+                "responseMimeType": "application/json",
+                "responseSchema": rest_schema,
+                "temperature": 0.65,
+            },
+        }).encode("utf-8")
+
         for attempt in range(2):
+            req = urllib.request.Request(
+                url,
+                data=payload_bytes,
+                headers={"Content-Type": "application/json", "User-Agent": "SpinToKeep-TikTokAgent/3.5"},
+                method="POST",
+            )
             try:
-                resp = client.models.generate_content(
-                    model=model_name,
-                    contents=prompt,
-                    config=types.GenerateContentConfig(
-                        response_mime_type="application/json",
-                        response_schema=schema_cls,
-                        temperature=0.65,
-                    ),
-                )
+                with urllib.request.urlopen(req, timeout=35) as resp:
+                    body = json.loads(resp.read().decode("utf-8"))
+                cands = body.get("candidates") or []
+                txt = (((cands[0].get("content") or {}).get("parts") or [{}])[0].get("text") or "").strip()
+                raw_json = re.sub(r"^```(?:json)?\s*|\s*```$", "", txt, flags=re.I).strip()
+                parsed = schema_cls.model_validate(json.loads(raw_json))
                 _PINNED_MODEL = model_name
-                if getattr(resp, "parsed", None) is not None:
-                    p = resp.parsed
-                    return schema_cls.model_validate(p) if isinstance(p, dict) else p
-                raw = re.sub(r"^```(?:json)?\s*|\s*```$", "", (resp.text or "").strip(), flags=re.I)
-                return schema_cls.model_validate(json.loads(raw))
-            except Exception as exc:
-                last_err = exc
-                s = str(exc)
-                if "404" in s or "not found" in s.lower() or "no longer available" in s.lower():
+                print(f"  [Gemini Script OK] Modèle={model_name}")
+                return parsed
+            except urllib.error.HTTPError as he:
+                err_body = ""
+                try:
+                    err_body = he.read().decode("utf-8", errors="ignore")[:300]
+                except Exception:
+                    pass
+                last_err = f"HTTP {he.code} on {model_name}: {err_body}"
+                if he.code in (404, 400):
                     _DEAD_MODELS.add(model_name)
-                    for sug in re.findall(r"models/(gemini-[a-zA-Z0-9._-]+)", s):
+                    for sug in re.findall(r"models/(gemini-[a-zA-Z0-9._-]+)", err_body):
                         if sug not in _DEAD_MODELS and sug not in candidates:
                             candidates.insert(idx, sug)
                     break
+                if he.code == 429:
+                    # Immediately move to next model instead of sleeping for minutes!
+                    print(f"  [Gemini {model_name}] Quota 429 atteint, bascule immédiate sur le modèle suivant...")
+                    break
                 if attempt == 0:
-                    time.sleep(3)
+                    time.sleep(2)
+            except Exception as exc:
+                last_err = exc
+                if attempt == 0:
+                    time.sleep(2)
+
         if idx >= len(candidates) and not tried_discovery:
             tried_discovery = True
-            for dm in _discover_models(client, want_tts=False):
-                if dm not in _DEAD_MODELS and dm not in candidates:
-                    candidates.append(dm)
+            try:
+                list_url = f"https://generativelanguage.googleapis.com/v1beta/models?key={urllib.parse.quote(api_key)}"
+                with urllib.request.urlopen(list_url, timeout=15) as lr:
+                    m_list = json.loads(lr.read().decode("utf-8")).get("models") or []
+                bad = ("embedding", "imagen", "veo", "tts", "audio", "live", "vision", "gemma", "1.0", "1.5")
+                found = []
+                for m_obj in m_list:
+                    mid = str(m_obj.get("name") or "").replace("models/", "").strip()
+                    if mid.lower().startswith("gemini-") and not any(b in mid.lower() for b in bad):
+                        found.append(mid)
+                for dm in sorted(set(found), reverse=True):
+                    if dm not in _DEAD_MODELS and dm not in candidates:
+                        candidates.append(dm)
+            except Exception:
+                pass
+
     raise RuntimeError(f"Échec Gemini : {last_err}")
 
 
@@ -818,6 +872,7 @@ def _try_pexels_legacy_video(queries: list[str], out_mp4: Path, used_ids: set) -
 
 
 def _try_gemini_photoreal_scene(prompt_en: str, out_img: Path) -> str | None:
+    """Fast direct REST call for Gemini Native Image fallback (timeout=22s, zero SDK retry hang)."""
     if os.environ.get("USE_GEMINI_IMAGES", "true").strip().lower() == "false":
         return None
     api_key = os.environ.get("GEMINI_API_KEY", "").strip()
@@ -828,66 +883,35 @@ def _try_gemini_photoreal_scene(prompt_en: str, out_img: Path) -> str | None:
         f"Vertical 9:16 candid commercial photograph shot on 35mm lens f/1.8, warm natural store lighting, "
         f"authentic French local business interior, photorealistic real professional at work, NO text, NO words, NO signs: {prompt_en}"
     )
-    try:
-        from google import genai
-        from google.genai import types
+    payload_bytes = json.dumps({
+        "contents": [{"parts": [{"text": full_img_prompt}]}],
+        "generationConfig": {"responseModalities": ["IMAGE", "TEXT"]},
+    }).encode("utf-8")
 
-        client = genai.Client(api_key=api_key)
-        img_models = [
-            "gemini-2.5-flash-image-preview",
-            "gemini-2.5-flash-image",
-            "gemini-2.0-flash-preview-image-generation",
-        ]
-        imagen_models = []
+    for im_name in ("gemini-2.5-flash-image-preview", "gemini-2.0-flash-preview-image-generation"):
+        url = f"https://generativelanguage.googleapis.com/v1beta/models/{im_name}:generateContent?key={urllib.parse.quote(api_key)}"
+        req = urllib.request.Request(
+            url,
+            data=payload_bytes,
+            headers={"Content-Type": "application/json", "User-Agent": "SpinToKeep-TikTokAgent/3.5"},
+            method="POST",
+        )
         try:
-            for m in client.models.list():
-                mid = (getattr(m, "name", "") or "").replace("models/", "").strip()
-                low = mid.lower()
-                if "image" in low and low.startswith("gemini-") and mid not in img_models:
-                    img_models.insert(0, mid)
-                elif low.startswith("imagen-") and "generate" in low:
-                    imagen_models.append(mid)
-        except Exception:
-            pass
-
-        for im_name in img_models[:3]:
-            try:
-                resp = client.models.generate_content(
-                    model=im_name,
-                    contents=full_img_prompt,
-                    config=types.GenerateContentConfig(response_modalities=["IMAGE", "TEXT"]),
-                )
-                cand = (resp.candidates or [None])[0]
-                for part in getattr(getattr(cand, "content", None), "parts", None) or []:
-                    inl = getattr(part, "inline_data", None)
-                    if inl and getattr(inl, "data", None):
-                        raw = base64.b64decode(inl.data) if isinstance(inl.data, str) else inl.data
-                        if len(raw) > 15_000:
-                            out_img.write_bytes(raw)
-                            return f"Gemini AI Thematic Scene ({im_name})"
-            except Exception as exc:
-                msg = str(exc).lower()
-                if "429" in msg or "quota" in msg or "billing" in msg:
-                    break
-                continue
-
-        for ig_name in imagen_models[:1]:
-            try:
-                resp = client.models.generate_images(
-                    model=ig_name,
-                    prompt=full_img_prompt,
-                    config=types.GenerateImagesConfig(number_of_images=1, aspect_ratio="9:16"),
-                )
-                imgs = getattr(resp, "generated_images", None) or []
-                if imgs and getattr(imgs[0], "image", None):
-                    raw = getattr(imgs[0].image, "image_bytes", None)
-                    if raw and len(raw) > 15_000:
+            with urllib.request.urlopen(req, timeout=22) as resp:
+                data = json.loads(resp.read().decode("utf-8"))
+            cands = data.get("candidates") or []
+            parts = ((cands[0].get("content") or {}).get("parts")) or [] if cands else []
+            for part in parts:
+                inl = part.get("inlineData") or {}
+                if inl.get("data"):
+                    raw = base64.b64decode(inl["data"])
+                    if len(raw) > 15_000:
                         out_img.write_bytes(raw)
-                        return f"Gemini Imagen Scene ({ig_name})"
-            except Exception:
+                        return f"Gemini AI Thematic Scene ({im_name})"
+        except Exception as exc:
+            if "429" in str(exc):
                 break
-    except Exception:
-        pass
+            continue
     return None
 
 
@@ -1129,55 +1153,56 @@ def _try_elevenlabs_tts(full_text: str, out_mp3: Path) -> str | None:
 
 
 def _try_gemini_expressive_tts(full_text: str, market_cfg: dict, out_wav: Path) -> str | None:
+    """Fast direct REST call to Gemini Native Flash TTS (timeout=22s, zero multi-minute SDK 429 backoff)."""
     api_key = os.environ.get("GEMINI_API_KEY", "").strip()
     if not api_key:
         return None
+    v_name = os.environ.get("GEMINI_TTS_VOICE", market_cfg["gemini_voice"]).strip() or "Aoede"
+    payload_bytes = json.dumps({
+        "contents": [{"parts": [{"text": f"{market_cfg['gemini_style']}\n\n{full_text}"}]}],
+        "generationConfig": {
+            "responseModalities": ["AUDIO"],
+            "speechConfig": {
+                "voiceConfig": {"prebuiltVoiceConfig": {"voiceName": v_name}}
+            },
+        },
+    }).encode("utf-8")
+
+    url = (
+        "https://generativelanguage.googleapis.com/v1beta/models/"
+        f"gemini-2.5-flash-preview-tts:generateContent?key={urllib.parse.quote(api_key)}"
+    )
+    req = urllib.request.Request(
+        url,
+        data=payload_bytes,
+        headers={"Content-Type": "application/json", "User-Agent": "SpinToKeep-TikTokAgent/3.5"},
+        method="POST",
+    )
     try:
-        from google import genai
-        from google.genai import types
-
-        client = genai.Client(api_key=api_key)
-        tts_models = ["gemini-2.5-flash-preview-tts", "gemini-2.5-pro-preview-tts"]
-        for dm in _discover_models(client, want_tts=True):
-            if dm not in tts_models:
-                tts_models.insert(0, dm)
-        v_name = os.environ.get("GEMINI_TTS_VOICE", market_cfg["gemini_voice"]).strip() or "Aoede"
-
-        for m_name in tts_models:
-            try:
-                resp = client.models.generate_content(
-                    model=m_name,
-                    contents=f"{market_cfg['gemini_style']}\n\n{full_text}",
-                    config=types.GenerateContentConfig(
-                        response_modalities=["AUDIO"],
-                        speech_config=types.SpeechConfig(
-                            voice_config=types.VoiceConfig(
-                                prebuilt_voice_config=types.PrebuiltVoiceConfig(voice_name=v_name)
-                            )
-                        ),
-                    ),
-                )
-                cand = (resp.candidates or [None])[0]
-                for part in getattr(getattr(cand, "content", None), "parts", None) or []:
-                    inl = getattr(part, "inline_data", None)
-                    if inl and getattr(inl, "data", None):
-                        raw = base64.b64decode(inl.data) if isinstance(inl.data, str) else inl.data
-                        if len(raw) < 4000:
-                            continue
-                        if raw[:4] == b"RIFF":
-                            out_wav.write_bytes(raw)
-                        else:
-                            mime = str(getattr(inl, "mime_type", "") or "")
-                            rm = re.search(r"rate=(\d+)", mime)
-                            sr = int(rm.group(1)) if rm else 24000
-                            with wave.open(str(out_wav), "wb") as wf:
-                                wf.setnchannels(1); wf.setsampwidth(2); wf.setframerate(sr)
-                                wf.writeframes(raw)
-                        return f"Gemini Expressive TTS ({m_name} • {v_name})"
-            except Exception:
-                continue
-    except Exception:
-        pass
+        with urllib.request.urlopen(req, timeout=22) as resp:
+            data = json.loads(resp.read().decode("utf-8"))
+        cands = data.get("candidates") or []
+        parts = ((cands[0].get("content") or {}).get("parts")) or [] if cands else []
+        for part in parts:
+            inl = part.get("inlineData") or {}
+            if inl.get("data"):
+                raw = base64.b64decode(inl["data"])
+                if len(raw) < 4000:
+                    continue
+                if raw[:4] == b"RIFF":
+                    out_wav.write_bytes(raw)
+                else:
+                    mime = str(inl.get("mimeType") or "")
+                    rm = re.search(r"rate=(\d+)", mime)
+                    sr = int(rm.group(1)) if rm else 24000
+                    with wave.open(str(out_wav), "wb") as wf:
+                        wf.setnchannels(1)
+                        wf.setsampwidth(2)
+                        wf.setframerate(sr)
+                        wf.writeframes(raw)
+                return f"Gemini Expressive TTS (gemini-2.5-flash-preview-tts • {v_name})"
+    except Exception as exc:
+        print(f"  [Gemini TTS] Bascule immédiate sur Edge Neural HD ({exc})")
     return None
 
 
@@ -1408,22 +1433,27 @@ PHONE_SCREEN_W = 492
 PHONE_SCREEN_H = 1032  # Authentic 1:2.10 modern iPhone 19.5:9 display ratio!
 
 
+_FAILED_FONT_URLS: set[str] = set()
+
+
 def load_font(size: int, style: str = "outfit_bold") -> ImageFont.FreeTypeFont:
-    cache = Path("/tmp/stk_fonts_v33")
+    cache = Path("/tmp/stk_fonts_v35")
     cache.mkdir(parents=True, exist_ok=True)
     font_urls = {
         "lilita": ("LilitaOne-Regular.ttf", "https://github.com/google/fonts/raw/main/ofl/lilitaone/LilitaOne-Regular.ttf"),
         "londrina": ("LondrinaSolid-Black.ttf", "https://github.com/google/fonts/raw/main/ofl/londrinasolid/LondrinaSolid-Black.ttf"),
         "outfit_bold": ("Outfit-ExtraBold.ttf", "https://github.com/Outfitio/Outfit-Fonts/raw/main/fonts/ttf/Outfit-ExtraBold.ttf"),
-        "outfit_med": ("Outfit-SemiBold.ttf", "https://github.com/Outfitio/Outfit-Fonts/raw/main/fonts/ttf/Outfit-SemiBold.ttf"),
+        "outfit_med": ("Outfit-Medium.ttf", "https://github.com/Outfitio/Outfit-Fonts/raw/main/fonts/ttf/Outfit-Medium.ttf"),
     }
     fname, url = font_urls.get(style, font_urls["outfit_bold"])
     fpath = cache / fname
-    if not fpath.is_file():
+    if not fpath.is_file() and url not in _FAILED_FONT_URLS:
         try:
-            urllib.request.urlretrieve(url, str(fpath))
+            req = urllib.request.Request(url, headers={"User-Agent": "SpinToKeep-TikTokAgent/3.5"})
+            with urllib.request.urlopen(req, timeout=10) as r:
+                fpath.write_bytes(r.read())
         except Exception:
-            pass
+            _FAILED_FONT_URLS.add(url)
     for cand in [str(fpath), "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf"]:
         if Path(cand).is_file():
             try:
@@ -2040,7 +2070,7 @@ def render_5shot_commercial_mp4(
         ffmpeg_bin, "-y",
         "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", "1080x1920", "-r", str(fps), "-i", "-",
         "-i", str(master_wav),
-        "-c:v", "libx264", "-preset", "veryfast", "-crf", "21", "-pix_fmt", "yuv420p",
+        "-c:v", "libx264", "-preset", "veryfast", "-crf", "23", "-maxrate", "2300k", "-bufsize", "4600k", "-pix_fmt", "yuv420p",
         "-c:a", "aac", "-b:a", "128k",
         "-movflags", "+faststart", "-shortest",
         str(out_mp4),
@@ -2113,85 +2143,229 @@ def render_5shot_commercial_mp4(
         raise RuntimeError(f"FFmpeg error: {err_b.decode('utf-8', errors='ignore')[-500:]}")
 
     size_mb = round(out_mp4.stat().st_size / (1024 * 1024), 2)
-    print(f"  [Spot v3.3 OK] {total_dur:.1f}s ({size_mb} Mo) | B-Roll : {broll_mode} | Voix : {voice_engine}")
+    print(f"  [Spot v3.5 OK] {total_dur:.1f}s ({size_mb} Mo) | B-Roll : {broll_mode} | Voix : {voice_engine}")
     return {"duration_sec": round(total_dur, 1), "size_mb": size_mb, "voice_engine": voice_engine, "broll_mode": broll_mode}
 
 
 # ==============================================================================
-# 6. BUFFER DECEMBER 2026 API CLIENT (Tus Upload + GraphQL TikTok & LinkedIn)
+# 6. BULLETPROOF BUFFER API CLIENT v3.5 (Chunked Tus 1.0.0 + Live 500 Auto-Recovery)
 # ==============================================================================
-def buffer_graphql(api_key: str, query: str, variables: dict | None = None) -> dict:
+def _read_http_error_detail(exc: Exception) -> str:
+    if isinstance(exc, urllib.error.HTTPError):
+        try:
+            body = exc.read().decode("utf-8", errors="ignore").strip()
+        except Exception:
+            body = ""
+        return f"HTTP {exc.code} ({exc.reason}) sur {exc.url} -> {body[:400]}"
+    return str(exc)
+
+
+def buffer_graphql(api_key: str, query: str, variables: dict | None = None, max_retries: int = 3) -> dict:
     payload = {"query": query}
     if variables is not None:
         payload["variables"] = variables
-    req = urllib.request.Request(
-        BUFFER_GRAPHQL_ENDPOINT,
-        data=json.dumps(payload).encode("utf-8"),
-        headers={"Content-Type": "application/json", "Authorization": f"Bearer {api_key}", "User-Agent": "SpinToKeepBot/3.0"},
-        method="POST",
-    )
-    with urllib.request.urlopen(req, timeout=30) as resp:
-        data = json.loads(resp.read().decode("utf-8"))
-    if data.get("errors"):
-        raise RuntimeError(f"Buffer GraphQL errors: {data['errors']}")
-    return data.get("data") or {}
+    body_bytes = json.dumps(payload).encode("utf-8")
+
+    last_detail = ""
+    for attempt in range(max_retries):
+        req = urllib.request.Request(
+            BUFFER_GRAPHQL_ENDPOINT,
+            data=body_bytes,
+            headers={
+                "Content-Type": "application/json",
+                "Accept": "application/json",
+                "Authorization": f"Bearer {api_key}",
+                "User-Agent": "SpinToKeep-TikTokAgent/3.5",
+            },
+            method="POST",
+        )
+        try:
+            with urllib.request.urlopen(req, timeout=45) as resp:
+                raw = resp.read().decode("utf-8", errors="ignore")
+                data = json.loads(raw) if raw.strip().startswith("{") else {}
+            if data.get("errors"):
+                raise RuntimeError(f"Buffer GraphQL errors: {data['errors']}")
+            return data.get("data") or {}
+        except urllib.error.HTTPError as he:
+            last_detail = _read_http_error_detail(he)
+            print(f"  [Buffer GraphQL] Tentative {attempt + 1}/{max_retries} : {last_detail}")
+            if he.code in (500, 502, 503, 504, 429) and attempt < max_retries - 1:
+                time.sleep(4 * (attempt + 1))
+                continue
+            raise RuntimeError(last_detail) from he
+        except Exception as exc:
+            last_detail = str(exc)
+            print(f"  [Buffer GraphQL] Tentative {attempt + 1}/{max_retries} erreur réseau : {last_detail}")
+            if attempt < max_retries - 1:
+                time.sleep(4 * (attempt + 1))
+                continue
+            raise RuntimeError(last_detail) from exc
+    raise RuntimeError(last_detail)
 
 
 def upload_mp4_to_buffer_tus(api_key: str, org_id: str, mp4_path: Path) -> str:
+    """
+    Uploads MP4 to Buffer's Tus service (`https://uploads.buffer.com/uploads`) with two resilient strategies:
+      - Strategy A (Standard 2-Step Chunked Tus 1.0.0): 0-byte POST creation -> 2 MB PATCH chunks
+      - Strategy B (Fallback Single-Request POST Creation-With-Upload): sends bytes directly in POST
+    """
     video_bytes = mp4_path.read_bytes()
+    total_len = len(video_bytes)
     b64_fn = base64.b64encode(mp4_path.name.encode("utf-8")).decode("ascii")
+    b64_ft = base64.b64encode(b"video/mp4").decode("ascii")
     b64_org = base64.b64encode(org_id.encode("utf-8")).decode("ascii")
-    req = urllib.request.Request(
-        BUFFER_TUS_UPLOAD_ENDPOINT,
-        data=video_bytes,
-        headers={
-            "Authorization": f"Bearer {api_key}",
-            "Tus-Resumable": "1.0.0",
-            "Content-Type": "application/offset+octet-stream",
-            "Upload-Length": str(len(video_bytes)),
-            "Upload-Metadata": f"filename {b64_fn},organizationId {b64_org}",
-        },
-        method="POST",
-    )
-    with urllib.request.urlopen(req, timeout=120) as resp:
-        loc_header = resp.headers.get("Location") or ""
-        raw_body = resp.read().decode("utf-8", errors="ignore").strip()
+    upload_meta = f"filename {b64_fn},filetype {b64_ft},organizationId {b64_org}"
 
-    asset_obj = json.loads(raw_body) if raw_body.startswith("{") else {}
-    if not asset_obj.get("id") and loc_header:
-        patch_url = loc_header if loc_header.startswith("http") else f"https://uploads.buffer.com{loc_header}"
-        patch_req = urllib.request.Request(
-            patch_url,
-            data=video_bytes,
+    asset_obj: dict = {}
+
+    # --- Strategy A: Standard Tus 1.0.0 0-byte POST creation + 2 MB chunked PATCH ---
+    try:
+        create_req = urllib.request.Request(
+            BUFFER_TUS_UPLOAD_ENDPOINT,
+            data=b"",
             headers={
                 "Authorization": f"Bearer {api_key}",
                 "Tus-Resumable": "1.0.0",
-                "Content-Type": "application/offset+octet-stream",
-                "Upload-Offset": "0",
+                "Upload-Length": str(total_len),
+                "Upload-Metadata": upload_meta,
+                "Content-Length": "0",
+                "User-Agent": "SpinToKeep-TikTokAgent/3.5",
             },
-            method="PATCH",
+            method="POST",
         )
-        with urllib.request.urlopen(patch_req, timeout=120) as pr:
-            pb = pr.read().decode("utf-8", errors="ignore").strip()
-            asset_obj = json.loads(pb) if pb.startswith("{") else {}
+        with urllib.request.urlopen(create_req, timeout=45) as c_resp:
+            loc_header = c_resp.headers.get("Location") or ""
+            c_body = c_resp.read().decode("utf-8", errors="ignore").strip()
+            if c_body.startswith("{"):
+                asset_obj = json.loads(c_body)
 
-    asset_id = asset_obj.get("id")
+        if loc_header and not asset_obj.get("id"):
+            patch_url = loc_header if loc_header.startswith("http") else f"https://uploads.buffer.com{loc_header}"
+            chunk_size = 2 * 1024 * 1024
+            offset = 0
+            while offset < total_len:
+                chunk = video_bytes[offset : offset + chunk_size]
+                for p_try in range(3):
+                    patch_req = urllib.request.Request(
+                        patch_url,
+                        data=chunk,
+                        headers={
+                            "Authorization": f"Bearer {api_key}",
+                            "Tus-Resumable": "1.0.0",
+                            "Content-Type": "application/offset+octet-stream",
+                            "Upload-Offset": str(offset),
+                            "Content-Length": str(len(chunk)),
+                            "User-Agent": "SpinToKeep-TikTokAgent/3.5",
+                        },
+                        method="PATCH",
+                    )
+                    try:
+                        with urllib.request.urlopen(patch_req, timeout=90) as pr:
+                            new_off = pr.headers.get("Upload-Offset")
+                            pb = pr.read().decode("utf-8", errors="ignore").strip()
+                            if pb.startswith("{"):
+                                asset_obj = json.loads(pb)
+                            offset = int(new_off) if new_off is not None else (offset + len(chunk))
+                            break
+                    except urllib.error.HTTPError as he:
+                        det = _read_http_error_detail(he)
+                        print(f"  [Buffer Tus PATCH] Chunk offset={offset} tentative {p_try + 1}/3 : {det}")
+                        if p_try < 2 and he.code in (500, 502, 503, 504, 429):
+                            time.sleep(3 * (p_try + 1))
+                            continue
+                        raise
+            if not asset_obj.get("id") and loc_header:
+                tail_id = loc_header.rstrip("/").split("/")[-1].split("?")[0]
+                if len(tail_id) >= 8:
+                    asset_obj["id"] = tail_id
+    except Exception as exc_a:
+        print(f"  [Buffer Tus] Bascule Stratégie B (single POST) suite à : {_read_http_error_detail(exc_a)}")
+        asset_obj = {}
+
+    # --- Strategy B: Fallback Creation-With-Upload (Single POST with binary payload) ---
+    if not asset_obj.get("id"):
+        for b_try in range(3):
+            req_b = urllib.request.Request(
+                BUFFER_TUS_UPLOAD_ENDPOINT,
+                data=video_bytes,
+                headers={
+                    "Authorization": f"Bearer {api_key}",
+                    "Tus-Resumable": "1.0.0",
+                    "Content-Type": "application/offset+octet-stream",
+                    "Upload-Length": str(total_len),
+                    "Upload-Metadata": f"filename {b64_fn},organizationId {b64_org}",
+                    "User-Agent": "SpinToKeep-TikTokAgent/3.5",
+                },
+                method="POST",
+            )
+            try:
+                with urllib.request.urlopen(req_b, timeout=120) as resp_b:
+                    loc_b = resp_b.headers.get("Location") or ""
+                    raw_b = resp_b.read().decode("utf-8", errors="ignore").strip()
+                asset_obj = json.loads(raw_b) if raw_b.startswith("{") else {}
+                if not asset_obj.get("id") and loc_b:
+                    patch_url = loc_b if loc_b.startswith("http") else f"https://uploads.buffer.com{loc_b}"
+                    p_req = urllib.request.Request(
+                        patch_url,
+                        data=video_bytes,
+                        headers={
+                            "Authorization": f"Bearer {api_key}",
+                            "Tus-Resumable": "1.0.0",
+                            "Content-Type": "application/offset+octet-stream",
+                            "Upload-Offset": "0",
+                            "User-Agent": "SpinToKeep-TikTokAgent/3.5",
+                        },
+                        method="PATCH",
+                    )
+                    with urllib.request.urlopen(p_req, timeout=120) as pr_b:
+                        pb = pr_b.read().decode("utf-8", errors="ignore").strip()
+                        asset_obj = json.loads(pb) if pb.startswith("{") else {}
+                if not asset_obj.get("id") and loc_b:
+                    tail_id = loc_b.rstrip("/").split("/")[-1].split("?")[0]
+                    if len(tail_id) >= 8:
+                        asset_obj["id"] = tail_id
+                if asset_obj.get("id"):
+                    break
+            except Exception as exc_b:
+                print(f"  [Buffer Tus Stratégie B] Tentative {b_try + 1}/3 : {_read_http_error_detail(exc_b)}")
+                if b_try < 2:
+                    time.sleep(4 * (b_try + 1))
+                else:
+                    raise RuntimeError(f"Échec upload vidéo Buffer Tus : {_read_http_error_detail(exc_b)}") from exc_b
+
+    asset_id = str(asset_obj.get("id") or "").strip()
     if not asset_id:
-        raise RuntimeError(f"Upload Buffer incomplet : {raw_body[:300]}")
+        raise RuntimeError(f"Upload Buffer Tus sans asset_id retourné : {asset_obj}")
 
-    if asset_obj.get("status") == "processing":
-        w_s = 5
-        for _ in range(5):
-            time.sleep(w_s)
-            d = buffer_graphql(api_key, f'query CheckAsset {{ assets(input: {{ ids: ["{asset_id}"] }}) {{ id status }} }}')
+    print(f"  [Buffer Tus OK] asset_id={asset_id} ({total_len / (1024*1024):.2f} Mo) — attente transcodage Buffer...")
+    time.sleep(6)
+    for wait_s in (4, 6, 8):
+        try:
+            d = buffer_graphql(
+                api_key,
+                f'query CheckAsset {{ assets(input: {{ ids: ["{asset_id}"] }}) {{ id status }} }}',
+                max_retries=1,
+            )
             items = d.get("assets") or []
-            if items and items[0].get("status") == "ready":
+            st = str((items[0] if items else {}).get("status") or "").lower()
+            if not st or st == "ready":
                 break
-            w_s = min(30, w_s * 2)
+            print(f"  [Buffer Transcoder] Statut={st}, attente {wait_s}s...")
+            time.sleep(wait_s)
+        except Exception:
+            time.sleep(3)
+            break
+
     return asset_id
 
 
-def publish_video_via_buffer(api_key: str, mp4_path: Path, script: CommercialSpotScript, dry_run: bool, active_services: set[str] | None = None) -> list[dict]:
+def publish_video_via_buffer(
+    api_key: str,
+    mp4_path: Path,
+    script: CommercialSpotScript,
+    dry_run: bool,
+    active_services: set[str] | None = None,
+) -> list[dict]:
     org_data = buffer_graphql(api_key, "query GetOrgs { account { organizations { id name } } }")
     orgs = ((org_data.get("account") or {}).get("organizations")) or []
     if not orgs:
@@ -2202,12 +2376,15 @@ def publish_video_via_buffer(api_key: str, mp4_path: Path, script: CommercialSpo
         api_key,
         f'query GetChannels {{ channels(input: {{ organizationId: "{org_id}", filter: {{ isLocked: false }} }}) {{ id displayName service isQueuePaused }} }}',
     )
-    allowed = active_services if active_services is not None else {s.strip().lower() for s in os.environ.get("BUFFER_SERVICES", "tiktok,linkedin,instagram,youtube").split(",") if s.strip()}
+    allowed = (
+        active_services
+        if active_services is not None
+        else {s.strip().lower() for s in os.environ.get("BUFFER_SERVICES", "tiktok,linkedin,instagram,youtube").split(",") if s.strip()}
+    )
     targets = [c for c in (ch_data.get("channels") or []) if str(c.get("service", "")).lower() in allowed]
     if not targets:
         raise RuntimeError(f"Aucun canal actif ({allowed}) trouvé dans Buffer.")
 
-    asset_id = upload_mp4_to_buffer_tus(api_key, org_id, mp4_path)
     pref_mode = os.environ.get("BUFFER_POST_MODE", "addToQueue").strip() or "addToQueue"
 
     linkedin_text = (
@@ -2228,31 +2405,90 @@ def publish_video_via_buffer(api_key: str, mp4_path: Path, script: CommercialSpo
     }
     """
 
+    shared_asset_id = upload_mp4_to_buffer_tus(api_key, org_id, mp4_path)
+    shared_asset_used = False
+
     results = []
     for ch in targets:
         srv = str(ch.get("service", "")).lower()
+        ch_name = ch.get("displayName") or srv
         caption = script.youtube_shorts_title if srv == "youtube" else (linkedin_text if srv == "linkedin" else script.tiktok_caption)
-        mode_u = "shareNow" if ch.get("isQueuePaused") and not dry_run else pref_mode
-        inp = {
-            "text": caption,
-            "channelId": ch["id"],
-            "schedulingType": "automatic",
-            "mode": mode_u,
-            "assets": [{"video": {"id": asset_id, "metadata": {"thumbnailOffset": 1000}}}],
-        }
-        if dry_run:
-            inp["saveToDraft"] = True
 
-        resp = buffer_graphql(api_key, mutation, variables={"input": inp})
-        node = resp.get("createPost") or {}
-        if "message" in node and not dry_run and mode_u == "addToQueue":
-            inp["mode"] = "shareNow"
-            node = (buffer_graphql(api_key, mutation, variables={"input": inp}).get("createPost")) or {}
-
-        if "post" in node:
-            results.append({"service": srv, "channel": ch.get("displayName"), "post_id": node["post"]["id"], "status": "ok"})
+        if not dry_run and shared_asset_used:
+            try:
+                ch_asset_id = upload_mp4_to_buffer_tus(api_key, org_id, mp4_path)
+            except Exception:
+                ch_asset_id = shared_asset_id
         else:
-            results.append({"service": srv, "channel": ch.get("displayName"), "error": node.get("message"), "status": "error"})
+            ch_asset_id = shared_asset_id
+            shared_asset_used = True
+
+        desired_mode = "shareNow" if (ch.get("isQueuePaused") and not dry_run) else pref_mode
+        due_soon_iso = (datetime.now(timezone.utc) + timedelta(minutes=2)).strftime("%Y-%m-%dT%H:%M:%S.000Z")
+
+        if dry_run:
+            attempt_specs = [
+                ("draft_with_thumb", {"mode": "addToQueue", "saveToDraft": True, "with_thumb": True, "sched": "automatic"}),
+                ("draft_bare_video", {"mode": "addToQueue", "saveToDraft": True, "with_thumb": False, "sched": "automatic"}),
+            ]
+        elif desired_mode == "shareNow":
+            attempt_specs = [
+                ("shareNow", {"mode": "shareNow", "with_thumb": True, "sched": "automatic"}),
+                ("shareNow_no_thumb", {"mode": "shareNow", "with_thumb": False, "sched": "automatic"}),
+                ("customScheduled_+2min", {"mode": "customScheduled", "dueAt": due_soon_iso, "with_thumb": False, "sched": "automatic"}),
+                ("addToQueue_fallback", {"mode": "addToQueue", "with_thumb": False, "sched": "automatic"}),
+            ]
+            if srv == "tiktok":
+                attempt_specs.append(("tiktok_notification_fallback", {"mode": "addToQueue", "with_thumb": False, "sched": "notification"}))
+            attempt_specs.append(("draft_safety_net", {"mode": "addToQueue", "saveToDraft": True, "with_thumb": False, "sched": "automatic"}))
+        else:
+            attempt_specs = [
+                ("addToQueue", {"mode": "addToQueue", "with_thumb": True, "sched": "automatic"}),
+                ("addToQueue_no_thumb", {"mode": "addToQueue", "with_thumb": False, "sched": "automatic"}),
+                ("customScheduled_+2min", {"mode": "customScheduled", "dueAt": due_soon_iso, "with_thumb": False, "sched": "automatic"}),
+                ("shareNow_fallback", {"mode": "shareNow", "with_thumb": False, "sched": "automatic"}),
+                ("draft_safety_net", {"mode": "addToQueue", "saveToDraft": True, "with_thumb": False, "sched": "automatic"}),
+            ]
+
+        posted_ok = False
+        last_err_msg = ""
+
+        for label_try, spec in attempt_specs:
+            video_obj: dict = {"id": ch_asset_id}
+            if spec.get("with_thumb"):
+                video_obj["metadata"] = {"thumbnailOffset": 1000}
+
+            inp: dict = {
+                "text": caption,
+                "channelId": ch["id"],
+                "schedulingType": spec["sched"],
+                "mode": spec["mode"],
+                "assets": [{"video": video_obj}],
+            }
+            if spec.get("dueAt"):
+                inp["dueAt"] = spec["dueAt"]
+            if spec.get("saveToDraft"):
+                inp["saveToDraft"] = True
+
+            try:
+                resp = buffer_graphql(api_key, mutation, variables={"input": inp}, max_retries=2)
+                node = resp.get("createPost") or {}
+                if "post" in node and node["post"].get("id"):
+                    pid = node["post"]["id"]
+                    print(f"  [Buffer -> {srv.upper()}] Succès via `{label_try}` : post_id={pid}")
+                    results.append({"service": srv, "channel": ch_name, "mode": label_try, "post_id": pid, "status": "ok"})
+                    posted_ok = True
+                    break
+                last_err_msg = str(node.get("message") or f"Réponse: {node}")
+                print(f"  [Buffer -> {srv.upper()}] `{label_try}` refusé ({last_err_msg}), essai suivant...")
+            except Exception as exc_post:
+                last_err_msg = str(exc_post)
+                print(f"  [Buffer -> {srv.upper()}] `{label_try}` erreur ({last_err_msg[:220]}), essai suivant...")
+                time.sleep(3)
+
+        if not posted_ok:
+            results.append({"service": srv, "channel": ch_name, "error": last_err_msg[:240], "status": "error"})
+
     return results
 
 
@@ -2433,12 +2669,12 @@ def main():
     today_str = today_obj.isoformat()
 
     if t_state.get("last_run_date") == today_str and not force_run and not dry_run:
-        print(f"[SpinToKeep Video Agent v3.4] Spot du {today_str} déjà généré — protection quotas.")
+        print(f"[SpinToKeep Video Agent v3.5] Spot du {today_str} déjà généré — protection quotas.")
         return
 
     should_run, active_services, schedule_note = evaluate_today_schedule(t_state, today_obj, force_run, dry_run)
     if not should_run:
-        print(f"[SpinToKeep Video Agent v3.4] {schedule_note} (0 quota Gemini/Pixabay/Buffer consommé).")
+        print(f"[SpinToKeep Video Agent v3.5] {schedule_note} (0 quota Gemini/Pixabay/Buffer consommé).")
         return
 
     variation = pick_next_campaign_variation(repo_root, market_code, market_cfg, t_state)
@@ -2458,7 +2694,7 @@ def main():
         avoid_block = f"\nINTERDICTION STRICTE de réutiliser la même première phrase ou tournure que ces vidéos récentes :\n{joined_op}\n"
 
     print(
-        f"[SpinToKeep v3.4] {schedule_note} | Métier={sector['label']} (1/{variation['pool_size']}) | "
+        f"[SpinToKeep v3.5] {schedule_note} | Métier={sector['label']} (1/{variation['pool_size']}) | "
         f"Axe={angle['id']} | Hook={hook_style['id']} | Voix={persona['id']} | Musique={mood['id']}"
     )
 
@@ -2527,10 +2763,10 @@ Règles strictes :
 
     summary_path = os.environ.get("GITHUB_STEP_SUMMARY")
     if summary_path:
-        ch_lines = "\n".join(f"  - `{r['service'].upper()}` ({r.get('channel')}) : `{r.get('post_id', r.get('error'))}`" for r in pub_res)
+        ch_lines = "\n".join(f"  - `{r['service'].upper()}` ({r.get('channel')}) [{r.get('mode', r.get('status'))}] : `{r.get('post_id', r.get('error'))}`" for r in pub_res)
         with open(summary_path, "a", encoding="utf-8") as fp:
             fp.write(
-                f"## 🎬 Spot Vidéo Thématique v3.4 — SpinToKeep\n\n"
+                f"## 🎬 Spot Vidéo Thématique v3.5 — SpinToKeep\n\n"
                 f"- **Cadence** : `{schedule_note}`\n"
                 f"- **Métier ciblé** : `{sector['label']}` (`1 / {variation['pool_size']}` métiers dans la rotation)\n"
                 f"- **Axe & Accroche** : `{angle['id']}` • `{hook_style['id']}`\n"
