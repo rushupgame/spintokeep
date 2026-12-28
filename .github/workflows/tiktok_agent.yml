@@ -1,0 +1,79 @@
+name: SpinToKeep Autonomous TikTok & Reels Video Agent
+
+on:
+  schedule:
+    # 4 vidéos/semaine (Lundi, Mercredi, Vendredi, Dimanche à 09:45 UTC = 10h45/11h45 Paris, juste avant la pause des commerçants)
+    - cron: '45 9 * * 1,3,5,0'
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: 'true = envoie en Brouillon dans Buffer (ideal pour verifier ta 1re video sans publier)'
+        required: false
+        default: 'false'
+      force_post:
+        description: 'true = force une nouvelle video meme si une video a deja ete creee aujourd hui'
+        required: false
+        default: 'false'
+      target_market:
+        description: 'Marche / langue de la video : FR (defaut), PT, EN ou ES'
+        required: false
+        default: 'FR'
+
+permissions:
+  contents: write
+
+concurrency:
+  group: spintokeep-tiktok-agent
+  cancel-in-progress: false
+
+jobs:
+  generate-and-publish-tiktok:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Récupérer le dépôt SpinToKeep
+        uses: actions/checkout@v4
+
+      - name: Vérifier FFmpeg (préinstallé sur Ubuntu)
+        run: command -v ffmpeg || (sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg)
+
+      - name: Installer Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Installer Gemini SDK, Pillow & Voix Neurale (edge-tts)
+        run: pip install --prefer-binary --quiet google-genai pydantic pillow edge-tts gTTS
+
+      - name: Générer la vidéo 9:16 animée avec voix off & publier via Buffer API
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          BUFFER_API_KEY: ${{ secrets.BUFFER_API_KEY }}
+          BUFFER_SERVICES: 'tiktok,linkedin,instagram,youtube'
+          BUFFER_POST_MODE: 'addToQueue'
+          TARGET_MARKET: ${{ github.event.inputs.target_market || 'FR' }}
+          DRY_RUN: ${{ github.event.inputs.dry_run || 'false' }}
+          FORCE_POST: ${{ github.event.inputs.force_post || 'false' }}
+        run: python agent_tiktok.py
+
+      - name: Sauvegarder l'aperçu MP4 en Artifact temporaire (7j, 0 Mo dans Git !)
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: spintokeep-tiktok-preview-mp4
+          path: /tmp/spintokeep_tiktok_latest.mp4
+          retention-days: 7
+          if-no-files-found: ignore
+
+      - name: Enregistrer uniquement le curseur texte tiktok_state.json
+        run: |
+          git config user.name "SpinToKeep TikTok Bot"
+          git config user.email "contact@spintokeep.com"
+          if [ -f tiktok_state.json ]; then
+            git add tiktok_state.json
+            if ! git diff --staged --quiet; then
+              git commit -m "chore(tiktok): journalisation curseur video (0 binaire dans git)"
+              git pull --rebase -X theirs origin main
+              git push origin main
+            fi
+          fi
