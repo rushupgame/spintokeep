@@ -9,14 +9,18 @@ on:
     - cron: '45 9 * * *'
   workflow_dispatch:
     inputs:
+      publish_now:
+        description: 'true = publie EN DIRECT immediatement sur TikTok + LinkedIn (shareNow) | false = place dans la file Queue Buffer'
+        required: false
+        default: 'false'
       dry_run:
-        description: 'true = envoie en Brouillon dans Buffer (ideal pour verifier le rendu avant publication)'
+        description: 'true = envoie uniquement en Brouillon dans Buffer sans publier | false = mode reel actif'
         required: false
         default: 'false'
       force_post:
-        description: 'true = force une nouvelle video immediatement meme sur un jour de pause'
+        description: 'true = force une nouvelle video meme si une video a deja ete publiee aujourd hui'
         required: false
-        default: 'false'
+        default: 'true'
       target_market:
         description: 'Marche / langue de la video : FR (defaut), PT, EN ou ES'
         required: false
@@ -58,7 +62,7 @@ jobs:
           BUFFER_API_KEY: ${{ secrets.BUFFER_API_KEY }}
           ELEVENLABS_API_KEY: ${{ secrets.ELEVENLABS_API_KEY }}
           BUFFER_SERVICES: 'tiktok,linkedin,instagram,youtube'
-          BUFFER_POST_MODE: 'addToQueue'
+          BUFFER_POST_MODE: ${{ github.event.inputs.publish_now == 'true' && 'shareNow' || 'addToQueue' }}
           CADENCE_MODE: 'auto'
           TARGET_MARKET: ${{ github.event.inputs.target_market || 'FR' }}
           DRY_RUN: ${{ github.event.inputs.dry_run || 'false' }}
