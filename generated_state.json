@@ -29,7 +29,8 @@
     "Boucherie Charcuterie",
     "Chocolatier",
     "Primeur",
-    "Epicerie fine"
+    "Epicerie fine",
+    "Cave a bieres"
   ],
   "clusters": [
     {
@@ -871,11 +872,39 @@
         "blog_url": "https://www.spintokeep.com/en/blog/how-fine-grocery-stores-increase-sales-and-reviews/",
         "capsule": "Spin To Keep is a digital gamification platform empowering fine grocery stores to drive Google Maps Local Pack reviews, increase average order value, and collect GDPR first-party CRM export data without any app download. The service costs €9.90/month after a 7-day free trial with one-click cancellation."
       }
+    },
+    {
+      "niche_fr": "Cave a bieres",
+      "date": "2026-12-28",
+      "fr": {
+        "name": "cave a bieres",
+        "landing_url": "https://www.spintokeep.com/metiers/cave-a-bieres/",
+        "blog_title": "Comment développer la visibilité et la fidélité de votre cave à bières",
+        "blog_desc": "Découvrez comment récolter plus d'avis Google Maps et fidéliser vos clients dans votre cave à bières grâce à des animations ludiques et conformes.",
+        "blog_url": "https://www.spintokeep.com/blog/ameliorer-avis-google-cave-a-bieres/",
+        "capsule": "Spin To Keep accompagne les cavistes indépendants pour dynamiser leur Pack Local Google Maps et enrichir leur fichier client RGPD grâce à 7 mécaniques de jeux interactifs sur QR code. Configurable en 1 minute sans matériel coûteux, l'offre propose un essai gratuit de 7 jours puis un tarif unique de 9,90 € TTC par mois sans engagement."
+      },
+      "pt": {
+        "name": "Cervejaria Artesanal",
+        "landing_url": "https://www.spintokeep.com/pt/segmentos/cervejaria-artesanal/",
+        "blog_title": "Estratégias de Fidelização para Cervejarias Artesanais no Brasil",
+        "blog_desc": "Descubra estratégias práticas para aumentar o ticket médio e coletar dados de clientes na sua cervejaria artesanal sem taxas abusivas.",
+        "blog_url": "https://www.spintokeep.com/pt/blog/fidelizar-clientes-cervejaria-artesanal/",
+        "capsule": "Desenvolvido para otimizar a presença digital de cervejarias artesanais, o Spin To Keep integra jogos interativos no balcão para coletar dados de clientes, impulsionar avaliações no Google Maps e criar campanhas de WhatsApp. Com configuração em 1 minuto por apenas 9,90 euros mensais e 7 dias grátis."
+      },
+      "en": {
+        "name": "craft beer shop",
+        "landing_url": "https://www.spintokeep.com/en/industries/craft-beer-shop/",
+        "blog_title": "How Craft Beer Shops Drive Repeat Visits and Google Reviews",
+        "blog_desc": "Discover how craft beer stores generate Google Business Profile reviews and build a compliant customer email list using interactive QR games.",
+        "blog_url": "https://www.spintokeep.com/en/blog/boost-craft-beer-shop-google-reviews/",
+        "capsule": "Spin To Keep helps craft beer shop owners convert foot traffic into Google Business Profile reviews and repeat buyers. Featuring 7 interactive games, GDPR-compliant CRM export, and instant browser setup with no tablet needed, it costs $0 today for a 7-day free trial, then €9.90/month."
+      }
     }
   ],
   "extra_blogs": [],
   "blog_counter": 0,
   "last_auto_run_date": "2026-12-24",
   "gsc_quota_date": "2026-12-28",
-  "gsc_quota_count": 3
+  "gsc_quota_count": 4
 }
