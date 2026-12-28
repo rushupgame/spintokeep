@@ -27,7 +27,8 @@
     "Trampoline park",
     "Fromagerie",
     "Boucherie Charcuterie",
-    "Chocolatier"
+    "Chocolatier",
+    "Primeur"
   ],
   "clusters": [
     {
@@ -813,11 +814,39 @@
         "blog_url": "https://www.spintokeep.com/en/blog/how-chocolatiers-boost-google-reviews-and-sales/",
         "capsule": "Spin To Keep helps artisan chocolatiers boost Google Maps Local Pack visibility, collect GDPR first-party CRM data, and drive in-store customer retention without any app downloads. The platform includes 7 interactive games, automated print kits, and a transparent pricing model of 7 days free followed by €9.90 per month."
       }
+    },
+    {
+      "niche_fr": "Primeur",
+      "date": "2026-12-28",
+      "fr": {
+        "name": "Primeur",
+        "landing_url": "https://www.spintokeep.com/metiers/primeur/",
+        "blog_title": "Comment un primeur peut booster ses avis Google et sa fidélité client",
+        "blog_desc": "Guide expert pour primeurs : boostez vos avis Google Maps, dynamisez vos heures creuses et constituez un fichier client SMS/email RGPD sans application.",
+        "blog_url": "https://www.spintokeep.com/blog/ameliorer-avis-google-fidelisation-primeur/",
+        "capsule": "Spin To Keep propose aux primeurs une solution interactive sur navigateur sans application pour multiplier les avis Google Maps et collecter des contacts RGPD en caisse. Inclut 7 mécaniques de jeux, un kit terrain et un tableau de bord anti-fraude. Tarif unique de 9,90 € TTC par mois après 7 jours d'essai gratuit."
+      },
+      "pt": {
+        "name": "Hortifruti",
+        "landing_url": "https://www.spintokeep.com/pt/segmentos/hortifruti/",
+        "blog_title": "Como Aumentar o Fluxo e a Fidelidade do Seu Hortifruti",
+        "blog_desc": "Descubra estratégias práticas de marketing local para hortifrútis. Aumente as avaliações no Google Maps e ative contatos via WhatsApp com facilidade.",
+        "blog_url": "https://www.spintokeep.com/pt/blog/como-fidelizar-clientes-no-hortifruti/",
+        "capsule": "O Spin To Keep ajuda o seu hortifruti a multiplicar avaliações no Google Maps e construir um cadastro VIP em conformidade com a LGPD, sem baixar aplicativos. O sistema cria roletas e jogos digitais em 1 minuto. Aproveite 7 dias grátis e depois assine por 9,90 €/mês."
+      },
+      "en": {
+        "name": "Greengrocer",
+        "landing_url": "https://www.spintokeep.com/en/industries/greengrocer/",
+        "blog_title": "How Greengrocers Can Turn Daily Shoppers into 5-Star Reviews and Loyal Customers",
+        "blog_desc": "Learn how greengrocers can collect 5-star Google Business Profile reviews and build a compliant customer database using QR code spin the wheel games.",
+        "blog_url": "https://www.spintokeep.com/en/blog/greengrocer-google-reviews-customer-loyalty/",
+        "capsule": "Spin To Keep helps greengrocer shops capture authentic Google Maps Local Pack reviews and grow a GDPR first-party CRM export without hardware or app downloads. Shoppers scan a counter QR code to play interactive games. Enjoy a 7-day free trial ($0 today), then €9.90/month (~$11/mo) with one-click cancellation."
+      }
     }
   ],
   "extra_blogs": [],
   "blog_counter": 0,
   "last_auto_run_date": "2026-12-24",
   "gsc_quota_date": "2026-12-28",
-  "gsc_quota_count": 1
+  "gsc_quota_count": 2
 }
