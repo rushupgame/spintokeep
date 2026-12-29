@@ -1718,24 +1718,26 @@ def build_real_wheel_disc_and_overlay(slices: list[str], inner_diam: int = 348, 
         rad = math.radians(-90 + i * arc_deg)
         draw.line([(cx, cy), (cx + R * math.cos(rad), cy + R * math.sin(rad))], fill=(255, 255, 255, 175), width=max(4, int(D * 0.011)))
 
-    f_lbl = load_font(19 * ss, style="lilita")
     for i in range(n):
         mid_deg = -90 + i * arc_deg + 30.0
         txt = clean_drawable_text(labels[i])[:14]
         words = txt.split()
         lines = [words[0], " ".join(words[1:])[:12]] if (len(words) >= 2 and len(txt) > 8) else [txt]
+        max_ln_len = max(len(ln) for ln in lines)
+        pt_sz = 16 if max_ln_len >= 9 else (17 if max_ln_len == 8 else 19)
+        f_lbl = load_font(pt_sz * ss, style="lilita")
         tl = Image.new("RGBA", (260 * ss, 96 * ss), (0, 0, 0, 0))
         td = ImageDraw.Draw(tl)
-        y0 = (96 * ss - len(lines) * (22 * ss)) // 2
+        y0 = (96 * ss - len(lines) * (21 * ss)) // 2
         for li, ln in enumerate(lines):
             bb = td.textbbox((0, 0), ln, font=f_lbl)
             tx = (260 * ss - (bb[2] - bb[0])) // 2
-            ty = y0 + li * (22 * ss)
+            ty = y0 + li * (21 * ss)
             td.text((tx, ty), ln, font=f_lbl, fill=(255, 255, 255, 255), stroke_width=4, stroke_fill=(120, 14, 52, 255))
         rot_a = -mid_deg + (180 if 90 < (mid_deg % 360) < 270 else 0)
         rt = tl.rotate(rot_a, expand=True, resample=Image.Resampling.BICUBIC)
         rad = math.radians(mid_deg)
-        disc.alpha_composite(rt, (int(cx + R * 0.62 * math.cos(rad) - rt.width / 2), int(cy + R * 0.62 * math.sin(rad) - rt.height / 2)))
+        disc.alpha_composite(rt, (int(cx + R * 0.65 * math.cos(rad) - rt.width / 2), int(cy + R * 0.65 * math.sin(rad) - rt.height / 2)))
 
     disc_small = disc.resize((inner_diam, inner_diam), Image.Resampling.LANCZOS)
 
