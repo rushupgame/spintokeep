@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 """
-SpinToKeep Autonomous Commercial Video Agent (v3.5 — Fast TTS + Chunked Buffer Tus + Live Publish Auto-Recovery)
+SpinToKeep Autonomous Commercial Video Agent (v4.0 — 4-Style 3:4 Grid Covers + Vector Stars + Natural Spoken French)
 Target repo: rushupgame/spintokeep (https://www.spintokeep.com)
 
 Reproduces the 15-second multi-cut live-action commercial format at 0€:
@@ -391,13 +391,92 @@ COMMUNICATION_AXES = [
     },
 ]
 
-# 5 Distinct Spoken Hook Formulas so consecutive videos never open the same way
+# 5 Distinct Spoken Hook Formulas written in simple, crystal-clear everyday French
 HOOK_STYLES = [
-    {"id": "QUESTION_TERRAIN", "instruction": "Ouvre par une question directe et piquante qui parle du quotidien précis de ce métier."},
-    {"id": "SCENE_CLIENT_POV", "instruction": "Ouvre en décrivant en 1 phrase vivante le client qui fait tourner la roue sur son téléphone devant le comptoir."},
-    {"id": "VERITE_CHIFFREE", "instruction": "Ouvre par un contraste concret ('15 secondes au comptoir pour tripler tes avis Google...')."},
-    {"id": "CONFIDENCE_PRO", "instruction": "Ouvre sur le ton d'une astuce maligne que les meilleurs commerçants du secteur utilisent déjà."},
-    {"id": "AVANT_APRES", "instruction": "Ouvre en opposant l'ancienne méthode qui ne marche plus au réflexe ludique de la roue QR code."},
+    {
+        "id": "QUESTION_SIMPLE",
+        "instruction": "Commencez par une question toute simple et concrète sur les clients qui partent sans laisser d'avis Google.",
+    },
+    {
+        "id": "SCENE_COMPTOIR",
+        "instruction": "Commencez en montrant concrètement le client qui tourne la roue sur son téléphone au moment de payer.",
+    },
+    {
+        "id": "PROMESSE_15_SECONDES",
+        "instruction": "Commencez par l'idée toute simple qu'en quinze secondes, un client content peut laisser un avis cinq étoiles et gagner un cadeau.",
+    },
+    {
+        "id": "ASTUCE_COMMERCANT",
+        "instruction": "Commencez comme un conseil simple entre commerçants pour remplacer les plaques d'avis que personne ne scanne.",
+    },
+    {
+        "id": "CADEAU_PROCHAINE_VISITE",
+        "instruction": "Commencez par l'envie des clients de tourner une roue pour gagner une surprise valable à leur prochaine visite.",
+    },
+]
+
+SPOKEN_PLACE_BY_SLUG = {
+    "restaurant": "dans votre restaurant",
+    "coiffeur": "dans votre salon de coiffure",
+    "boulangerie": "dans votre boulangerie",
+    "institut-de-beaute": "dans votre institut de beauté",
+    "pizzeria-a-emporter": "dans votre pizzeria",
+    "garage-automobile": "dans votre garage",
+    "fleuriste": "dans votre boutique de fleurs",
+    "salle-de-sport": "dans votre salle de sport",
+    "bar-a-ongles": "dans votre salon de manucure",
+    "opticien": "dans votre magasin d'optique",
+    "cafe-coffee-shop": "dans votre café",
+    "bowling": "dans votre salle de loisirs",
+    "escape-game": "dans votre escape game",
+    "boucherie-charcuterie": "dans votre boucherie",
+    "chocolatier": "dans votre chocolaterie",
+    "fromagerie": "dans votre fromagerie",
+    "primeur": "dans votre magasin",
+    "caviste": "dans votre cave à vin",
+    "boutique-mode": "dans votre boutique",
+    "bijouterie": "dans votre bijouterie",
+    "pharmacie": "dans votre pharmacie",
+    "hotel": "dans votre hôtel",
+    "animalerie": "dans votre salon de toilettage",
+    "agence-immobiliere": "dans votre agence",
+}
+
+COVER_BADGE_BY_SLUG = {
+    "restaurant": "RESTAURANT & BISTROT",
+    "coiffeur": "COIFFEUR & BARBIER",
+    "boulangerie": "BOULANGERIE & PÂTISSERIE",
+    "institut-de-beaute": "INSTITUT & SPA",
+    "pizzeria-a-emporter": "PIZZERIA & SNACK",
+    "garage-automobile": "GARAGE & CENTRE AUTO",
+    "fleuriste": "FLEURISTE & BOUTIQUE",
+    "salle-de-sport": "SALLE DE SPORT & FITNESS",
+    "bar-a-ongles": "BAR À ONGLES",
+    "opticien": "OPTICIEN & LUNETIER",
+    "cafe-coffee-shop": "CAFÉ & COFFEE SHOP",
+    "bowling": "LOISIRS & BOWLING",
+    "escape-game": "ESCAPE GAME & LOISIRS",
+    "boucherie-charcuterie": "BOUCHERIE & TRAITEUR",
+    "chocolatier": "CHOCOLATIER & GLACIER",
+    "fromagerie": "FROMAGERIE & ÉPICERIE",
+    "primeur": "PRIMEUR & MAGASIN BIO",
+    "caviste": "CAVISTE & BAR À VIN",
+    "boutique-mode": "BOUTIQUE PRÊT-À-PORTER",
+    "bijouterie": "BIJOUTERIE & HORLOGERIE",
+    "pharmacie": "PHARMACIE & SOIN",
+    "hotel": "HÔTEL & CHAMBRE D'HÔTES",
+    "animalerie": "TOILETTEUR & ANIMALERIE",
+    "agence-immobiliere": "AGENCE IMMOBILIÈRE",
+}
+
+# 6 Rotating High-Contrast Badge Palettes (bg_rgb, text_rgb, border_rgb) so adjacent feed tiles pop visually!
+COVER_BADGE_PALETTES = [
+    ((255, 61, 119),  (255, 255, 255), (255, 255, 255)),  # Rose SpinToKeep
+    ((255, 194, 26),  (22, 22, 28),    (255, 255, 255)),  # Or Solaire
+    ((16, 185, 129),  (255, 255, 255), (255, 255, 255)),  # Émeraude
+    ((109, 77, 224),  (255, 255, 255), (255, 255, 255)),  # Violet SpinToKeep
+    ((37, 99, 235),   (255, 255, 255), (255, 255, 255)),  # Bleu Royal
+    ((249, 115, 22),  (255, 255, 255), (255, 255, 255)),  # Orange Vif
 ]
 
 # 3 Distinct Royalty-Free Pop Commercial Musical Progressions (112, 116, 120 BPM)
@@ -468,26 +547,129 @@ HUMAN_RETAIL_BONUS_TAGS = {
 
 
 class CommercialSpotScript(BaseModel):
-    spoken_full_script: str = Field(
-        description="Complete 15-second upbeat spoken commercial voiceover (36 to 46 words total) following THIS exact order: 1) Hook immediately about customers spinning your prize wheel on their phone, 2) Quick QR code scan & 5-star Google review in 15 seconds, 3) More loyal clients & 7-day free trial on Spin To Keep."
+    cover_headline: str = Field(
+        description=(
+            "Titre d'accroche ultra-naturel pour la miniature du feed TikTok/LinkedIn en MAJUSCULES AVEC ACCENTS "
+            "(4 à 7 mots courants qui parlent immédiatement à ce métier précis, SANS symbole étoile ★, "
+            "ex: 'PLUS D\\'AVIS GOOGLE AU SALON', 'FAITES REVENIR VOS CLIENTS', 'FINI LES PLAQUES D\\'AVIS IGNORÉES')"
+        )
     )
-    shot1_pop_caption: str = Field(description="Punchy 3-5 word uppercase TikTok hook for Shot 1 while the wheel spins (e.g. 'FAIS TOURNER TA ROUE !')")
-    shot2_pop_caption: str = Field(description="Punchy 3-5 word uppercase TikTok overlay for Shot 2 QR easel at counter (e.g. '1 SCAN EN CAISSE = 1 JEU')")
-    shot3_pop_caption: str = Field(description="Punchy 4-6 word uppercase TikTok overlay for Shot 3 5-star Google review on phone (e.g. 'AVIS GOOGLE 5★ EN 15 SEC')")
-    shot4_pop_caption: str = Field(description="Punchy 4-6 word uppercase TikTok overlay for Shot 4 happy merchant reaction (e.g. '+ D\\'AVIS = + DE CLIENTS !')")
-    wheel_slices: list[str] = Field(description="Exactly 6 ultra-short wheel slice labels tailored to THIS exact profession (<= 12 chars each, no emoji)")
-    winning_slice_index: int = Field(description="Index 0..5 of the winning prize slice (NEVER index of 'PERDU')")
-    google_review_snippet: str = Field(description="Realistic 13-18 word 5-star Google review written by a happy customer of THIS exact profession mentioning their experience + winning on the QR wheel")
-    pixabay_queries_scene1: list[str] = Field(description="3 concise 1-to-2 word English noun queries for Pixabay video search showing THIS exact profession's workplace/craft (NO adjectives like smiling/happy, e.g. ['hairdresser', 'barber', 'haircut'])")
-    pixabay_queries_scene2: list[str] = Field(description="3 concise 1-to-2 word English noun queries for Pixabay video search showing products, clients or interior of THIS exact profession")
-    theme_keywords_en: list[str] = Field(description="6 single-word English lowercase tags that visually identify THIS exact profession on Pixabay (e.g. ['hair', 'barber', 'scissors', 'salon', 'stylist', 'comb'])")
-    tiktok_caption: str = Field(description="Engaging TikTok & Reels caption (45-80 words) tailored to this profession, mentioning spintokeep.com + 5 hashtags")
-    youtube_shorts_title: str = Field(description="Punchy YouTube Shorts title under 70 chars ending with #Shorts")
+    spoken_full_script: str = Field(
+        description=(
+            "Texte parlé de 14 à 15 secondes (36 à 45 mots MAXIMUM) en français oral ultra-naturel, simple, posé et crédible, "
+            "comme un fondateur français qui discute calmement avec un commerçant en face de lui (vouvoiement 'vous', "
+            "3 vraies phrases complètes avec sujet + verbe). "
+            "Structure naturelle : "
+            "1) Le constat tout simple dans ce métier (les clients repartent contents mais oublient de laisser un avis Google), "
+            "2) Le geste concret avec la roue QR code sur téléphone (en quinze secondes ils laissent un avis cinq étoiles et gagnent une attention pour leur prochaine visite), "
+            "3) L'invitation simple à essayer gratuitement sept jours sur le site Spin To Keep. "
+            "STRICTEMENT INTERDIT : clichés littéraires ou pubs radio ('les yeux écarquillés', 'bouche bée', 'magie', 'pluie d\\'avis', "
+            "'zéro marge perdue', 'fidélité garantie', 'cadeau futur', 'garder vos fidèles', 'propulsez'), phrases sans verbe, et 'point com'."
+        )
+    )
+    shot1_pop_caption: str = Field(
+        description="Sous-titre choc Plan 1 (roue) en MAJUSCULES AVEC ACCENTS, français naturel (3 à 5 mots, SANS ★, ex: 'ILS JOUENT EN 15 SECONDES')"
+    )
+    shot2_pop_caption: str = Field(
+        description="Sous-titre Plan 2 (chevalet QR comptoir) en MAJUSCULES AVEC ACCENTS, français naturel (3 à 5 mots, JAMAIS 'cadeau futur', ex: 'UN SIMPLE SCAN AU COMPTOIR')"
+    )
+    shot3_pop_caption: str = Field(
+        description="Sous-titre Plan 3 (avis Google) en MAJUSCULES AVEC ACCENTS, SANS symbole ★ (écrire '5 ÉTOILES', ex: 'AVIS GOOGLE 5 ÉTOILES DIRECT')"
+    )
+    shot4_pop_caption: str = Field(
+        description="Sous-titre Plan 4 (bénéfice client) en MAJUSCULES AVEC ACCENTS, français naturel (3 à 6 mots, ex: 'ILS REVIENNENT POUR LEUR CADEAU')"
+    )
+    wheel_slices: list[str] = Field(
+        description="Exactement 6 lots courts réalistes avec accents français adaptés à ce métier (<= 12 caractères chacun, sans emoji ni ★, ex: 'CAFÉ OFFERT', '-10% REMISE', 'DESSERT', 'REJOUEZ', 'BOISSON', 'SURPRISE')"
+    )
+    winning_slice_index: int = Field(
+        description="Index de 0 à 5 du meilleur lot gagnant sur la roue (JAMAIS 'PERDU' ni 'REJOUEZ')"
+    )
+    google_review_snippet: str = Field(
+        description="Vrai avis Google 5 étoiles naturel en français de tous les jours (13 à 18 mots, sans emoji ni ★) laissé par un client de ce métier ravi d'avoir tourné la roue"
+    )
+    pixabay_queries_scene1: list[str] = Field(
+        description="3 requêtes anglaises de 1 à 2 mots (noms concrets sans adjectif) montrant ce métier sur Pixabay (ex: ['hairdresser', 'barber', 'haircut'])"
+    )
+    pixabay_queries_scene2: list[str] = Field(
+        description="3 requêtes anglaises de 1 à 2 mots montrant les produits, la salle ou les clients de ce métier sur Pixabay"
+    )
+    theme_keywords_en: list[str] = Field(
+        description="6 mots-clés anglais simples d'un seul mot identifiant visuellement ce métier sur Pixabay"
+    )
+    tiktok_caption: str = Field(
+        description="Légende TikTok & LinkedIn naturelle, humaine et concrète en français simple (45 à 75 mots) mentionnant l'essai gratuit 7 jours sur spintokeep.com + 5 hashtags"
+    )
+    youtube_shorts_title: str = Field(
+        description="Titre YouTube Shorts naturel de moins de 70 caractères finissant par #Shorts"
+    )
 
 
 def clean_drawable_text(s: str) -> str:
-    out = re.sub(r"[\U00010000-\U0010ffff]", "", str(s or "")).replace("\ufe0f", "")
-    return re.sub(r"\s+", " ", out).strip()
+    """
+    Guarantees 100% clean Latin/French typography in Pillow (`Outfit` / `Lilita One`):
+    converts `5★` / `5⭐` into `5 ÉTOILES` and strips missing-glyph dingbats (`★`, `☆`, `✓`, astral emojis)
+    so ZERO `▯` tofu boxes can EVER appear on screen!
+    """
+    txt = str(s or "")
+    # Convert `5★` or `5 ★` or `5*` into `5 ÉTOILES` (preserving case context cleanly)
+    txt = re.sub(r"(\d)\s*[★☆⭐\*]+", r"\1 ÉTOILES", txt)
+    # Remove any standalone dingbats/symbols absent from Outfit-ExtraBold.ttf
+    txt = re.sub(r"[★☆⭐✓✔✕✖✦✧❖▶►•·]", " ", txt)
+    txt = re.sub(r"[\U00010000-\U0010ffff]", "", txt).replace("\ufe0f", "")
+    # Fix awkward literalisms if Gemini ever outputs them on captions
+    txt = re.sub(r"\bCADEAU\s+FUTUR\b", "CADEAU AU RETOUR", txt, flags=re.IGNORECASE)
+    txt = re.sub(r"\bEN\s+SALON\b", "AU SALON", txt, flags=re.IGNORECASE)
+    return re.sub(r"\s+", " ", txt).strip()
+
+
+def polish_spoken_script_for_tts(raw_text: str, market_code: str = "FR") -> str:
+    """
+    Polishes the spoken voiceover script so it sounds 100% conversational, natural, and phonetically crisp:
+      - Removes literary/AI ad clichés ('les yeux écarquillés', 'zéro marge perdue, fidélité garantie', 'garder vos fidèles')
+      - Prevents the `/kip/ + /pwɛ̃/` consonant collision ('Spin To Keep point com' -> 'spinntokit.com')
+        by pronouncing cleanly 'le site Spin To Keep' while `spintokeep.com` is shown large on screen!
+    """
+    s = str(raw_text or "")
+    s = re.sub(r"[\U00010000-\U0010ffff]", "", s).replace("\ufe0f", "")
+    if market_code == "FR":
+        replacements = [
+            # Eliminate theatrical / AI clichés spotted in real tests
+            (r",?\s*les\s+yeux\s+[ée]carquill[ée]s\b", ""),
+            (r",?\s*bouche\s+b[ée]e\b", ""),
+            (r"\bz[ée]ro\s+mar[gc]he\s+perdue\s*,?\s*fid[ée]lit[ée]\s+garantie\s*[.!]?", "Le cadeau les fait revenir une deuxième fois chez vous."),
+            (r"\bz[ée]ro\s+mar[gc]he\s+perdue\b", "sans rogner votre addition du jour"),
+            (r"\bfid[ée]lit[ée]\s+garantie\b", "vos clients reviennent avec plaisir"),
+            (r"\bcadeau\s+futur\b", "cadeau pour leur prochaine visite"),
+            (r"\bgarder\s+vos\s+fid[èe]les\b", "faire revenir vos clients"),
+            (r"\bgardez\s+vos\s+fid[èe]les\b", "faites revenir vos clients"),
+            (r"\bgarder\s+ses\s+fid[èe]les\b", "faire revenir ses clients"),
+            (r"\bvos\s+fid[èe]les\b", "vos clients"),
+            (r"\bfid[ée]liser\s+vos\s+fid[èe]les\b", "faire revenir vos clients"),
+            (r"\bun\s+scan\s+QR\s*,", "Il suffit de scanner le QR code,"),
+            (r"\be-r[ée]putation\b", "visibilité sur Google"),
+            (r"\bgamification\b", "roue cadeaux"),
+            (r"\br[ée]tention\s+client\b", "retour de vos clients"),
+            # Numbers & symbols in clear spoken French
+            (r"5\s*[★☆⭐\*]", "cinq étoiles"),
+            (r"\b5\s+[ée]toiles\b", "cinq étoiles"),
+            (r"\b15\s*(?:s|sec|secondes)\b", "quinze secondes"),
+            (r"\b7\s*(?:j|jours)\b", "sept jours"),
+            (r"-\s*(\d+)\s*%", r"moins \1 pour cent"),
+            (r"(\d+)\s*%", r"\1 pour cent"),
+            (r"\b0\s*€", "zéro euro"),
+            # Phonetic fix: avoid 'Keep point com' (/p-p/ collision -> 'spintokit.com')!
+            (r"\bsur\s+(?:https?://)?(?:www\.)?spintokeep\s*(?:\.|point)\s*com\b", "sur le site Spin To Keep"),
+            (r"\bsur\s+Spin\s*To\s*Keep\s+point\s+com\b", "sur le site Spin To Keep"),
+            (r"(?:https?://)?(?:www\.)?spintokeep\s*(?:\.|point)\s*com\b", "le site Spin To Keep"),
+            (r"\bSpin\s*To\s*Keep\s+point\s+com\b", "le site Spin To Keep"),
+            (r"\bspintokeep\b", "Spin To Keep"),
+        ]
+        for pat, rep in replacements:
+            s = re.sub(pat, rep, s, flags=re.IGNORECASE)
+    s = re.sub(r"\s*([,;:.!?])\s*", r"\1 ", s)
+    s = re.sub(r"\.{2,}", ". ", s)
+    return re.sub(r"\s+", " ", s).strip()
 
 
 def atomic_write(path: Path, content: str):
@@ -996,14 +1178,61 @@ def acquire_thematic_broll(
 
 class LiveBrollSampler:
     """
-    Streams 30 FPS 1080x1920 background frames from:
-      - A real MP4 video clip (with subtle 4% cinema push-in), OR
-      - A high-res human scene photograph (animated at 30 FPS with smooth 11% Ken Burns pan-and-zoom
-        + floating warm boutique light particles so it feels alive like live footage!), OR
-      - Warm animated boutique bokeh lights as ultimate offline safety net.
+    Streams 30 FPS 1080x1920 background frames with two feed-cover quality upgrades:
+      1) Auto-skips dark/fade-from-black or blurry opening frames on stock MP4s (streaming scan, zero extra RAM)
+         so Frame 0 (used on the Feed Cover!) is bright, crisp, and sharp.
+      2) Uses OpenCV Haar Face Detection + Sobel horizontal saliency to center-crop 16:9 clips
+         directly onto the craftsperson/customer instead of slicing a blank wall.
     """
 
-    def __init__(self, mp4_path: Path | None = None, photo_path: Path | None = None, seed: int = 0):
+    _FACE_CASCADE = None
+
+    @classmethod
+    def _get_face_cascade(cls):
+        if cls._FACE_CASCADE is None:
+            try:
+                cpath = Path(cv2.data.haarcascades) / "haarcascade_frontalface_default.xml"
+                if cpath.is_file():
+                    clf = cv2.CascadeClassifier(str(cpath))
+                    cls._FACE_CASCADE = clf if not clf.empty() else False
+                else:
+                    cls._FACE_CASCADE = False
+            except Exception:
+                cls._FACE_CASCADE = False
+        return cls._FACE_CASCADE if cls._FACE_CASCADE is not False else None
+
+    @classmethod
+    def _detect_subject_x_ratio(cls, rgb: np.ndarray) -> float:
+        h, w, _ = rgb.shape
+        if w <= h:
+            return 0.5
+        gray = cv2.cvtColor(rgb, cv2.COLOR_RGB2GRAY)
+        scale = min(1.0, 640.0 / float(w))
+        small = cv2.resize(gray, (int(w * scale), int(h * scale)), interpolation=cv2.INTER_AREA)
+
+        clf = cls._get_face_cascade()
+        if clf is not None:
+            try:
+                faces = clf.detectMultiScale(small, scaleFactor=1.15, minNeighbors=4, minSize=(28, 28))
+                if len(faces) > 0:
+                    fx, fy, fw, fh = max(faces, key=lambda b: b[2] * b[3])
+                    return float(np.clip((fx + fw * 0.5) / float(small.shape[1]), 0.15, 0.85))
+            except Exception:
+                pass
+
+        gx = cv2.Sobel(small, cv2.CV_32F, 1, 0, ksize=3)
+        gy = cv2.Sobel(small, cv2.CV_32F, 0, 1, ksize=3)
+        mag = np.abs(gx) + np.abs(gy)
+        sh, sw = mag.shape
+        col_energy = mag[int(sh * 0.15) : int(sh * 0.88), :].mean(axis=0)
+        win = max(8, int(sw * (9.0 / 16.0) * (float(sh) / float(sw))))
+        if win < sw:
+            csum = np.convolve(col_energy, np.ones(win, dtype=np.float32), mode="valid")
+            best_left = int(np.argmax(csum))
+            return float(np.clip((best_left + win * 0.5) / float(sw), 0.18, 0.82))
+        return 0.5
+
+    def __init__(self, mp4_path: Path | None = None, photo_path: Path | None = None, seed: int = 0, max_frames: int = 150):
         self.frames_rgb: list[np.ndarray] = []
         self.photo_oversized_rgb: np.ndarray | None = None
         self.seed = seed
@@ -1015,21 +1244,48 @@ class LiveBrollSampler:
         ]
 
         if mp4_path and mp4_path.is_file():
+            # Pass 1: ultra-light streaming scan of first 30 frames to skip dark fade-ins & find x_focus
             cap = cv2.VideoCapture(str(mp4_path))
-            while len(self.frames_rgb) < 165:
+            best_start = 0
+            best_q = -1.0
+            ref_bgr = None
+            for idx_f in range(30):
                 ok, bgr = cap.read()
                 if not ok or bgr is None:
                     break
-                rgb = cv2.cvtColor(bgr, cv2.COLOR_BGR2RGB)
-                self.frames_rgb.append(self._crop_resize_9_16(rgb, 1080, 1920))
+                small_g = cv2.resize(cv2.cvtColor(bgr, cv2.COLOR_BGR2GRAY), (160, 90))
+                luma = float(small_g.mean())
+                sharp = float(cv2.Laplacian(small_g, cv2.CV_32F).var())
+                if 42.0 <= luma <= 228.0 and sharp >= 35.0:
+                    best_start = idx_f
+                    ref_bgr = bgr
+                    break
+                q = sharp * (1.0 if 35.0 <= luma <= 235.0 else 0.15)
+                if q > best_q:
+                    best_q = q
+                    best_start = idx_f
+                    ref_bgr = bgr
             cap.release()
+
+            if ref_bgr is not None:
+                x_focus = self._detect_subject_x_ratio(cv2.cvtColor(ref_bgr, cv2.COLOR_BGR2RGB))
+                cap2 = cv2.VideoCapture(str(mp4_path))
+                for _ in range(best_start):
+                    cap2.grab()
+                while len(self.frames_rgb) < max_frames:
+                    ok, bgr = cap2.read()
+                    if not ok or bgr is None:
+                        break
+                    rgb = cv2.cvtColor(bgr, cv2.COLOR_BGR2RGB)
+                    self.frames_rgb.append(self._crop_resize_9_16(rgb, 1080, 1920, x_focus=x_focus))
+                cap2.release()
 
         if not self.frames_rgb and photo_path and photo_path.is_file():
             bgr = cv2.imread(str(photo_path))
             if bgr is not None and bgr.shape[0] >= 200:
                 rgb = cv2.cvtColor(bgr, cv2.COLOR_BGR2RGB)
-                # Pre-scale to 1260x2240 so 30 FPS Ken Burns pan & zoom slices sub-windows smoothly!
-                self.photo_oversized_rgb = self._crop_resize_9_16(rgb, 1260, 2240)
+                x_focus = self._detect_subject_x_ratio(rgb)
+                self.photo_oversized_rgb = self._crop_resize_9_16(rgb, 1260, 2240, x_focus=x_focus)
 
         if not self.frames_rgb and self.photo_oversized_rgb is None:
             yy, xx = np.mgrid[0:1920, 0:1080].astype(np.float32)
@@ -1047,13 +1303,14 @@ class LiveBrollSampler:
             ]
 
     @staticmethod
-    def _crop_resize_9_16(rgb: np.ndarray, out_w: int, out_h: int) -> np.ndarray:
+    def _crop_resize_9_16(rgb: np.ndarray, out_w: int, out_h: int, x_focus: float = 0.5) -> np.ndarray:
         h, w, _ = rgb.shape
         target_r = out_w / float(out_h)
         curr_r = w / float(h)
         if curr_r > target_r:
             nw = int(h * target_r)
-            x0 = (w - nw) // 2
+            ideal_cx = int(w * x_focus)
+            x0 = max(0, min(w - nw, ideal_cx - nw // 2))
             rgb = rgb[:, x0 : x0 + nw]
         else:
             nh = int(w / target_r)
@@ -1075,8 +1332,7 @@ class LiveBrollSampler:
             return self._postprocess(arr, u, blur_sigma, darken, add_particles=False)
 
         if self.photo_oversized_rgb is not None:
-            # Smooth 30 FPS cinema travelling + 10% optical zoom on the high-res human scene
-            H_big, W_big, _ = self.photo_oversized_rgb.shape  # 2240 x 1260
+            H_big, W_big, _ = self.photo_oversized_rgb.shape
             win_w = int(1220 - 130 * u)
             win_h = int(win_w * (1920.0 / 1080.0))
             pan_dir = 1.0 if (self.seed % 2 == 0) else -1.0
@@ -1088,14 +1344,13 @@ class LiveBrollSampler:
             arr = cv2.resize(crop, (1080, 1920), interpolation=cv2.INTER_LINEAR)
             return self._postprocess(arr, u, blur_sigma, darken, add_particles=True)
 
-        # Warm animated boutique bokeh fallback
         im = Image.fromarray(self._bokeh_base.astype(np.uint8), mode="RGB").convert("RGBA")
         ov = Image.new("RGBA", (1080, 1920), (0, 0, 0, 0))
         od = ImageDraw.Draw(ov)
         for ox, oy, rad, vx, col in self._orbs:
             cx = ox + vx * u * 3.0
             cy = oy - 28.0 * u
-            od.ellipse([cx - rad, cy - rad, cx + rad, cy + rad], fill=(col[0], col[2] if False else col[1], col[2], 78))
+            od.ellipse([cx - rad, cy - rad, cx + rad, cy + rad], fill=(col[0], col[1], col[2], 78))
         ov = ov.filter(ImageFilter.GaussianBlur(radius=42))
         out = Image.alpha_composite(im, ov).convert("RGB")
         if darken > 0.01:
@@ -1110,7 +1365,6 @@ class LiveBrollSampler:
             arr = (arr.astype(np.float32) * (1.0 - darken)).astype(np.uint8)
         im = Image.fromarray(arr, mode="RGB")
         if add_particles and blur_sigma < 8.0:
-            # Subtle moving warm ambient light bokeh so the cinema shot breathes organically
             im_rgba = im.convert("RGBA")
             ov = Image.new("RGBA", (1080, 1920), (0, 0, 0, 0))
             od = ImageDraw.Draw(ov)
@@ -1208,7 +1462,7 @@ def _try_gemini_expressive_tts(full_text: str, market_cfg: dict, out_wav: Path) 
 
 async def _edge_take(text: str, voice: str, out_mp3: Path):
     import edge_tts
-    await edge_tts.Communicate(text=text, voice=voice, rate="+3%").save(str(out_mp3))
+    await edge_tts.Communicate(text=text, voice=voice, rate="+0%").save(str(out_mp3))
 
 
 def _try_edge_hd(full_text: str, market_cfg: dict, out_mp3: Path) -> str | None:
@@ -1245,8 +1499,9 @@ def _try_piper_neural(full_text: str, market_cfg: dict, out_wav: Path) -> str | 
     return None
 
 
-def synthesize_commercial_voice(spoken_text: str, market_cfg: dict, out_wav: Path, ffmpeg_bin: str) -> tuple[float, str]:
-    clean_txt = re.sub(r"\s+", " ", spoken_text.strip())
+def synthesize_commercial_voice(spoken_text: str, market_cfg: dict, out_wav: Path, ffmpeg_bin: str, market_code: str = "FR") -> tuple[float, str]:
+    clean_txt = polish_spoken_script_for_tts(spoken_text, market_code=market_code)
+    print(f"  [Script Voix Off Nettoyé] {clean_txt}")
     mp3_s = out_wav.with_suffix(".src.mp3")
     wav_s = out_wav.with_suffix(".src.wav")
     src, eng = None, ""
@@ -1272,7 +1527,7 @@ def synthesize_commercial_voice(spoken_text: str, market_cfg: dict, out_wav: Pat
     subprocess.run(
         [
             ffmpeg_bin, "-y", "-i", str(src),
-            "-af", "highpass=f=85,silenceremove=start_periods=1:start_silence=0.04:start_threshold=-45dB,loudnorm=I=-14.5:TP=-1.2:LRA=8,apad=pad_dur=0.95",
+            "-af", "highpass=f=85,silenceremove=start_periods=1:start_silence=0.04:start_threshold=-45dB,loudnorm=I=-14.5:TP=-1.2:LRA=8,apad=pad_dur=0.40",
             "-ar", "44100", "-ac", "1", str(out_wav),
         ],
         check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL,
@@ -1481,21 +1736,55 @@ def draw_four_point_star(draw: ImageDraw.ImageDraw, cx: int, cy: int, r: int, fi
     )
 
 
+def draw_five_point_star(
+    draw: ImageDraw.ImageDraw,
+    cx: float,
+    cy: float,
+    outer_r: float,
+    fill=(251, 188, 4, 255),
+    inner_ratio: float = 0.42,
+    outline=None,
+):
+    """Draws a razor-sharp geometric 5-pointed star polygon — 100% immune to missing font glyphs (`▯`)!"""
+    pts = []
+    inner_r = outer_r * inner_ratio
+    for i in range(10):
+        ang = math.radians(-90.0 + i * 36.0)
+        r = outer_r if (i % 2 == 0) else inner_r
+        pts.append((cx + r * math.cos(ang), cy + r * math.sin(ang)))
+    draw.polygon(pts, fill=fill, outline=outline)
+
+
+def draw_vector_checkmark(
+    draw: ImageDraw.ImageDraw,
+    cx: float,
+    cy: float,
+    size: float,
+    color=(255, 255, 255, 255),
+    width: int = 4,
+):
+    """Draws a crisp anti-aliased vector checkmark (`✓`) without relying on font coverage."""
+    p1 = (cx - size * 0.55, cy + size * 0.02)
+    p2 = (cx - size * 0.12, cy + size * 0.45)
+    p3 = (cx + size * 0.62, cy - size * 0.42)
+    draw.line([p1, p2, p3], fill=color, width=width, joint="curve")
+
+
 def wrap_iphone_chassis(
-    screen_rgba: Image.Image,
+    screen_img: Image.Image,
     status_theme: str = "light",
     tilt_deg: float = 0.0,
 ) -> tuple[Image.Image, tuple[int, int]]:
     """
-    Wraps a 492x1032 (19.5:9) screen inside a realistic tall iPhone 16 Pro hardware body (524x1064, ratio 1:2.03):
-      - Physical side buttons (Action + Volume Up/Down on left, Power button on right)
-      - Multi-ring titanium metallic frame + thin black inner bezel
-      - iOS status bar: '9:41' left, Dynamic Island with camera lens glint center, Signal + Battery right
-      - Bottom iOS Home Indicator bar + subtle glass screen reflection
+    Wraps a 492x1032 (19.5:9) screen inside a realistic tall iPhone 16 Pro hardware body (524x1064, ratio 1:2.03).
+    Draws all status bar & glass sheen elements in `"RGBA"` blend mode onto an opaque `"RGB"` screen
+    so ZERO transparent holes can EVER punch through the phone display!
     """
     sc_w, sc_h = PHONE_SCREEN_W, PHONE_SCREEN_H
-    if screen_rgba.size != (sc_w, sc_h):
-        screen_rgba = screen_rgba.resize((sc_w, sc_h), Image.Resampling.LANCZOS)
+    # Force opaque RGB base so inner screen alpha is mathematically guaranteed to be 255 everywhere!
+    sc_rgb = screen_img.convert("RGB")
+    if sc_rgb.size != (sc_w, sc_h):
+        sc_rgb = sc_rgb.resize((sc_w, sc_h), Image.Resampling.LANCZOS)
 
     bezel = 16
     body_w, body_h = sc_w + 2 * bezel, sc_h + 2 * bezel
@@ -1506,20 +1795,23 @@ def wrap_iphone_chassis(
     bx1, by1 = pad, pad
     bx2, by2 = bx1 + body_w, by1 + body_h
 
+    # Outer drop shadow
     d.rounded_rectangle([bx1 + 10, by1 + 18, bx2 + 14, by2 + 20], radius=82, fill=(0, 0, 0, 160))
     spr = spr.filter(ImageFilter.GaussianBlur(radius=10))
     d = ImageDraw.Draw(spr)
 
+    # Physical titanium side buttons
     btn_fill, btn_hi = (58, 58, 66, 255), (124, 124, 138, 255)
     for y_off, h_b in [(156, 36), (220, 74), (310, 74)]:
         d.rounded_rectangle([bx1 - 6, by1 + y_off, bx1 + 4, by1 + y_off + h_b], radius=4, fill=btn_fill, outline=btn_hi, width=1)
     d.rounded_rectangle([bx2 - 4, by1 + 246, bx2 + 6, by1 + 356], radius=4, fill=btn_fill, outline=btn_hi, width=1)
 
+    # Titanium outer band + inner obsidian bezel
     d.rounded_rectangle([bx1, by1, bx2, by2], radius=78, fill=(44, 44, 52, 255), outline=(126, 126, 142, 255), width=3)
     d.rounded_rectangle([bx1 + 4, by1 + 4, bx2 - 4, by2 - 4], radius=74, fill=(10, 10, 13, 255), outline=(28, 28, 35, 255), width=2)
 
-    sc_copy = screen_rgba.copy()
-    sd = ImageDraw.Draw(sc_copy)
+    # Blend iOS status bar + Dynamic Island + Home Bar + subtle glass sheen onto opaque RGB screen!
+    sd = ImageDraw.Draw(sc_rgb, "RGBA")
     fg = (255, 255, 255, 245) if status_theme == "light" else (24, 26, 32, 238)
     fg_soft = (255, 255, 255, 210) if status_theme == "light" else (24, 26, 32, 175)
 
@@ -1542,15 +1834,14 @@ def wrap_iphone_chassis(
 
     hb_w = 168
     sd.rounded_rectangle([(sc_w - hb_w) // 2, sc_h - 19, (sc_w + hb_w) // 2, sc_h - 12], radius=4, fill=fg_soft)
+    sd.polygon([(0, 0), (int(sc_w * 0.65), 0), (0, int(sc_h * 0.40))], fill=(255, 255, 255, 14))
 
-    sheen = Image.new("RGBA", (sc_w, sc_h), (0, 0, 0, 0))
-    ImageDraw.Draw(sheen).polygon([(0, 0), (int(sc_w * 0.65), 0), (0, int(sc_h * 0.40))], fill=(255, 255, 255, 15))
-    sc_copy = Image.alpha_composite(sc_copy, sheen)
-
+    # Convert back to RGBA with 100% alpha=255 everywhere inside screen mask
+    sc_opaque_rgba = sc_rgb.convert("RGBA")
     sx1, sy1 = bx1 + bezel, by1 + bezel
     mask_sc = Image.new("L", (sc_w, sc_h), 0)
     ImageDraw.Draw(mask_sc).rounded_rectangle([0, 0, sc_w, sc_h], radius=62, fill=255)
-    spr.paste(sc_copy, (sx1, sy1), mask_sc)
+    spr.paste(sc_opaque_rgba, (sx1, sy1), mask_sc)
 
     if abs(tilt_deg) > 0.1:
         spr = spr.rotate(-tilt_deg, expand=True, resample=Image.Resampling.BICUBIC)
@@ -1559,10 +1850,12 @@ def wrap_iphone_chassis(
 
 
 def draw_tiktok_pop_caption(frame_rgba: Image.Image, text: str, y_center: int, font, highlight_second_line: bool = True):
+    """Composites crisp uppercase TikTok captions (with French accents!) onto a transparent RGBA layer so shadows blend cleanly."""
     txt = clean_drawable_text(text).upper()
     if not txt:
         return
-    d = ImageDraw.Draw(frame_rgba)
+    txt_layer = Image.new("RGBA", frame_rgba.size, (0, 0, 0, 0))
+    d = ImageDraw.Draw(txt_layer)
     words = txt.split()
     lines, curr = [], []
     for w in words:
@@ -1583,12 +1876,16 @@ def draw_tiktok_pop_caption(frame_rgba: Image.Image, text: str, y_center: int, f
         tx = (1080 - (bb[2] - bb[0])) // 2
         ty = y0 + idx * lh
         fill_col = (255, 224, 102, 255) if (highlight_second_line and idx == 1) else (255, 255, 255, 255)
-        d.text((tx + 4, ty + 6), ln, font=font, fill=(0, 0, 0, 195), stroke_width=8, stroke_fill=(0, 0, 0, 195))
+        d.text((tx + 4, ty + 6), ln, font=font, fill=(0, 0, 0, 185), stroke_width=8, stroke_fill=(0, 0, 0, 185))
         d.text((tx, ty), ln, font=font, fill=fill_col, stroke_width=7, stroke_fill=(18, 18, 22, 255))
+    frame_rgba.alpha_composite(txt_layer)
 
 
 def build_hero_chevalet_qr_sprite(market_cfg: dict) -> Image.Image:
-    """Reproduces the 3D SpinToKeep Hero Chevalet (`.easel` + `.easel-poster` + `.easel-lip` acrylic stand) from `spintokeep.com`."""
+    """
+    Reproduces the 3D SpinToKeep Hero Chevalet (`.easel` + `.easel-poster` + `.easel-lip` acrylic stand).
+    Draws onto an opaque `"RGB"` gradient with `"RGBA"` blend mode so ZERO transparent holes appear on the poster!
+    """
     pw, ph = 390, 540
     canv = Image.new("RGBA", (pw + 48, ph + 64), (0, 0, 0, 0))
     d = ImageDraw.Draw(canv)
@@ -1598,16 +1895,16 @@ def build_hero_chevalet_qr_sprite(market_cfg: dict) -> Image.Image:
     canv = canv.filter(ImageFilter.GaussianBlur(radius=8))
     d = ImageDraw.Draw(canv)
 
-    d.rounded_rectangle([ox + 7, oy + 5, ox + pw + 7, oy + ph - 22 + 5], radius=24, fill=(32, 28, 86, 210))
+    d.rounded_rectangle([ox + 7, oy + 5, ox + pw + 7, oy + ph - 22 + 5], radius=24, fill=(32, 28, 86, 215))
 
     p_h_body = ph - 20
-    grad = make_diagonal_gradient(pw, p_h_body, (252, 70, 107), (63, 94, 251)).convert("RGBA")
-    gd = ImageDraw.Draw(grad)
+    # Keep gradient in opaque RGB and draw in RGBA blend mode -> 100% alpha=255, zero holes!
+    grad_rgb = make_diagonal_gradient(pw, p_h_body, (252, 70, 107), (63, 94, 251))
+    gd = ImageDraw.Draw(grad_rgb, "RGBA")
 
-    gd.ellipse([-25, 95, 65, 185], fill=(255, 255, 255, 30))
-    gd.ellipse([pw - 70, 160, pw + 20, 250], fill=(255, 255, 255, 26))
-    draw_four_point_star(gd, 44, 108, 14)
-    draw_four_point_star(gd, pw - 44, 128, 12)
+    draw_four_point_star(gd, 46, 108, 14)
+    draw_four_point_star(gd, pw - 46, 128, 12)
+    draw_four_point_star(gd, 38, p_h_body - 82, 11)
 
     gx, gy = pw // 2, 46
     gd.rounded_rectangle([gx - 21, gy - 13, gx + 21, gy + 23], radius=6, fill=(255, 196, 36, 255))
@@ -1626,11 +1923,11 @@ def build_hero_chevalet_qr_sprite(market_cfg: dict) -> Image.Image:
 
     for idx_s, sln in enumerate(("Laissez un avis pour débloquer", "la roue et tentez votre chance.")):
         sb = gd.textbbox((0, 0), sln, font=f_psub)
-        gd.text(((pw - (sb[2] - sb[0])) // 2, 150 + idx_s * 18), sln, font=f_psub, fill=(255, 255, 255, 235))
+        gd.text(((pw - (sb[2] - sb[0])) // 2, 150 + idx_s * 18), sln, font=f_psub, fill=(255, 255, 255, 238))
 
     qw, qh = 228, 270
     qx1, qy1 = (pw - qw) // 2, 196
-    gd.rounded_rectangle([qx1 + 3, qy1 + 6, qx1 + qw + 3, qy1 + qh + 6], radius=24, fill=(20, 14, 50, 75))
+    gd.rounded_rectangle([qx1 + 3, qy1 + 6, qx1 + qw + 3, qy1 + qh + 6], radius=24, fill=(20, 14, 50, 70))
     gd.rounded_rectangle([qx1, qy1, qx1 + qw, qy1 + qh], radius=24, fill=(255, 255, 255, 255))
 
     rng = np.random.default_rng(2026)
@@ -1657,13 +1954,15 @@ def build_hero_chevalet_qr_sprite(market_cfg: dict) -> Image.Image:
     gd.text((bx1 + (bw_b - (scb[2] - scb[0])) // 2, by1 + 10), market_cfg["poster_scan"], font=f_scan, fill=(255, 255, 255, 255))
 
     f_pf = load_font(13, "outfit_med")
-    fb = gd.textbbox((0, 0), market_cfg["poster_foot"], font=f_pf)
-    gd.text(((pw - (fb[2] - fb[0])) // 2, p_h_body - 34), market_cfg["poster_foot"], font=f_pf, fill=(255, 255, 255, 220))
+    foot_clean = str(market_cfg["poster_foot"]).replace("•", "·")
+    fb = gd.textbbox((0, 0), foot_clean, font=f_pf)
+    gd.text(((pw - (fb[2] - fb[0])) // 2, p_h_body - 48), foot_clean, font=f_pf, fill=(255, 255, 255, 235))
 
+    grad_opaque_rgba = grad_rgb.convert("RGBA")
     mask_p = Image.new("L", (pw, p_h_body), 0)
     ImageDraw.Draw(mask_p).rounded_rectangle([0, 0, pw, p_h_body], radius=24, fill=255)
-    canv.paste(grad, (ox, oy), mask_p)
-    d.rounded_rectangle([ox, oy, ox + pw, oy + p_h_body], radius=24, outline=(255, 255, 255, 130), width=2)
+    canv.paste(grad_opaque_rgba, (ox, oy), mask_p)
+    d.rounded_rectangle([ox, oy, ox + pw, oy + p_h_body], radius=24, outline=(255, 255, 255, 165), width=2)
 
     lip_y1, lip_y2 = oy + p_h_body - 22, oy + ph + 8
     d.rounded_rectangle([ox - 12, lip_y1, ox + pw + 12, lip_y2], radius=16, fill=(224, 230, 242, 255), outline=(255, 255, 255, 245), width=2)
@@ -1683,7 +1982,7 @@ def build_real_wheel_disc_and_overlay(slices: list[str], inner_diam: int = 348, 
     c1, c2 = "#F0275F", "#5B8DFF"
     n = 6
     arc_deg = 360.0 / n
-    labels = (slices + ["-20% REMISE", "CAFE OFFERT", "-10% REMISE", "PERDU", "DESSERT", "SURPRISE"])[:n]
+    labels = (slices + ["-20% REMISE", "CAFÉ OFFERT", "-10% REMISE", "PERDU", "DESSERT", "SURPRISE"])[:n]
 
     for i in range(n):
         a0 = -90 + i * arc_deg
@@ -1718,26 +2017,24 @@ def build_real_wheel_disc_and_overlay(slices: list[str], inner_diam: int = 348, 
         rad = math.radians(-90 + i * arc_deg)
         draw.line([(cx, cy), (cx + R * math.cos(rad), cy + R * math.sin(rad))], fill=(255, 255, 255, 175), width=max(4, int(D * 0.011)))
 
+    f_lbl = load_font(19 * ss, style="lilita")
     for i in range(n):
         mid_deg = -90 + i * arc_deg + 30.0
         txt = clean_drawable_text(labels[i])[:14]
         words = txt.split()
         lines = [words[0], " ".join(words[1:])[:12]] if (len(words) >= 2 and len(txt) > 8) else [txt]
-        max_ln_len = max(len(ln) for ln in lines)
-        pt_sz = 16 if max_ln_len >= 9 else (17 if max_ln_len == 8 else 19)
-        f_lbl = load_font(pt_sz * ss, style="lilita")
         tl = Image.new("RGBA", (260 * ss, 96 * ss), (0, 0, 0, 0))
         td = ImageDraw.Draw(tl)
-        y0 = (96 * ss - len(lines) * (21 * ss)) // 2
+        y0 = (96 * ss - len(lines) * (22 * ss)) // 2
         for li, ln in enumerate(lines):
             bb = td.textbbox((0, 0), ln, font=f_lbl)
             tx = (260 * ss - (bb[2] - bb[0])) // 2
-            ty = y0 + li * (21 * ss)
+            ty = y0 + li * (22 * ss)
             td.text((tx, ty), ln, font=f_lbl, fill=(255, 255, 255, 255), stroke_width=4, stroke_fill=(120, 14, 52, 255))
         rot_a = -mid_deg + (180 if 90 < (mid_deg % 360) < 270 else 0)
         rt = tl.rotate(rot_a, expand=True, resample=Image.Resampling.BICUBIC)
         rad = math.radians(mid_deg)
-        disc.alpha_composite(rt, (int(cx + R * 0.65 * math.cos(rad) - rt.width / 2), int(cy + R * 0.65 * math.sin(rad) - rt.height / 2)))
+        disc.alpha_composite(rt, (int(cx + R * 0.62 * math.cos(rad) - rt.width / 2), int(cy + R * 0.62 * math.sin(rad) - rt.height / 2)))
 
     disc_small = disc.resize((inner_diam, inner_diam), Image.Resampling.LANCZOS)
 
@@ -1797,19 +2094,25 @@ def build_real_wheel_disc_and_overlay(slices: list[str], inner_diam: int = 348, 
 
 
 def build_wheel_iphone_shell(market_cfg: dict) -> tuple[Image.Image, tuple[int, int], tuple[int, int]]:
+    """
+    Builds the realistic 19.5:9 iPhone sprite on an opaque `"RGB"` canvas using `"RGBA"` blending:
+      - Zero see-through corner bubbles!
+      - True frosted white glass halo behind the wheel!
+      - True candy-pink glossy highlight on the top half of `LANCEZ LA ROUE` (no dark grey hole)!
+    """
     sc_w, sc_h = PHONE_SCREEN_W, PHONE_SCREEN_H
-    sc = make_diagonal_gradient(sc_w, sc_h, (252, 70, 107), (63, 94, 251)).convert("RGBA")
-    sd = ImageDraw.Draw(sc)
+    sc_rgb = make_diagonal_gradient(sc_w, sc_h, (252, 70, 107), (63, 94, 251))
+    sd = ImageDraw.Draw(sc_rgb, "RGBA")
     cx = sc_w // 2
     w_cy = 486
 
-    sd.ellipse([-30, 150, 75, 255], fill=(255, 255, 255, 26))
-    sd.ellipse([sc_w - 80, 740, sc_w + 25, 845], fill=(255, 255, 255, 26))
-    sd.ellipse([cx - 216, w_cy - 212, cx + 216, w_cy + 212], fill=(255, 255, 255, 52), outline=(255, 255, 255, 125), width=3)
+    # Frosted glass halo behind the wheel (blended cleanly onto RGB gradient, 100% opaque!)
+    sd.ellipse([cx - 214, w_cy - 210, cx + 214, w_cy + 210], fill=(255, 255, 255, 44), outline=(255, 255, 255, 130), width=3)
 
+    # Crisp 4-point twinkling stars around the wheel
     for sx, sy, sr in [
-        (42, 275, 18), (sc_w - 44, 248, 16), (sc_w - 36, 655, 20),
-        (44, 675, 15), (78, 790, 13), (sc_w - 76, 805, 16),
+        (44, 268, 18), (sc_w - 44, 248, 16), (sc_w - 38, 655, 20),
+        (44, 675, 15), (78, 790, 13), (sc_w - 78, 805, 16),
     ]:
         draw_four_point_star(sd, sx, sy, sr)
 
@@ -1818,28 +2121,35 @@ def build_wheel_iphone_shell(market_cfg: dict) -> tuple[Image.Image, tuple[int, 
         bb = sd.textbbox((0, 0), ln, font=f_pt)
         sd.text((cx - (bb[2] - bb[0]) // 2, 98 + i * 35), ln, font=f_pt, fill=(255, 255, 255, 255), stroke_width=4, stroke_fill=(155, 16, 68, 255))
 
+    # Candy-pink `LANCEZ LA ROUE` pill button with proper alpha-blended shadow & top gloss!
     bw, bh = 324, 68
     bx1, by1 = cx - bw // 2, 764
-    sd.rounded_rectangle([bx1, by1 + 7, bx1 + bw, by1 + bh + 7], radius=34, fill=(35, 8, 35, 130))
-    sd.rounded_rectangle([bx1, by1, bx1 + bw, by1 + bh], radius=34, fill=(255, 61, 119, 255), outline=(255, 255, 255, 235), width=4)
-    sd.rounded_rectangle([bx1 + 14, by1 + 6, bx1 + bw - 14, by1 + bh // 2], radius=20, fill=(255, 255, 255, 62))
+    sd.rounded_rectangle([bx1, by1 + 7, bx1 + bw, by1 + bh + 7], radius=34, fill=(28, 10, 48, 115))
+    sd.rounded_rectangle([bx1, by1, bx1 + bw, by1 + bh], radius=34, fill=(255, 61, 119, 255), outline=(255, 255, 255, 240), width=4)
+    sd.rounded_rectangle([bx1 + 14, by1 + 6, bx1 + bw - 14, by1 + bh // 2], radius=18, fill=(255, 255, 255, 55))
     f_btn = load_font(25, "lilita")
     bb = sd.textbbox((0, 0), market_cfg["phone_btn"], font=f_btn)
     sd.text((cx - (bb[2] - bb[0]) // 2, by1 + 19), market_cfg["phone_btn"], font=f_btn, fill=(255, 255, 255, 255))
 
-    ph_spr, (sx_off, sy_off) = wrap_iphone_chassis(sc, status_theme="light", tilt_deg=0.0)
+    ph_spr, (sx_off, sy_off) = wrap_iphone_chassis(sc_rgb, status_theme="light", tilt_deg=0.0)
     return ph_spr, (sx_off + cx, sy_off + w_cy), (sx_off + cx, sy_off + 858)
 
 
 def build_google_5star_iphone_sprite(market_cfg: dict, sector_label: str, lit_stars: int, custom_review: str = '') -> Image.Image:
+    """
+    Renders the Google 5-Star Review screen inside the realistic 19.5:9 iPhone chassis:
+      - 5 true geometric vector stars (`draw_five_point_star` -> ZERO `▯` missing glyph boxes!)
+      - Auto-fitted profession subtitle (never cuts 'Salons de Coiffure & Barbiers' mid-word into 'Barbi'!)
+      - Vector emerald star + vector white checkmark on the bottom pills!
+    """
     sc_w, sc_h = PHONE_SCREEN_W, PHONE_SCREEN_H
-    sc = Image.new("RGBA", (sc_w, sc_h), (246, 248, 252, 255))
-    d = ImageDraw.Draw(sc)
+    sc_rgb = Image.new("RGB", (sc_w, sc_h), (246, 248, 252))
+    d = ImageDraw.Draw(sc_rgb, "RGBA")
 
     d.rectangle([0, 0, sc_w, 215], fill=(232, 240, 254, 255))
 
     cx1, cy1, cx2, cy2 = 28, 138, sc_w - 28, sc_h - 96
-    d.rounded_rectangle([cx1 + 3, cy1 + 6, cx2 + 3, cy2 + 6], radius=32, fill=(20, 30, 55, 28))
+    d.rounded_rectangle([cx1 + 3, cy1 + 6, cx2 + 3, cy2 + 6], radius=32, fill=(20, 30, 55, 24))
     d.rounded_rectangle([cx1, cy1, cx2, cy2], radius=32, fill=(255, 255, 255, 255), outline=(222, 228, 238, 255), width=2)
 
     d.ellipse([cx1 + 28, cy1 + 32, cx1 + 92, cy1 + 96], fill=(66, 133, 244, 255))
@@ -1847,17 +2157,37 @@ def build_google_5star_iphone_sprite(market_cfg: dict, sector_label: str, lit_st
     gb = d.textbbox((0, 0), "G", font=f_g)
     d.text((cx1 + 60 - (gb[2] - gb[0]) // 2, cy1 + 41), "G", font=f_g, fill=(255, 255, 255, 255))
 
-    d.text((cx1 + 108, cy1 + 34), "Avis Google", font=load_font(28, "outfit_bold"), fill=(24, 26, 32, 255))
-    d.text((cx1 + 108, cy1 + 70), clean_drawable_text(sector_label)[:26], font=load_font(19, "outfit_med"), fill=(100, 110, 125, 255))
+    d.text((cx1 + 108, cy1 + 32), "Avis Google", font=load_font(28, "outfit_bold"), fill=(24, 26, 32, 255))
 
-    f_st = load_font(52, "outfit_bold")
+    # Smart auto-fit subtitle so 'Salons de Coiffure & Barbiers' never truncates mid-word!
+    sec_clean = clean_drawable_text(sector_label)
+    max_sec_w = (cx2 - 22) - (cx1 + 108)
+    f_sec = load_font(19, "outfit_med")
+    for pt_try in (19, 17, 15, 14):
+        f_sec = load_font(pt_try, "outfit_med")
+        if d.textbbox((0, 0), sec_clean, font=f_sec)[2] <= max_sec_w:
+            break
+    if d.textbbox((0, 0), sec_clean, font=f_sec)[2] > max_sec_w and " " in sec_clean:
+        # Clean word-boundary trim only if still wider at 14px
+        w_parts = sec_clean.split()
+        while len(w_parts) > 2 and d.textbbox((0, 0), " ".join(w_parts), font=f_sec)[2] > max_sec_w:
+            w_parts.pop()
+        sec_clean = " ".join(w_parts)
+    d.text((cx1 + 108, cy1 + 70), sec_clean, font=f_sec, fill=(100, 110, 125, 255))
+
+    # 5 True Geometric Vector 5-Pointed Stars (100% immune to `▯` tofu boxes!)
+    star_y = cy1 + 172
+    star_x0 = cx1 + 70
+    star_step = 74
     for i in range(5):
-        col = (251, 188, 4, 255) if i < lit_stars else (218, 223, 232, 255)
-        d.text((cx1 + 42 + i * 74, cy1 + 148), "★", font=f_st, fill=col)
+        is_lit = i < lit_stars
+        s_col = (251, 188, 4, 255) if is_lit else (220, 226, 236, 255)
+        s_out = (230, 162, 0, 255) if is_lit else None
+        draw_five_point_star(d, star_x0 + i * star_step, star_y, outer_r=26.0, fill=s_col, outline=s_out)
 
-    d.rounded_rectangle([cx1 + 26, cy1 + 245, cx2 - 26, cy1 + 465], radius=20, fill=(248, 250, 253, 255), outline=(226, 232, 240, 255), width=2)
+    d.rounded_rectangle([cx1 + 26, cy1 + 240, cx2 - 26, cy1 + 462], radius=20, fill=(248, 250, 253, 255), outline=(226, 232, 240, 255), width=2)
     f_rv = load_font(22, "outfit_med")
-    rev_txt = clean_drawable_text(custom_review) if len(clean_drawable_text(custom_review)) >= 25 else market_cfg["google_review_sample"]
+    rev_txt = clean_drawable_text(custom_review) if len(clean_drawable_text(custom_review)) >= 25 else clean_drawable_text(market_cfg["google_review_sample"])
     words = rev_txt.split()
     lines, curr = [], []
     for w in words:
@@ -1869,24 +2199,32 @@ def build_google_5star_iphone_sprite(market_cfg: dict, sector_label: str, lit_st
             curr = [w]
     if curr:
         lines.append(" ".join(curr))
-    ry = cy1 + 272
+    ry = cy1 + 268
     for ln in lines[:4]:
         d.text((cx1 + 44, ry), ln, font=f_rv, fill=(42, 48, 58, 255))
         ry += 34
 
-    d.rounded_rectangle([cx1 + 26, cy1 + 498, cx2 - 26, cy1 + 572], radius=18, fill=(232, 250, 240, 255), outline=(165, 230, 195, 255), width=2)
-    rw_txt = "★ Roue débloquée après votre avis !"
-    f_rw = load_font(20, "outfit_bold")
+    # Green Unlocked Pill with True Emerald Vector Star
+    d.rounded_rectangle([cx1 + 26, cy1 + 496, cx2 - 26, cy1 + 570], radius=18, fill=(232, 250, 240, 255), outline=(165, 230, 195, 255), width=2)
+    rw_txt = "Roue débloquée après votre avis !"
+    f_rw = load_font(19, "outfit_bold")
     rwb = d.textbbox((0, 0), rw_txt, font=f_rw)
-    d.text(((sc_w - (rwb[2] - rwb[0])) // 2, cy1 + 522), rw_txt, font=f_rw, fill=(15, 118, 62, 255))
+    rw_total_w = 28 + (rwb[2] - rwb[0])
+    rw_x0 = (sc_w - rw_total_w) // 2
+    draw_five_point_star(d, rw_x0 + 10, cy1 + 533, outer_r=11.0, fill=(16, 158, 82, 255))
+    d.text((rw_x0 + 28, cy1 + 521), rw_txt, font=f_rw, fill=(15, 118, 62, 255))
 
+    # Google Blue Published Button with True White Vector Checkmark + Clean Text (ZERO `★`, ZERO `✓` glyph risk!)
     d.rounded_rectangle([cx1 + 26, cy2 - 110, cx2 - 26, cy2 - 38], radius=36, fill=(26, 115, 232, 255))
-    pb_txt = "✓ Avis 5★ publié"
-    f_pb = load_font(25, "outfit_bold")
+    pb_txt = "Avis 5 étoiles publié"
+    f_pb = load_font(24, "outfit_bold")
     pbb = d.textbbox((0, 0), pb_txt, font=f_pb)
-    d.text(((sc_w - (pbb[2] - pbb[0])) // 2, cy2 - 89), pb_txt, font=f_pb, fill=(255, 255, 255, 255))
+    pb_total_w = 34 + (pbb[2] - pbb[0])
+    pb_x0 = (sc_w - pb_total_w) // 2
+    draw_vector_checkmark(d, pb_x0 + 11, cy2 - 74, size=18.0, color=(255, 255, 255, 255), width=4)
+    d.text((pb_x0 + 34, cy2 - 88), pb_txt, font=f_pb, fill=(255, 255, 255, 255))
 
-    ph_spr, _ = wrap_iphone_chassis(sc, status_theme="dark", tilt_deg=0.0)
+    ph_spr, _ = wrap_iphone_chassis(sc_rgb, status_theme="dark", tilt_deg=0.0)
     return ph_spr
 
 
@@ -1898,38 +2236,218 @@ def draw_confetti_and_phone_win_toast(
     toast_cx: int,
     toast_y: int,
 ):
-    d = ImageDraw.Draw(frame_rgba)
+    """Draws the crisp white winning pill inside the iPhone (with a true golden vector star!) + rotated confetti ribbons."""
+    fx_layer = Image.new("RGBA", frame_rgba.size, (0, 0, 0, 0))
+    d = ImageDraw.Draw(fx_layer)
 
-    tw_box, th_box = 376, 62
+    tw_box, th_box = 382, 62
     tx1, ty1 = toast_cx - tw_box // 2, toast_y
     d.rounded_rectangle([tx1 + 2, ty1 + 5, tx1 + tw_box + 2, ty1 + th_box + 5], radius=20, fill=(15, 8, 35, 95))
-    d.rounded_rectangle([tx1, ty1, tx1 + tw_box, ty1 + th_box], radius=20, fill=(255, 255, 255, 248))
-    f_tst = load_font(23, "outfit_bold")
-    pill_str = f"★ Gagné : {clean_drawable_text(win_label)} !"[:30]
-    pbb = d.textbbox((0, 0), pill_str, font=f_tst)
-    d.text((toast_cx - (pbb[2] - pbb[0]) // 2, ty1 + 16), pill_str, font=f_tst, fill=(10, 122, 58, 255))
+    d.rounded_rectangle([tx1, ty1, tx1 + tw_box, ty1 + th_box], radius=20, fill=(255, 255, 255, 252))
 
+    f_tst = load_font(22, "outfit_bold")
+    pill_str = f"Gagné : {clean_drawable_text(win_label)} !"[:28]
+    pbb = d.textbbox((0, 0), pill_str, font=f_tst)
+    tot_pw = 32 + (pbb[2] - pbb[0])
+    px0 = toast_cx - tot_pw // 2
+    draw_five_point_star(d, px0 + 11, ty1 + 31, outer_r=12.5, fill=(251, 188, 4, 255), outline=(215, 145, 0, 255))
+    d.text((px0 + 30, ty1 + 17), pill_str, font=f_tst, fill=(10, 122, 58, 255))
+
+    # Dynamic rotated confetti ribbons
     rng = np.random.default_rng(777)
     colors = [
         (255, 61, 119, 255), (255, 206, 40, 255), (18, 201, 152, 255),
         (91, 141, 255, 255), (201, 189, 247, 255), (255, 140, 40, 255),
     ]
-    for i in range(95):
+    for i in range(88):
         ang = rng.uniform(0, 2 * math.pi)
-        spd = rng.uniform(220, 880)
+        spd = rng.uniform(240, 880)
         x = 540 + math.cos(ang) * spd * dt_since_win
-        y = 820 + math.sin(ang) * spd * dt_since_win + 420 * (dt_since_win ** 2)
-        if 20 <= x <= 1060 and 60 <= y <= 1860:
-            w_c = int(rng.integers(12, 24))
-            h_c = int(rng.integers(8, 18))
-            d.rectangle([x - w_c, y - h_c, x + w_c, y + h_c], fill=colors[i % len(colors)])
+        y = 830 + math.sin(ang) * spd * dt_since_win + 420 * (dt_since_win ** 2)
+        if 24 <= x <= 1056 and 80 <= y <= 1840:
+            # Keep the win toast pill completely unobstructed!
+            if (tx1 - 16) <= x <= (tx1 + tw_box + 16) and (ty1 - 16) <= y <= (ty1 + th_box + 16):
+                continue
+            w_c = float(rng.integers(10, 21))
+            h_c = float(rng.integers(6, 13))
+            rot = rng.uniform(0, math.pi) + dt_since_win * rng.uniform(-4.0, 4.0)
+            ca, sa = math.cos(rot), math.sin(rot)
+            corners = [
+                (x + (-w_c * ca - -h_c * sa), y + (-w_c * sa + -h_c * ca)),
+                (x + ( w_c * ca - -h_c * sa), y + ( w_c * sa + -h_c * ca)),
+                (x + ( w_c * ca -  h_c * sa), y + ( w_c * sa +  h_c * ca)),
+                (x + (-w_c * ca -  h_c * sa), y + (-w_c * sa +  h_c * ca)),
+            ]
+            d.polygon(corners, fill=colors[i % len(colors)])
 
+    frame_rgba.alpha_composite(fx_layer)
     draw_tiktok_pop_caption(
         frame_rgba,
         f"{market_cfg['win_header']} {clean_drawable_text(win_label)}",
-        y_center=235,
+        y_center=282,
         font=load_font(54, "outfit_bold"),
     )
+
+
+def _wrap_cover_lines(draw: ImageDraw.ImageDraw, text: str, font, max_w: int, max_lines: int = 3) -> list[str]:
+    words = clean_drawable_text(text).split()
+    lines, curr = [], []
+    for w in words:
+        cand = " ".join(curr + [w])
+        if draw.textbbox((0, 0), cand, font=font)[2] <= max_w or not curr:
+            curr.append(w)
+        else:
+            lines.append(" ".join(curr))
+            curr = [w]
+    if curr:
+        lines.append(" ".join(curr))
+    return lines[:max_lines]
+
+
+def build_feed_cover_overlay(
+    sector: dict,
+    cover_headline: str,
+    palette_idx: int = 0,
+) -> Image.Image:
+    """
+    Builds the 0.00s-1.40s Full-Screen Profession Feed Cover Overlay with 4 ROTATING EDITORIAL LAYOUTS
+    strictly positioned inside TikTok's 3:4 Profile Grid safe zone (`y = 650..1240`, `x = 88..992`):
+      - Layout 0: Creator Pill Badge + Bold White/Gold Outlined Hook
+      - Layout 1: Tilted (-1.6°) SpinToKeep Neo-Brutalist Butter/Lilac Poster Card (`#2B2D2F` border + hard shadow)
+      - Layout 2: High-Impact Marker Highlight Strip behind the payoff line
+      - Layout 3: Clean Frosted White Creator Speech Card with Colored Profession Tab
+    Every consecutive post on `@spintokeep` gets a DIFFERENT profession HD video + DIFFERENT layout + DIFFERENT color!
+    """
+    ov = Image.new("RGBA", (1080, 1920), (0, 0, 0, 0))
+    bg_col, fg_col, brd_col = COVER_BADGE_PALETTES[palette_idx % len(COVER_BADGE_PALETTES)]
+    layout_style = palette_idx % 4
+
+    badge_txt = COVER_BADGE_BY_SLUG.get(
+        sector.get("slug", ""),
+        clean_drawable_text(sector.get("label", "COMMERCE LOCAL")).upper()[:26],
+    )
+    hl_clean = clean_drawable_text(cover_headline).upper() or "PLUS D'AVIS GOOGLE CHAQUE SEMAINE"
+
+    if layout_style == 0:
+        # --- LAYOUT 0: Creator Pill + Oversized White/Gold Outlined Hook (centered y=710..1150) ---
+        vig = Image.new("RGBA", (1080, 1920), (0, 0, 0, 0))
+        ImageDraw.Draw(vig).ellipse([50, 620, 1030, 1230], fill=(10, 12, 20, 136))
+        ov.alpha_composite(vig.filter(ImageFilter.GaussianBlur(radius=65)))
+
+        d = ImageDraw.Draw(ov)
+        f_badge = load_font(30, "outfit_bold")
+        bb_b = d.textbbox((0, 0), badge_txt, font=f_badge)
+        bw, bh = (bb_b[2] - bb_b[0]) + 64, 66
+        bx1, by1 = (1080 - bw) // 2, 715
+        d.rounded_rectangle([bx1 + 4, by1 + 6, bx1 + bw + 4, by1 + bh + 6], radius=33, fill=(0, 0, 0, 165))
+        d.rounded_rectangle([bx1, by1, bx1 + bw, by1 + bh], radius=33, fill=(*bg_col, 255), outline=(*brd_col, 245), width=4)
+        d.text((bx1 + (bw - (bb_b[2] - bb_b[0])) // 2, by1 + 15), badge_txt, font=f_badge, fill=(*fg_col, 255))
+
+        f_cov = load_font(64, "outfit_bold")
+        lines = _wrap_cover_lines(d, hl_clean, f_cov, max_w=880, max_lines=3)
+        y_curr = 818
+        for idx_l, ln in enumerate(lines):
+            bb = d.textbbox((0, 0), ln, font=f_cov)
+            tx = (1080 - (bb[2] - bb[0])) // 2
+            fill_c = (255, 226, 98, 255) if (idx_l == len(lines) - 1 and len(lines) >= 2) else (255, 255, 255, 255)
+            d.text((tx + 4, y_curr + 7), ln, font=f_cov, fill=(0, 0, 0, 210), stroke_width=10, stroke_fill=(0, 0, 0, 210))
+            d.text((tx, y_curr), ln, font=f_cov, fill=fill_c, stroke_width=9, stroke_fill=(16, 16, 22, 255))
+            y_curr += 78
+
+    elif layout_style == 1:
+        # --- LAYOUT 1: SpinToKeep Neo-Brutalist Tilted Sticker Card (-1.6°, Butter/Lilac + thick ink border) ---
+        card_layer = Image.new("RGBA", (1080, 1920), (0, 0, 0, 0))
+        cd = ImageDraw.Draw(card_layer)
+        f_cov = load_font(56, "outfit_bold")
+        lines = _wrap_cover_lines(cd, hl_clean, f_cov, max_w=760, max_lines=3)
+        card_w = 880
+        card_h = 140 + len(lines) * 70
+        cx1, cy1 = (1080 - card_w) // 2, 940 - card_h // 2
+        sticker_bg = (248, 228, 163, 252) if (palette_idx % 2 == 0) else (231, 225, 253, 252)
+
+        # Hard Neo-Brutalist offset ink shadow + card body
+        cd.rounded_rectangle([cx1 + 12, cy1 + 14, cx1 + card_w + 12, cy1 + card_h + 14], radius=34, fill=(28, 29, 34, 240))
+        cd.rounded_rectangle([cx1, cy1, cx1 + card_w, cy1 + card_h], radius=34, fill=sticker_bg, outline=(28, 29, 34, 255), width=6)
+
+        # Top overlapping colored profession pill
+        f_badge = load_font(28, "outfit_bold")
+        bb_b = cd.textbbox((0, 0), badge_txt, font=f_badge)
+        bw, bh = (bb_b[2] - bb_b[0]) + 56, 58
+        bx1, by1 = (1080 - bw) // 2, cy1 - 29
+        cd.rounded_rectangle([bx1 + 4, by1 + 5, bx1 + bw + 4, by1 + bh + 5], radius=29, fill=(28, 29, 34, 255))
+        cd.rounded_rectangle([bx1, by1, bx1 + bw, by1 + bh], radius=29, fill=(*bg_col, 255), outline=(28, 29, 34, 255), width=5)
+        cd.text((bx1 + (bw - (bb_b[2] - bb_b[0])) // 2, by1 + 13), badge_txt, font=f_badge, fill=(*fg_col, 255))
+
+        y_curr = cy1 + 58
+        for ln in lines:
+            bb = cd.textbbox((0, 0), ln, font=f_cov)
+            cd.text(((1080 - (bb[2] - bb[0])) // 2, y_curr), ln, font=f_cov, fill=(28, 29, 34, 255))
+            y_curr += 70
+
+        ov.alpha_composite(card_layer.rotate(1.6, resample=Image.Resampling.BICUBIC))
+
+    elif layout_style == 2:
+        # --- LAYOUT 2: Creator Highlight Marker Strip (White top lines + vibrant highlight box on final line) ---
+        vig = Image.new("RGBA", (1080, 1920), (0, 0, 0, 0))
+        ImageDraw.Draw(vig).ellipse([40, 620, 1040, 1240], fill=(10, 12, 20, 145))
+        ov.alpha_composite(vig.filter(ImageFilter.GaussianBlur(radius=65)))
+
+        d = ImageDraw.Draw(ov)
+        f_badge = load_font(27, "outfit_bold")
+        bb_b = d.textbbox((0, 0), badge_txt, font=f_badge)
+        bw, bh = (bb_b[2] - bb_b[0]) + 52, 54
+        bx1, by1 = (1080 - bw) // 2, 710
+        d.rounded_rectangle([bx1, by1, bx1 + bw, by1 + bh], radius=16, fill=(18, 20, 28, 225), outline=(*bg_col, 255), width=3)
+        d.text((bx1 + (bw - (bb_b[2] - bb_b[0])) // 2, by1 + 11), badge_txt, font=f_badge, fill=(255, 255, 255, 255))
+
+        f_cov = load_font(62, "outfit_bold")
+        lines = _wrap_cover_lines(d, hl_clean, f_cov, max_w=860, max_lines=3)
+        y_curr = 804
+        for idx_l, ln in enumerate(lines):
+            bb = d.textbbox((0, 0), ln, font=f_cov)
+            tw_ln = bb[2] - bb[0]
+            tx = (1080 - tw_ln) // 2
+            if idx_l == len(lines) - 1:
+                pad_x = 28
+                d.rounded_rectangle(
+                    [tx - pad_x + 4, y_curr - 6 + 6, tx + tw_ln + pad_x + 4, y_curr + 72 + 6],
+                    radius=20, fill=(0, 0, 0, 175),
+                )
+                d.rounded_rectangle(
+                    [tx - pad_x, y_curr - 6, tx + tw_ln + pad_x, y_curr + 72],
+                    radius=20, fill=(*bg_col, 255), outline=(255, 255, 255, 235), width=4,
+                )
+                d.text((tx, y_curr), ln, font=f_cov, fill=(*fg_col, 255))
+            else:
+                d.text((tx + 4, y_curr + 6), ln, font=f_cov, fill=(0, 0, 0, 210), stroke_width=9, stroke_fill=(0, 0, 0, 210))
+                d.text((tx, y_curr), ln, font=f_cov, fill=(255, 255, 255, 255), stroke_width=8, stroke_fill=(16, 16, 22, 255))
+            y_curr += 84
+
+    else:
+        # --- LAYOUT 3: Clean Frosted White Creator Card with Colored Header Bar ---
+        d = ImageDraw.Draw(ov)
+        f_cov = load_font(54, "outfit_bold")
+        lines = _wrap_cover_lines(d, hl_clean, f_cov, max_w=760, max_lines=3)
+        card_w = 876
+        card_h = 152 + len(lines) * 68
+        cx1, cy1 = (1080 - card_w) // 2, 945 - card_h // 2
+
+        d.rounded_rectangle([cx1 + 10, cy1 + 14, cx1 + card_w + 10, cy1 + card_h + 14], radius=36, fill=(15, 18, 28, 195))
+        d.rounded_rectangle([cx1, cy1, cx1 + card_w, cy1 + card_h], radius=36, fill=(255, 255, 255, 248), outline=(24, 26, 34, 255), width=5)
+
+        # Top colored banner bar inside card
+        d.rounded_rectangle([cx1 + 22, cy1 + 20, cx1 + card_w - 22, cy1 + 80], radius=20, fill=(*bg_col, 255))
+        f_badge = load_font(27, "outfit_bold")
+        bb_b = d.textbbox((0, 0), badge_txt, font=f_badge)
+        d.text(((1080 - (bb_b[2] - bb_b[0])) // 2, cy1 + 33), badge_txt, font=f_badge, fill=(*fg_col, 255))
+
+        y_curr = cy1 + 104
+        for ln in lines:
+            bb = d.textbbox((0, 0), ln, font=f_cov)
+            d.text(((1080 - (bb[2] - bb[0])) // 2, y_curr), ln, font=f_cov, fill=(22, 24, 32, 255))
+            y_curr += 68
+
+    return ov
 
 
 def build_endcard_overlay(market_cfg: dict, hero_chevalet: Image.Image, full_wheel: Image.Image) -> Image.Image:
@@ -1948,11 +2466,12 @@ def build_endcard_overlay(market_cfg: dict, hero_chevalet: Image.Image, full_whe
 
     sc_w, sc_h = PHONE_SCREEN_W, PHONE_SCREEN_H
     sc = Image.new("RGBA", (sc_w, sc_h), (13, 17, 32, 255))
-    sd = ImageDraw.Draw(sc)
     cx = sc_w // 2
-
     mw_in = full_wheel.resize((250, 250), Image.Resampling.LANCZOS)
     sc.alpha_composite(mw_in, (cx - 125, 145))
+
+    sc_rgb = sc.convert("RGB")
+    sd = ImageDraw.Draw(sc_rgb, "RGBA")
 
     f_logo = load_font(54, "outfit_bold")
     f_dom = load_font(28, "outfit_med")
@@ -1963,7 +2482,7 @@ def build_endcard_overlay(market_cfg: dict, hero_chevalet: Image.Image, full_whe
 
     bw, bh = 376, 84
     bx1, by1 = cx - bw // 2, 602
-    sd.rounded_rectangle([bx1, by1, bx1 + bw, by1 + bh], radius=26, fill=(238, 48, 68, 255), outline=(255, 255, 255, 220), width=3)
+    sd.rounded_rectangle([bx1, by1, bx1 + bw, by1 + bh], radius=26, fill=(238, 48, 68, 255), outline=(255, 255, 255, 225), width=3)
     f_eb = load_font(32, "outfit_bold")
     ebb = sd.textbbox((0, 0), market_cfg["endcard_btn"], font=f_eb)
     sd.text((cx - (ebb[2] - ebb[0]) // 2, by1 + 22), market_cfg["endcard_btn"], font=f_eb, fill=(255, 255, 255, 255))
@@ -1972,7 +2491,7 @@ def build_endcard_overlay(market_cfg: dict, hero_chevalet: Image.Image, full_whe
     esb = sd.textbbox((0, 0), market_cfg["endcard_sub"], font=f_es)
     sd.text((cx - (esb[2] - esb[0]) // 2, 716), market_cfg["endcard_sub"], font=f_es, fill=(175, 186, 214, 255))
 
-    dark_iphone, _ = wrap_iphone_chassis(sc, status_theme="light", tilt_deg=3.5)
+    dark_iphone, _ = wrap_iphone_chassis(sc_rgb, status_theme="light", tilt_deg=3.5)
     ph_duo = dark_iphone.resize((int(dark_iphone.width * 0.88), int(dark_iphone.height * 0.88)), Image.Resampling.LANCZOS)
     chev_duo = hero_chevalet.resize((int(hero_chevalet.width * 0.72), int(hero_chevalet.height * 0.72)), Image.Resampling.LANCZOS)
 
@@ -1992,6 +2511,7 @@ def render_5shot_commercial_mp4(
     t_state: dict,
     out_mp4: Path,
     mood_cfg: dict | None = None,
+    market_code: str = 'FR',
 ) -> dict:
     ffmpeg_bin = shutil.which("ffmpeg")
     if not ffmpeg_bin:
@@ -2002,27 +2522,33 @@ def render_5shot_commercial_mp4(
     TMP_WORK_DIR.mkdir(parents=True)
 
     voice_wav = TMP_WORK_DIR / "voice.wav"
-    voice_dur, voice_engine = synthesize_commercial_voice(script.spoken_full_script, market_cfg, voice_wav, ffmpeg_bin)
-    total_dur = max(14.8, min(20.0, voice_dur + 1.1))
+    voice_dur, voice_engine = synthesize_commercial_voice(script.spoken_full_script, market_cfg, voice_wav, ffmpeg_bin, market_code=market_code)
+    total_dur = max(14.6, min(17.8, voice_dur + 0.70))
 
-    # WHEEL-FIRST TIMELINE (0.0s opens directly on the spinning wheel inside the realistic 19.5:9 iPhone!):
-    t_s1_win = total_dur * 0.215
-    t_s1_end = total_dur * 0.32
-    t_s2_end = total_dur * 0.52
-    t_s3_end = total_dur * 0.70
-    t_s4_end = total_dur * 0.84
+    # PROFESSION-COVER + RAPID WHEEL POP-IN TIMELINE (v4.0):
+    # - Plan 0 (0.00s -> 1.15s): Full-Screen Sharp Profession Cover (captured by Frame 0, 500ms & 1000ms thumbnails -> ZERO wheel on feed grid!)
+    # - Plan 1 (1.15s -> 34% ~ 5.2s): Snappy 0.22s spring pop-in of the 19.5:9 iPhone + Spinning Golden Wheel -> Confetti Win @ ~3.75s!
+    # - Plan 2 (34%   -> 53% ~ 8.1s): Real Shopkeeper HD Video + SpinToKeep 3D Chevalet QR on counter
+    # - Plan 3 (53%   -> 71% ~ 10.9s): Customer B-Roll + Realistic 19.5:9 iPhone showing 5-Star Google Review
+    # - Plan 4 (71%   -> 85% ~ 13.1s): Second Full-Screen Profession HD Video + Sales/Clients caption
+    # - Plan 5 (85%   -> 100% ~ 15.4s): Hero Duo End-Card (3D Chevalet QR + Tilted 19.5:9 Dark iPhone `Spintokeep.com`)
+    t_cover_end = 1.40
+    t_s1_win = max(t_cover_end + 2.2, total_dur * 0.245)
+    t_s1_end = max(t_s1_win + 1.3, total_dur * 0.34)
+    t_s2_end = total_dur * 0.53
+    t_s3_end = total_dur * 0.71
+    t_s4_end = total_dur * 0.85
 
     win_idx = max(0, min(5, int(script.winning_slice_index)))
     slices_clean = [clean_drawable_text(s) for s in (script.wheel_slices or [])][:6]
     while len(slices_clean) < 6:
         slices_clean.append(sector["sample_win"])
-    if "perdu" in slices_clean[win_idx].lower():
+    if any(bad_w in slices_clean[win_idx].lower() for bad_w in ("perdu", "rejou")):
         slices_clean[win_idx] = sector["sample_win"]
 
     master_wav = TMP_WORK_DIR / "master_commercial.wav"
-    build_commercial_master_audio(repo_root, voice_wav, total_dur, 0.05, t_s1_win, win_idx, master_wav, ffmpeg_bin, mood_cfg=mood_cfg)
+    build_commercial_master_audio(repo_root, voice_wav, total_dur, t_cover_end, t_s1_win, win_idx, master_wav, ffmpeg_bin, mood_cfg=mood_cfg)
 
-    # Merge curated profession queries FIRST + Gemini's tailored profession queries as backup
     s1_queries = list(sector.get("scene1_queries") or []) + list(script.pixabay_queries_scene1 or [])
     s2_queries = list(sector.get("scene2_queries") or []) + list(script.pixabay_queries_scene2 or [])
     theme_tags = {
@@ -2051,6 +2577,8 @@ def render_5shot_commercial_mp4(
     broll_mode = f"{lbl_a} + {lbl_b}" if lbl_a != lbl_b else lbl_a
 
     f_pop = load_font(56, "outfit_bold")
+    palette_idx = int(t_state.get("matrix_cursor", 0))
+    feed_cover_ov = build_feed_cover_overlay(sector, script.cover_headline or script.shot1_pop_caption, palette_idx=palette_idx)
     hero_chevalet = build_hero_chevalet_qr_sprite(market_cfg)
     wheel_disc, wheel_ov = build_real_wheel_disc_and_overlay(slices_clean, inner_diam=348, rim_w=24)
     wheel_iphone, (ph_wcx, ph_wcy), (ph_tcx, ph_ty) = build_wheel_iphone_shell(market_cfg)
@@ -2072,7 +2600,7 @@ def render_5shot_commercial_mp4(
         ffmpeg_bin, "-y",
         "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", "1080x1920", "-r", str(fps), "-i", "-",
         "-i", str(master_wav),
-        "-c:v", "libx264", "-preset", "veryfast", "-crf", "23", "-maxrate", "2300k", "-bufsize", "4600k", "-pix_fmt", "yuv420p",
+        "-c:v", "libx264", "-preset", "veryfast", "-g", "15", "-crf", "23", "-maxrate", "2300k", "-bufsize", "4600k", "-pix_fmt", "yuv420p",
         "-c:a", "aac", "-b:a", "128k",
         "-movflags", "+faststart", "-shortest",
         str(out_mp4),
@@ -2082,57 +2610,76 @@ def render_5shot_commercial_mp4(
     for f_idx in range(total_frames):
         t = f_idx / float(fps)
 
-        if t < t_s1_end:
-            # SHOT 1 (0.0s - 4.9s): STARTS IMMEDIATELY WITH THE SPINNING WHEEL IN THE REALISTIC 19.5:9 iPHONE!
-            u_shot = t / max(0.1, t_s1_end)
-            bg = sampler_merchant.get_frame(f_idx, u_shot, blur_sigma=13.0, darken=0.26).convert("RGBA")
+        if t < t_cover_end:
+            # PLAN 0 (0.00s - 1.15s): FULL-SCREEN SHARP PROFESSION COVER FOR FEED GRID (ZERO WHEEL!)
+            u_cov = t / t_cover_end
+            bg = sampler_merchant.get_frame(f_idx, u_cov * 0.35, blur_sigma=0.0, darken=0.08).convert("RGBA")
+            bg.alpha_composite(feed_cover_ov, (0, 0))
 
-            px, py = (1080 - wheel_iphone.width) // 2, 395
-            bg.alpha_composite(wheel_iphone, (px, py))
+        elif t < t_s1_end:
+            # PLAN 1 (1.15s - 5.2s): DYNAMIC 0.22s POP-IN OF REALISTIC 19.5:9 iPHONE + SPINNING GOLDEN WHEEL + CONFETTI!
+            dt_wheel = t - t_cover_end
+            pop_u = min(1.0, dt_wheel / 0.22)
+            blur_now = 12.5 * pop_u
+            dark_now = 0.08 + 0.18 * pop_u
+            u_shot = t / max(0.1, t_s1_end)
+            bg = sampler_merchant.get_frame(f_idx, u_shot, blur_sigma=blur_now, darken=dark_now).convert("RGBA")
 
             if t < t_s1_win:
-                u_spin = min(1.0, t / max(0.2, t_s1_win))
+                u_spin = min(1.0, dt_wheel / max(0.3, t_s1_win - t_cover_end))
                 ang = tot_rot_deg * (1.0 - pow(1.0 - u_spin, 3.1))
             else:
                 ang = tot_rot_deg
 
             r_disc = wheel_disc.rotate(-ang, resample=Image.Resampling.BILINEAR)
-            w_abs_x, w_abs_y = px + ph_wcx, py + ph_wcy
-            bg.alpha_composite(r_disc, (w_abs_x - wheel_disc.width // 2, w_abs_y - wheel_disc.height // 2))
-            bg.alpha_composite(wheel_ov, (w_abs_x - wheel_ov.width // 2, w_abs_y - wheel_ov.height // 2))
+
+            if pop_u < 0.999:
+                phone_comp = wheel_iphone.copy()
+                phone_comp.alpha_composite(r_disc, (ph_wcx - wheel_disc.width // 2, ph_wcy - wheel_disc.height // 2))
+                phone_comp.alpha_composite(wheel_ov, (ph_wcx - wheel_ov.width // 2, ph_wcy - wheel_ov.height // 2))
+                ease = 1.0 - pow(1.0 - pop_u, 3.0)
+                sc_f = 0.84 + 0.16 * ease
+                nw, nh = int(phone_comp.width * sc_f), int(phone_comp.height * sc_f)
+                scaled_ph = phone_comp.resize((nw, nh), Image.Resampling.BILINEAR)
+                px = (1080 - nw) // 2
+                py = int(425 + (1.0 - ease) * 140)
+                bg.alpha_composite(scaled_ph, (px, py))
+            else:
+                px, py = (1080 - wheel_iphone.width) // 2, 425
+                bg.alpha_composite(wheel_iphone, (px, py))
+                w_abs_x, w_abs_y = px + ph_wcx, py + ph_wcy
+                bg.alpha_composite(r_disc, (w_abs_x - wheel_disc.width // 2, w_abs_y - wheel_disc.height // 2))
+                bg.alpha_composite(wheel_ov, (w_abs_x - wheel_ov.width // 2, w_abs_y - wheel_ov.height // 2))
 
             if t < t_s1_win:
-                draw_tiktok_pop_caption(bg, script.shot1_pop_caption, y_center=235, font=f_pop)
+                draw_tiktok_pop_caption(bg, script.shot1_pop_caption, y_center=282, font=f_pop)
             else:
+                px_final, py_final = (1080 - wheel_iphone.width) // 2, 425
                 draw_confetti_and_phone_win_toast(
                     bg, t - t_s1_win, slices_clean[win_idx], market_cfg,
-                    toast_cx=px + ph_tcx, toast_y=py + ph_ty,
+                    toast_cx=px_final + ph_tcx, toast_y=py_final + ph_ty,
                 )
 
         elif t < t_s2_end:
-            # SHOT 2 (4.9s - 8.0s): Real Shopkeeper HD Video + SpinToKeep 3D Chevalet QR on counter
             u = (t - t_s1_end) / max(0.1, t_s2_end - t_s1_end)
-            bg = sampler_merchant.get_frame(f_idx + 20, u, blur_sigma=0.0, darken=0.10).convert("RGBA")
+            bg = sampler_merchant.get_frame(f_idx + 35, u, blur_sigma=0.0, darken=0.10).convert("RGBA")
             bg.alpha_composite(hero_chevalet, (525, 935))
-            draw_tiktok_pop_caption(bg, script.shot2_pop_caption, y_center=245, font=f_pop)
+            draw_tiktok_pop_caption(bg, script.shot2_pop_caption, y_center=282, font=f_pop)
 
         elif t < t_s3_end:
-            # SHOT 3 (8.0s - 10.8s): Customer B-Roll + Realistic 19.5:9 iPhone showing 5-Star Google Review!
             u = (t - t_s2_end) / max(0.1, t_s3_end - t_s2_end)
             bg = sampler_customer.get_frame(f_idx, u, blur_sigma=9.0, darken=0.24).convert("RGBA")
             stars_lit = min(5, max(1, int(1 + u * 5.3)))
             g_ph = google_iphones[stars_lit]
-            bg.alpha_composite(g_ph, ((1080 - g_ph.width) // 2, 395))
-            draw_tiktok_pop_caption(bg, script.shot3_pop_caption, y_center=235, font=f_pop)
+            bg.alpha_composite(g_ph, ((1080 - g_ph.width) // 2, 425))
+            draw_tiktok_pop_caption(bg, script.shot3_pop_caption, y_center=282, font=f_pop)
 
         elif t < t_s4_end:
-            # SHOT 4 (10.8s - 13.0s): Smiling Customer / Merchant Reaction HD Video
             u = (t - t_s3_end) / max(0.1, t_s4_end - t_s3_end)
             bg = sampler_customer.get_frame(f_idx + 50, u, blur_sigma=0.0, darken=0.14).convert("RGBA")
             draw_tiktok_pop_caption(bg, script.shot4_pop_caption, y_center=860, font=f_pop)
 
         else:
-            # SHOT 5 (13.0s - 15.4s): Hero Duo End-Card (3D Chevalet QR + Tilted 19.5:9 Dark iPhone `Spintokeep.com`)
             u = (t - t_s4_end) / max(0.1, total_dur - t_s4_end)
             bg = sampler_merchant.get_frame(f_idx, u, blur_sigma=16.0, darken=0.45).convert("RGBA")
             bg.alpha_composite(endcard_ov, (0, 0))
@@ -2145,12 +2692,12 @@ def render_5shot_commercial_mp4(
         raise RuntimeError(f"FFmpeg error: {err_b.decode('utf-8', errors='ignore')[-500:]}")
 
     size_mb = round(out_mp4.stat().st_size / (1024 * 1024), 2)
-    print(f"  [Spot v3.5 OK] {total_dur:.1f}s ({size_mb} Mo) | B-Roll : {broll_mode} | Voix : {voice_engine}")
+    print(f"  [Spot v4.0 OK] {total_dur:.1f}s ({size_mb} Mo) | B-Roll : {broll_mode} | Voix : {voice_engine}")
     return {"duration_sec": round(total_dur, 1), "size_mb": size_mb, "voice_engine": voice_engine, "broll_mode": broll_mode}
 
 
 # ==============================================================================
-# 6. BULLETPROOF BUFFER API CLIENT v3.5 (Chunked Tus 1.0.0 + Live 500 Auto-Recovery)
+# 6. BULLETPROOF BUFFER API CLIENT v4.0 (Chunked Tus 1.0.0 + Live 500 Auto-Recovery)
 # ==============================================================================
 def _read_http_error_detail(exc: Exception) -> str:
     if isinstance(exc, urllib.error.HTTPError):
@@ -2390,7 +2937,7 @@ def publish_video_via_buffer(
     pref_mode = os.environ.get("BUFFER_POST_MODE", "addToQueue").strip() or "addToQueue"
 
     linkedin_text = (
-        f"{script.shot1_pop_caption}\n\n"
+        f"{script.cover_headline}\n\n"
         f"• {script.shot2_pop_caption}\n"
         f"• {script.shot3_pop_caption}\n"
         f"• {script.shot4_pop_caption}\n\n"
@@ -2437,7 +2984,8 @@ def publish_video_via_buffer(
             attempt_specs = [
                 ("shareNow", {"mode": "shareNow", "with_thumb": True, "sched": "automatic"}),
                 ("shareNow_no_thumb", {"mode": "shareNow", "with_thumb": False, "sched": "automatic"}),
-                ("customScheduled_+2min", {"mode": "customScheduled", "dueAt": due_soon_iso, "with_thumb": False, "sched": "automatic"}),
+                ("customScheduled_+2min", {"mode": "customScheduled", "dueAt": due_soon_iso, "with_thumb": True, "sched": "automatic"}),
+                ("customScheduled_+2min_no_thumb", {"mode": "customScheduled", "dueAt": due_soon_iso, "with_thumb": False, "sched": "automatic"}),
                 ("addToQueue_fallback", {"mode": "addToQueue", "with_thumb": False, "sched": "automatic"}),
             ]
             if srv == "tiktok":
@@ -2447,7 +2995,8 @@ def publish_video_via_buffer(
             attempt_specs = [
                 ("addToQueue", {"mode": "addToQueue", "with_thumb": True, "sched": "automatic"}),
                 ("addToQueue_no_thumb", {"mode": "addToQueue", "with_thumb": False, "sched": "automatic"}),
-                ("customScheduled_+2min", {"mode": "customScheduled", "dueAt": due_soon_iso, "with_thumb": False, "sched": "automatic"}),
+                ("customScheduled_+2min", {"mode": "customScheduled", "dueAt": due_soon_iso, "with_thumb": True, "sched": "automatic"}),
+                ("customScheduled_+2min_no_thumb", {"mode": "customScheduled", "dueAt": due_soon_iso, "with_thumb": False, "sched": "automatic"}),
                 ("shareNow_fallback", {"mode": "shareNow", "with_thumb": False, "sched": "automatic"}),
                 ("draft_safety_net", {"mode": "addToQueue", "saveToDraft": True, "with_thumb": False, "sched": "automatic"}),
             ]
@@ -2458,7 +3007,7 @@ def publish_video_via_buffer(
         for label_try, spec in attempt_specs:
             video_obj: dict = {"id": ch_asset_id}
             if spec.get("with_thumb"):
-                video_obj["metadata"] = {"thumbnailOffset": 1000}
+                video_obj["metadata"] = {"thumbnailOffset": 500}
 
             inp: dict = {
                 "text": caption,
@@ -2577,7 +3126,7 @@ def evaluate_today_schedule(t_state: dict, today_obj: date, force_run: bool, dry
     return True, active_today, f"Phase 2 Croisière (Jour {days_active + 1} • 1 vidéo/j TikTok • {ch_note})"
 
 
-def pick_next_campaign_variation(repo_root: Path, market_code: str, market_cfg: dict, t_state: dict) -> dict:
+def pick_next_campaign_variation(repo_root: Path, market_code: str, market_cfg: dict, t_state: dict, dry_run: bool = False) -> dict:
     """
     Guarantees maximum variety across days with ZERO repetitive loops:
       1) Picks the least-recently-used profession across all 24+ `/metiers/` pages.
@@ -2586,7 +3135,8 @@ def pick_next_campaign_variation(repo_root: Path, market_code: str, market_cfg: 
       4) Alternates voice persona (Female UGC <-> Male Founder) and musical groove (3 pop progressions).
     """
     all_sectors = discover_all_sectors(repo_root, market_cfg)
-    history = [h for h in (t_state.get("history") or []) if not h.get("dry_run")]
+    raw_hist = list(t_state.get("history") or [])
+    history = raw_hist if dry_run else [h for h in raw_hist if not h.get("dry_run")]
 
     # 1. Least-recently-used sector (never repeats a profession until all others have been covered!)
     last_seen_sector: dict[str, int] = {}
@@ -2660,6 +3210,7 @@ def pick_next_campaign_variation(repo_root: Path, market_code: str, market_cfg: 
 
 
 def main():
+    print("=== [SpinToKeep Autonomous Video Agent v4.0 — Feed Metiers + Vector Stars + Natural French] ===")
     repo_root = Path.cwd()
     market_code = os.environ.get("TARGET_MARKET", "FR").strip().upper()
     market_cfg = dict(MARKET_CONFIG.get(market_code, MARKET_CONFIG["FR"]))
@@ -2671,15 +3222,15 @@ def main():
     today_str = today_obj.isoformat()
 
     if t_state.get("last_run_date") == today_str and not force_run and not dry_run:
-        print(f"[SpinToKeep Video Agent v3.5] Spot du {today_str} déjà généré — protection quotas.")
+        print(f"[SpinToKeep Video Agent v4.0] Spot du {today_str} déjà généré — protection quotas.")
         return
 
     should_run, active_services, schedule_note = evaluate_today_schedule(t_state, today_obj, force_run, dry_run)
     if not should_run:
-        print(f"[SpinToKeep Video Agent v3.5] {schedule_note} (0 quota Gemini/Pixabay/Buffer consommé).")
+        print(f"[SpinToKeep Video Agent v4.0] {schedule_note} (0 quota Gemini/Pixabay/Buffer consommé).")
         return
 
-    variation = pick_next_campaign_variation(repo_root, market_code, market_cfg, t_state)
+    variation = pick_next_campaign_variation(repo_root, market_code, market_cfg, t_state, dry_run=dry_run)
     sector = variation["sector"]
     angle = variation["angle"]
     hook_style = variation["hook_style"]
@@ -2696,21 +3247,36 @@ def main():
         avoid_block = f"\nINTERDICTION STRICTE de réutiliser la même première phrase ou tournure que ces vidéos récentes :\n{joined_op}\n"
 
     print(
-        f"[SpinToKeep v3.5] {schedule_note} | Métier={sector['label']} (1/{variation['pool_size']}) | "
+        f"[SpinToKeep v4.0] {schedule_note} | Métier={sector['label']} (1/{variation['pool_size']}) | "
         f"Axe={angle['id']} | Hook={hook_style['id']} | Voix={persona['id']} | Musique={mood['id']}"
     )
 
-    prompt = f"""Tu es directeur créatif TikTok B2B pour Spin To Keep (https://www.spintokeep.com), la roulette digitale par QR code en point de vente qui booste les avis Google 5 étoiles, les abonnés et la fidélisation client (essai gratuit 7 jours sans carte bancaire, puis 9,90 €/mois).
+    spoken_place = SPOKEN_PLACE_BY_SLUG.get(sector["slug"], f"dans votre {sector['label'].split('&')[0].strip().lower()}")
 
-Langue : {market_cfg['lang_name']}
-Métier ciblé aujourd'hui : {sector['label']} (exemple de lot : {sector['sample_win']})
-Axe marketing du jour : {angle['name']} — {angle['directive']}
-Style d'accroche imposé aujourd'hui : {hook_style['instruction']}{avoid_block}
-Règles strictes :
-1) `spoken_full_script` : 36 à 46 mots MAXIMUM, ultra-naturel et rythmé à l'oral, respectant l'ordre exact des images qui COMMENCENT PAR LA ROUE DÈS 0,0 SECONDE : (a) accroche immédiate selon le style imposé en nommant clairement l'univers de `{sector['label']}` et la roue sur téléphone, (b) le scan QR code au comptoir + l'avis Google 5 étoiles en 15 secondes, (c) les clients qui reviennent + essai gratuit 7 jours sur Spin To Keep.
-2) `wheel_slices` : 6 lots courts (<= 12 caractères, sans emoji) hyper-spécifiques au métier `{sector['label']}`, avec `winning_slice_index` sur le meilleur lot gagnant.
-3) `google_review_snippet` : un vrai avis Google 5 étoiles naturel (13 à 18 mots, sans emoji) qu'un client ravi laisserait spécifiquement chez `{sector['label']}` après avoir tourné la roue.
-4) `pixabay_queries_scene1`, `pixabay_queries_scene2` & `theme_keywords_en` : requêtes anglais 1 à 2 noms concrets MAXIMUM (aucun adjectif comme 'smiling' ou 'happy') décrivant visuellement le métier `{sector['label']}` pour trouver des vidéos Pixabay 100% dans le thème."""
+    prompt = f"""Tu es un entrepreneur français pragmatique qui crée des vidéos TikTok courtes, sincères et ultra-naturelles pour Spin To Keep (https://www.spintokeep.com), l'outil de roue cadeaux par QR code qui aide les commerçants de proximité à obtenir plus d'avis Google et à faire revenir leurs clients (7 jours d'essai gratuit sans carte bancaire).
+
+Langue obligatoire : {market_cfg['lang_name']}
+Métier du jour : {sector['label']} (lieu naturel à citer : « {spoken_place} », exemple de lot concret : {sector['sample_win']})
+Angle business du jour : {angle['name']} — {angle['directive']}
+Manière d'entrer dans le sujet : {hook_style['instruction']}{avoid_block}
+RÈGLES D'OR POUR UN PARLÉ 100 % HUMAIN ET NATUREL (ZÉRO STYLE PUB IA) :
+1) `spoken_full_script` (36 à 45 mots MAXIMUM, en 3 vraies phrases complètes et fluides avec Sujet + Verbe, en vouvoyant le commerçant avec « vous ») :
+   - Parlez comme dans une vraie discussion entre commerçants, avec des mots simples de tous les jours.
+   - Suivez naturellement le fil de la vidéo :
+     * Phrase 1 : partez d'une réalité toute simple vécue « {spoken_place} » (par exemple : vos clients repartent contents mais oublient presque toujours de laisser un avis Google, ou demander un avis en caisse est souvent délicat).
+     * Phrase 2 : expliquez simplement qu'avec ce QR code, le client tourne la roue sur son téléphone en quinze secondes, laisse son avis cinq étoiles et gagne un petit cadeau pour sa prochaine visite.
+     * Phrase 3 : concluez sobrement en invitant à essayer gratuitement pendant sept jours « sur le site Spin To Keep » (n'écrivez JAMAIS « point com » dans le texte parlé pour que la voix reste nette ; le site `spintokeep.com` est affiché en grand à l'écran).
+   - EXPRESSIONS STRICTEMENT BANNIES (sonnent fausses ou robotiques) : « les yeux écarquillés », « bouche bée », « magie », « tourbillon », « pluie d'avis », « zéro marge perdue », « fidélité garantie », « cadeau futur », « garder vos fidèles », « en salon », « propulsez », « explosez », ainsi que les phrases hachées sans verbe (« Un scan QR, son avis déposé... »).
+   - Écrivez les nombres en toutes lettres (« cinq étoiles », « quinze secondes », « sept jours », « moins dix pour cent »).
+   - Exemples du ton exact attendu (ne pas copier mot à mot, créer une variante naturelle pour « {spoken_place} » et l'angle du jour) :
+     * Exemple A : « Quand un client sort ravi de votre salon de coiffure, il pense rarement à laisser un avis sur Google. Avec ce QR code au comptoir, il tourne la roue en quinze secondes, met cinq étoiles et gagne un soin pour sa prochaine coupe. Vous pouvez essayer gratuitement sept jours sur le site Spin To Keep. »
+     * Exemple B : « Dans votre restaurant, réclamer un avis Google au moment de l'addition, ce n'est jamais très naturel. En posant simplement ce QR code sur la table, vos clients jouent sur leur téléphone, laissent leur avis et gagnent le café pour leur prochain repas. Testez-le gratuitement sept jours sur le site Spin To Keep. »
+2) `cover_headline` (titre de la miniature du feed, 4 à 7 mots) et `shot1_pop_caption` à `shot4_pop_caption` (3 à 5 mots) :
+   - Français naturel de tous les jours en MAJUSCULES AVEC ACCENTS (É, È, À), SANS aucun symbole `★` ni emoji (écrire « 5 ÉTOILES » en lettres si besoin).
+   - Exemples naturels : « PLUS D'AVIS GOOGLE AU SALON », « ILS JOUENT EN 15 SECONDES », « UN SIMPLE SCAN AU COMPTOIR », « AVIS GOOGLE 5 ÉTOILES DIRECT », « ILS REVIENNENT POUR LEUR CADEAU ».
+3) `wheel_slices` : exactement 6 lots courts réalistes (<= 12 caractères, AVEC accents français, sans emoji ni ★, ex: « CAFÉ OFFERT », « SOIN AU BAC », « -10% REMISE », « REJOUEZ ») adaptés à « {spoken_place} », et `winning_slice_index` sur le meilleur lot gagnant.
+4) `google_review_snippet` : vrai avis client simple et crédible (13 à 18 mots, sans emoji ni ★) pour « {spoken_place} ».
+5) `pixabay_queries_scene1`, `pixabay_queries_scene2` & `theme_keywords_en` : requêtes anglaises de 1 à 2 noms concrets sans adjectif montrant visuellement ce métier sur Pixabay."""
 
     script = call_gemini_once(prompt, CommercialSpotScript)
 
@@ -2728,7 +3294,7 @@ Règles strictes :
             t_state.setdefault("posted_custom_videos", []).append(custom_key)
     else:
         vid_meta = render_5shot_commercial_mp4(
-            repo_root, script, sector, market_cfg, t_state, OUTPUT_MP4_PATH, mood_cfg=mood
+            repo_root, script, sector, market_cfg, t_state, OUTPUT_MP4_PATH, mood_cfg=mood, market_code=market_code
         )
 
     buffer_key = (os.environ.get("BUFFER_API_KEY") or "").strip() or DEFAULT_BUFFER_API_KEY
@@ -2768,7 +3334,7 @@ Règles strictes :
         ch_lines = "\n".join(f"  - `{r['service'].upper()}` ({r.get('channel')}) [{r.get('mode', r.get('status'))}] : `{r.get('post_id', r.get('error'))}`" for r in pub_res)
         with open(summary_path, "a", encoding="utf-8") as fp:
             fp.write(
-                f"## 🎬 Spot Vidéo Thématique v3.5 — SpinToKeep\n\n"
+                f"## 🎬 Spot Vidéo Thématique v4.0 — SpinToKeep\n\n"
                 f"- **Cadence** : `{schedule_note}`\n"
                 f"- **Métier ciblé** : `{sector['label']}` (`1 / {variation['pool_size']}` métiers dans la rotation)\n"
                 f"- **Axe & Accroche** : `{angle['id']}` • `{hook_style['id']}`\n"
