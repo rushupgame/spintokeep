@@ -41,6 +41,16 @@ jobs:
       - name: Récupérer le dépôt SpinToKeep
         uses: actions/checkout@v4
 
+      - name: Auto-nettoyage si Windows a renommé le script en agent_tiktok (1).py
+        run: |
+          for f in agent_tiktok\ \(*\).py agent_tiktok_*.py agent_tiktok-*.py; do
+            if [ -f "$f" ]; then
+              echo "Fichier renommé détecté ($f) -> remplacement automatique de agent_tiktok.py"
+              mv -f "$f" agent_tiktok.py
+            fi
+          done
+          head -n 5 agent_tiktok.py
+
       - name: Vérifier FFmpeg
         run: command -v ffmpeg || (sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg)
 
@@ -52,7 +62,7 @@ jobs:
       - name: Installer Gemini SDK, OpenCV Vidéo, Pillow, NumPy & Voix Neuronales HD
         run: pip install --upgrade --prefer-binary --quiet google-genai pydantic pillow numpy opencv-python-headless edge-tts piper-tts
 
-      - name: Assembler le Spot Vidéo Thématique v3.6 & envoyer sur Buffer
+      - name: Assembler le Spot Vidéo Thématique v4.0 & envoyer sur Buffer
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           PIXABAY_API_KEY: ${{ secrets.PIXABAY_API_KEY }}
@@ -78,15 +88,13 @@ jobs:
           retention-days: 7
           if-no-files-found: ignore
 
-      - name: Enregistrer le curseur texte tiktok_state.json
+      - name: Enregistrer le curseur texte tiktok_state.json (& nettoyage doublons éventuels)
         run: |
           git config user.name "SpinToKeep TikTok Bot"
           git config user.email "contact@spintokeep.com"
-          if [ -f tiktok_state.json ]; then
-            git add tiktok_state.json
-            if ! git diff --staged --quiet; then
-              git commit -m "chore(tiktok): journalisation curseur spot video v3.6"
-              git pull --rebase -X theirs origin main
-              git push origin main
-            fi
+          git add -A agent_tiktok*.py tiktok_state.json 2>/dev/null || true
+          if ! git diff --staged --quiet; then
+            git commit -m "chore(tiktok): journalisation curseur spot video v4.0"
+            git pull --rebase -X theirs origin main
+            git push origin main
           fi
