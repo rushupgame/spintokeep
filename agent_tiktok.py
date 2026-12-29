@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 """
-SpinToKeep Autonomous Commercial Video Agent (v4.0 — 4-Style 3:4 Grid Covers + Vector Stars + Natural Spoken French)
+SpinToKeep Autonomous Commercial Video Agent (v4.1 — 2 Videos/Day Day-Specific Peak Hours + 30 Sectors + Vector UI)
 Target repo: rushupgame/spintokeep (https://www.spintokeep.com)
 
 Reproduces the 15-second multi-cut live-action commercial format at 0€:
@@ -39,7 +39,8 @@ import urllib.request
 import urllib.parse
 import urllib.error
 from pathlib import Path
-from datetime import date, datetime, timezone, timedelta
+from datetime import date, datetime, time as dtime, timezone, timedelta
+from zoneinfo import ZoneInfo
 import cv2
 import numpy as np
 from pydantic import BaseModel, Field
@@ -340,6 +341,48 @@ PRIORITY_TIKTOK_SECTORS = [
         "scene2_queries": ["living room", "architect", "interior design", "office meeting"],
         "theme_tags": ["house", "home", "apartment", "keys", "interior", "office", "handshake", "modern", "living", "estate"],
     },
+    {
+        "slug": "dentiste-cabinet", "label": "Cabinets Dentaires & Esthétique",
+        "pixabay_cat": "health", "allow_animals": False, "sample_win": "KIT SOURIRE",
+        "scene1_queries": ["dentist", "dental clinic", "smile teeth", "medical clinic"],
+        "scene2_queries": ["happy patient", "receptionist", "toothbrush", "healthcare"],
+        "theme_tags": ["dentist", "dental", "smile", "teeth", "clinic", "doctor", "patient", "health", "care"],
+    },
+    {
+        "slug": "pressing-laverie", "label": "Pressings, Retouches & Laveries",
+        "pixabay_cat": "fashion", "allow_animals": False, "sample_win": "-15% PRESSING",
+        "scene1_queries": ["laundry", "ironing clothes", "dry cleaning", "tailor"],
+        "scene2_queries": ["clean shirts", "folded laundry", "sewing machine", "clothes"],
+        "theme_tags": ["laundry", "ironing", "shirts", "clean", "clothes", "tailor", "fabric", "washing", "shop"],
+    },
+    {
+        "slug": "librairie-cadeaux", "label": "Librairies & Boutiques Cadeaux",
+        "pixabay_cat": "education", "allow_animals": False, "sample_win": "MARQUE-PAGE",
+        "scene1_queries": ["bookstore", "bookshelf", "gift shop", "reading book"],
+        "scene2_queries": ["wrapping gift", "notebook", "stationery", "library"],
+        "theme_tags": ["book", "bookstore", "reading", "shelf", "gift", "paper", "shop", "library", "notebook"],
+    },
+    {
+        "slug": "auto-ecole", "label": "Auto-Écoles & Centres Permis",
+        "pixabay_cat": "transportation", "allow_animals": False, "sample_win": "1H CONDUITE",
+        "scene1_queries": ["driving car", "steering wheel", "car interior", "driving lesson"],
+        "scene2_queries": ["car keys", "young driver", "city driving", "automobile"],
+        "theme_tags": ["driving", "car", "steering", "wheel", "driver", "road", "keys", "auto", "vehicle"],
+    },
+    {
+        "slug": "magasin-velo", "label": "Magasins de Vélos & Mobilité",
+        "pixabay_cat": "sports", "allow_animals": False, "sample_win": "RÉVISION VÉLO",
+        "scene1_queries": ["bicycle shop", "bike repair", "cycling", "bicycle"],
+        "scene2_queries": ["electric bike", "bicycle wheel", "helmet bike", "cyclist"],
+        "theme_tags": ["bicycle", "bike", "cycling", "wheel", "repair", "cyclist", "helmet", "sport", "pedal"],
+    },
+    {
+        "slug": "creperie-glacier", "label": "Crêperies, Glaciers & Gaufres",
+        "pixabay_cat": "food", "allow_animals": False, "sample_win": "CRÊPE OFFERTE",
+        "scene1_queries": ["pancakes", "waffles", "ice cream", "crepe"],
+        "scene2_queries": ["gelato", "chocolate sauce", "dessert plate", "cafe"],
+        "theme_tags": ["pancake", "waffle", "crepe", "ice cream", "gelato", "sweet", "dessert", "syrup", "food"],
+    },
 ]
 
 # 9 Distinct Marketing Discourse Axes (prevents repetitive messaging across months!)
@@ -440,6 +483,12 @@ SPOKEN_PLACE_BY_SLUG = {
     "hotel": "dans votre hôtel",
     "animalerie": "dans votre salon de toilettage",
     "agence-immobiliere": "dans votre agence",
+    "dentiste-cabinet": "dans votre cabinet",
+    "pressing-laverie": "dans votre pressing",
+    "librairie-cadeaux": "dans votre librairie",
+    "auto-ecole": "dans votre auto-école",
+    "magasin-velo": "dans votre magasin de vélos",
+    "creperie-glacier": "dans votre crêperie",
 }
 
 COVER_BADGE_BY_SLUG = {
@@ -467,6 +516,53 @@ COVER_BADGE_BY_SLUG = {
     "hotel": "HÔTEL & CHAMBRE D'HÔTES",
     "animalerie": "TOILETTEUR & ANIMALERIE",
     "agence-immobiliere": "AGENCE IMMOBILIÈRE",
+    "dentiste-cabinet": "CABINET & ESTHÉTIQUE",
+    "pressing-laverie": "PRESSING & RETOUCHE",
+    "librairie-cadeaux": "LIBRAIRIE & CADEAUX",
+    "auto-ecole": "AUTO-ÉCOLE",
+    "magasin-velo": "CYCLES & MOBILITÉ",
+    "creperie-glacier": "CRÊPERIE & GLACIER",
+}
+
+MARKET_TIMEZONES = {
+    "FR": "Europe/Paris",
+    "ES": "Europe/Madrid",
+    "PT": "America/Sao_Paulo",
+    "EN": "Europe/London",
+}
+
+# Day-of-week 2x/Day Optimal TikTok Posting Schedule (Local Market Time — auto-adjusts for CET/CEST!):
+# Calibrated on Buffer 2026 (7M posts), Sprout Social 2026 Retail/Hospitality & Swello France 2026 + merchant off-rush windows.
+# Format: weekday (0=Monday .. 6=Sunday) -> {"SLOT_1": ("HH:MM", label), "SLOT_2": ("HH:MM", label)}
+OPTIMAL_WEEKLY_SCHEDULE_LOCAL = {
+    0: {  # Lundi
+        "SLOT_1": ("11:15", "Lundi avant-midi (repos commerçants & pré-pic 13h)"),
+        "SLOT_2": ("19:15", "Lundi soir (décompression après fermeture)"),
+    },
+    1: {  # Mardi
+        "SLOT_1": ("08:30", "Mardi matin (brief avant ouverture boutique)"),
+        "SLOT_2": ("18:45", "Mardi soir (sortie de caisse & pic soirée)"),
+    },
+    2: {  # Mercredi
+        "SLOT_1": ("14:30", "Mercredi après-service (creux commerçants)"),
+        "SLOT_2": ("21:00", "Mercredi soir (pic majeur 21h-22h)"),
+    },
+    3: {  # Jeudi
+        "SLOT_1": ("12:15", "Jeudi midi (pré-pic 13h)"),
+        "SLOT_2": ("19:30", "Jeudi soir (remontée pré-week-end)"),
+    },
+    4: {  # Vendredi
+        "SLOT_1": ("11:45", "Vendredi avant-rush de midi"),
+        "SLOT_2": ("18:00", "Vendredi 18h (pic n°1 de fin de semaine)"),
+    },
+    5: {  # Samedi
+        "SLOT_1": ("10:30", "Samedi matin (avant l'affluence boutique)"),
+        "SLOT_2": ("17:00", "Samedi 17h (pic n°1 du week-end)"),
+    },
+    6: {  # Dimanche
+        "SLOT_1": ("09:15", "Dimanche matin au calme (meilleur créneau hebdo)"),
+        "SLOT_2": ("18:30", "Dimanche soir (préparation de la semaine)"),
+    },
 }
 
 # 6 Rotating High-Contrast Badge Palettes (bg_rgb, text_rgb, border_rgb) so adjacent feed tiles pop visually!
@@ -2525,7 +2621,7 @@ def render_5shot_commercial_mp4(
     voice_dur, voice_engine = synthesize_commercial_voice(script.spoken_full_script, market_cfg, voice_wav, ffmpeg_bin, market_code=market_code)
     total_dur = max(14.6, min(17.8, voice_dur + 0.70))
 
-    # PROFESSION-COVER + RAPID WHEEL POP-IN TIMELINE (v4.0):
+    # PROFESSION-COVER + RAPID WHEEL POP-IN TIMELINE (v4.1):
     # - Plan 0 (0.00s -> 1.15s): Full-Screen Sharp Profession Cover (captured by Frame 0, 500ms & 1000ms thumbnails -> ZERO wheel on feed grid!)
     # - Plan 1 (1.15s -> 34% ~ 5.2s): Snappy 0.22s spring pop-in of the 19.5:9 iPhone + Spinning Golden Wheel -> Confetti Win @ ~3.75s!
     # - Plan 2 (34%   -> 53% ~ 8.1s): Real Shopkeeper HD Video + SpinToKeep 3D Chevalet QR on counter
@@ -2692,12 +2788,12 @@ def render_5shot_commercial_mp4(
         raise RuntimeError(f"FFmpeg error: {err_b.decode('utf-8', errors='ignore')[-500:]}")
 
     size_mb = round(out_mp4.stat().st_size / (1024 * 1024), 2)
-    print(f"  [Spot v4.0 OK] {total_dur:.1f}s ({size_mb} Mo) | B-Roll : {broll_mode} | Voix : {voice_engine}")
+    print(f"  [Spot v4.1 OK] {total_dur:.1f}s ({size_mb} Mo) | B-Roll : {broll_mode} | Voix : {voice_engine}")
     return {"duration_sec": round(total_dur, 1), "size_mb": size_mb, "voice_engine": voice_engine, "broll_mode": broll_mode}
 
 
 # ==============================================================================
-# 6. BULLETPROOF BUFFER API CLIENT v4.0 (Chunked Tus 1.0.0 + Live 500 Auto-Recovery)
+# 6. BULLETPROOF BUFFER API CLIENT v4.1 (Chunked Tus 1.0.0 + Live 500 Auto-Recovery)
 # ==============================================================================
 def _read_http_error_detail(exc: Exception) -> str:
     if isinstance(exc, urllib.error.HTTPError):
@@ -2914,6 +3010,7 @@ def publish_video_via_buffer(
     script: CommercialSpotScript,
     dry_run: bool,
     active_services: set[str] | None = None,
+    target_due_at_iso: str | None = None,
 ) -> list[dict]:
     org_data = buffer_graphql(api_key, "query GetOrgs { account { organizations { id name } } }")
     orgs = ((org_data.get("account") or {}).get("organizations")) or []
@@ -2934,7 +3031,7 @@ def publish_video_via_buffer(
     if not targets:
         raise RuntimeError(f"Aucun canal actif ({allowed}) trouvé dans Buffer.")
 
-    pref_mode = os.environ.get("BUFFER_POST_MODE", "addToQueue").strip() or "addToQueue"
+    pref_mode = os.environ.get("BUFFER_POST_MODE", "customScheduled").strip() or "customScheduled"
 
     linkedin_text = (
         f"{script.cover_headline}\n\n"
@@ -2972,31 +3069,42 @@ def publish_video_via_buffer(
             ch_asset_id = shared_asset_id
             shared_asset_used = True
 
-        desired_mode = "shareNow" if (ch.get("isQueuePaused") and not dry_run) else pref_mode
-        due_soon_iso = (datetime.now(timezone.utc) + timedelta(minutes=2)).strftime("%Y-%m-%dT%H:%M:%S.000Z")
+        due_soon_iso = (datetime.now(timezone.utc) + timedelta(minutes=3)).strftime("%Y-%m-%dT%H:%M:%S.000Z")
 
         if dry_run:
             attempt_specs = [
                 ("draft_with_thumb", {"mode": "addToQueue", "saveToDraft": True, "with_thumb": True, "sched": "automatic"}),
                 ("draft_bare_video", {"mode": "addToQueue", "saveToDraft": True, "with_thumb": False, "sched": "automatic"}),
             ]
-        elif desired_mode == "shareNow":
+        elif pref_mode == "shareNow" or (not target_due_at_iso and ch.get("isQueuePaused")):
             attempt_specs = [
                 ("shareNow", {"mode": "shareNow", "with_thumb": True, "sched": "automatic"}),
                 ("shareNow_no_thumb", {"mode": "shareNow", "with_thumb": False, "sched": "automatic"}),
-                ("customScheduled_+2min", {"mode": "customScheduled", "dueAt": due_soon_iso, "with_thumb": True, "sched": "automatic"}),
-                ("customScheduled_+2min_no_thumb", {"mode": "customScheduled", "dueAt": due_soon_iso, "with_thumb": False, "sched": "automatic"}),
+                ("customScheduled_+3min", {"mode": "customScheduled", "dueAt": due_soon_iso, "with_thumb": True, "sched": "automatic"}),
+                ("customScheduled_+3min_no_thumb", {"mode": "customScheduled", "dueAt": due_soon_iso, "with_thumb": False, "sched": "automatic"}),
                 ("addToQueue_fallback", {"mode": "addToQueue", "with_thumb": False, "sched": "automatic"}),
             ]
             if srv == "tiktok":
                 attempt_specs.append(("tiktok_notification_fallback", {"mode": "addToQueue", "with_thumb": False, "sched": "notification"}))
             attempt_specs.append(("draft_safety_net", {"mode": "addToQueue", "saveToDraft": True, "with_thumb": False, "sched": "automatic"}))
+        elif target_due_at_iso:
+            # Exact Day-of-Week Peak Hour via Buffer `customScheduled` (`dueAt` works even when a channel's default queue is paused!)
+            attempt_specs = [
+                (f"scheduled_{target_due_at_iso}", {"mode": "customScheduled", "dueAt": target_due_at_iso, "with_thumb": True, "sched": "automatic"}),
+                (f"scheduled_no_thumb_{target_due_at_iso}", {"mode": "customScheduled", "dueAt": target_due_at_iso, "with_thumb": False, "sched": "automatic"}),
+            ]
+            if srv == "tiktok":
+                attempt_specs.append((f"tiktok_scheduled_notif_{target_due_at_iso}", {"mode": "customScheduled", "dueAt": target_due_at_iso, "with_thumb": False, "sched": "notification"}))
+            attempt_specs.extend([
+                ("addToQueue_fallback", {"mode": "addToQueue", "with_thumb": True, "sched": "automatic"}),
+                ("shareNow_fallback", {"mode": "shareNow", "with_thumb": False, "sched": "automatic"}),
+                ("draft_safety_net", {"mode": "addToQueue", "saveToDraft": True, "with_thumb": False, "sched": "automatic"}),
+            ])
         else:
             attempt_specs = [
                 ("addToQueue", {"mode": "addToQueue", "with_thumb": True, "sched": "automatic"}),
                 ("addToQueue_no_thumb", {"mode": "addToQueue", "with_thumb": False, "sched": "automatic"}),
-                ("customScheduled_+2min", {"mode": "customScheduled", "dueAt": due_soon_iso, "with_thumb": True, "sched": "automatic"}),
-                ("customScheduled_+2min_no_thumb", {"mode": "customScheduled", "dueAt": due_soon_iso, "with_thumb": False, "sched": "automatic"}),
+                ("customScheduled_+3min", {"mode": "customScheduled", "dueAt": due_soon_iso, "with_thumb": True, "sched": "automatic"}),
                 ("shareNow_fallback", {"mode": "shareNow", "with_thumb": False, "sched": "automatic"}),
                 ("draft_safety_net", {"mode": "addToQueue", "saveToDraft": True, "with_thumb": False, "sched": "automatic"}),
             ]
@@ -3027,7 +3135,14 @@ def publish_video_via_buffer(
                 if "post" in node and node["post"].get("id"):
                     pid = node["post"]["id"]
                     print(f"  [Buffer -> {srv.upper()}] Succès via `{label_try}` : post_id={pid}")
-                    results.append({"service": srv, "channel": ch_name, "mode": label_try, "post_id": pid, "status": "ok"})
+                    results.append({
+                        "service": srv,
+                        "channel": ch_name,
+                        "mode": label_try,
+                        "due_at": spec.get("dueAt") or "immediate/queue",
+                        "post_id": pid,
+                        "status": "ok",
+                    })
                     posted_ok = True
                     break
                 last_err_msg = str(node.get("message") or f"Réponse: {node}")
@@ -3044,11 +3159,11 @@ def publish_video_via_buffer(
 
 
 # ==============================================================================
-# 7. AUTO-EVOLUTIVE CADENCE & MULTI-DIMENSIONAL ANTI-REPETITION ENGINE (v3.4)
+# 7. PRECISION 2-VIDEOS/DAY SCHEDULER & ANTI-REPETITION ENGINE (v4.1)
 # ==============================================================================
 def discover_all_sectors(repo_root: Path, market_cfg: dict) -> list[dict]:
     """
-    Combines the 24 curated B2B sectors with any additional `/metiers/<slug>/` pages
+    Combines the 30 curated B2B sectors with any additional `/metiers/<slug>/` pages
     automatically generated by `agent_seo.py` so the video catalog grows as your SEO grows!
     """
     pool = list(PRIORITY_TIKTOK_SECTORS)
@@ -3067,7 +3182,7 @@ def discover_all_sectors(repo_root: Path, market_cfg: dict) -> list[dict]:
                 "pixabay_cat": "animals" if is_pet else "",
                 "allow_animals": is_pet,
                 "sample_win": "-15% OFFERT",
-                "scene1_queries": [],  # Gemini dynamically fills concise English Pixabay queries!
+                "scene1_queries": [],
                 "scene2_queries": [],
                 "theme_tags": [],
             })
@@ -3075,70 +3190,156 @@ def discover_all_sectors(repo_root: Path, market_cfg: dict) -> list[dict]:
     return pool
 
 
-def evaluate_today_schedule(t_state: dict, today_obj: date, force_run: bool, dry_run: bool) -> tuple[bool, set[str], str]:
+def resolve_today_slot_and_due_time(
+    t_state: dict,
+    market_code: str,
+    force_run: bool,
+    dry_run: bool,
+    now_utc: datetime | None = None,
+) -> dict:
     """
-    Determines whether to publish today and on which channels based on `CADENCE_MODE`:
-      - 'auto' (default):
-          * Phase 1 (Days 1..21 — Account Warm-Up): 4 videos/week (Mon, Wed, Fri, Sun) on TikTok + LinkedIn.
-          * Phase 2 (Day 22+ — Cruise Mode): 1 video EVERY DAY (7/7) on TikTok/Reels/Shorts,
-            and 4 B2B weekdays/week (Mon, Tue, Thu, Fri) on LinkedIn to maximize B2B reach without saturation.
-      - '4_per_week': Mon, Wed, Fri, Sun on all configured channels.
-      - 'daily': 7/7 days on all configured channels.
+    Resolves which of today's 2 precision slots (`SLOT_1` or `SLOT_2`) to produce, the exact UTC `dueAt`
+    timestamp matching that weekday's optimal local hour (`Europe/Paris`), and which channels to target:
+      - TikTok (and Reels/Shorts if connected): 2 videos EVERY DAY (14/week) at day-specific peak hours!
+      - LinkedIn B2B: 1 video per B2B weekday (`Monday..Friday` on `SLOT_1`) by default so evening/weekend
+        posts never dilute LinkedIn B2B reach (override anytime with `LINKEDIN_ALL_SLOTS=true`).
     """
+    tz_name = MARKET_TIMEZONES.get(market_code, "Europe/Paris")
+    local_tz = ZoneInfo(tz_name)
+    now_u = now_utc or datetime.now(timezone.utc)
+    now_local = now_u.astimezone(local_tz)
+    today_local = now_local.date()
+    today_str = today_local.isoformat()
+    weekday = today_local.weekday()  # 0=Monday .. 6=Sunday
+
     configured = {
         s.strip().lower()
         for s in os.environ.get("BUFFER_SERVICES", "tiktok,linkedin,instagram,youtube").split(",")
         if s.strip()
     }
-    if force_run or dry_run:
-        return True, configured, "Exécution manuelle / Test Brouillon"
+    pref_mode = os.environ.get("BUFFER_POST_MODE", "customScheduled").strip() or "customScheduled"
+    cadence_mode = os.environ.get("CADENCE_MODE", "2_per_day").strip().lower() or "2_per_day"
+    linkedin_all_slots = os.environ.get("LINKEDIN_ALL_SLOTS", "false").strip().lower() == "true"
 
-    mode = os.environ.get("CADENCE_MODE", "auto").strip().lower() or "auto"
-    first_str = t_state.get("first_live_date")
-    if not first_str:
-        days_active = 0
+    day_slots = OPTIMAL_WEEKLY_SCHEDULE_LOCAL.get(weekday, OPTIMAL_WEEKLY_SCHEDULE_LOCAL[0])
+    h1, m1 = map(int, day_slots["SLOT_1"][0].split(":"))
+    h2, m2 = map(int, day_slots["SLOT_2"][0].split(":"))
+    dt_slot1_local = datetime.combine(today_local, dtime(h1, m1), tzinfo=local_tz)
+    dt_slot2_local = datetime.combine(today_local, dtime(h2, m2), tzinfo=local_tz)
+
+    daily_tracker = t_state.get("daily_slots_done") or {}
+    done_today: list[str] = list(daily_tracker.get("slots") or []) if daily_tracker.get("date") == today_str else []
+
+    # Legacy 1/day mode support if explicitly requested via env
+    if cadence_mode == "1_per_day" and len(done_today) >= 1 and not force_run and not dry_run:
+        return {
+            "should_run": False,
+            "slot_id": "DONE",
+            "active_services": set(),
+            "due_at_iso": None,
+            "schedule_note": f"Spot unique du {today_str} déjà programmé (CADENCE_MODE=1_per_day).",
+            "today_str": today_str,
+        }
+
+    # Standard 2_per_day quota guard on automated cron runs
+    if len(done_today) >= 2 and not force_run and not dry_run:
+        return {
+            "should_run": False,
+            "slot_id": "DONE",
+            "active_services": set(),
+            "due_at_iso": None,
+            "schedule_note": f"Les 2 spots du {today_str} ({', '.join(done_today)}) sont déjà programmés — protection quotas.",
+            "today_str": today_str,
+        }
+
+    # Decide whether this run fills SLOT_1, SLOT_2, or an extra manual test
+    if "SLOT_1" not in done_today:
+        # If it's an automated afternoon cron (>= 13:15 local) and SLOT_1 was missed earlier today,
+        # target SLOT_2 cleanly so the evening peak goes out on time!
+        if not force_run and not dry_run and now_local >= (dt_slot1_local + timedelta(minutes=45)) and now_local.hour >= 13:
+            chosen_slot = "SLOT_2"
+            target_local_dt = dt_slot2_local
+            slot_desc = day_slots["SLOT_2"][1]
+        else:
+            chosen_slot = "SLOT_1"
+            target_local_dt = dt_slot1_local
+            slot_desc = day_slots["SLOT_1"][1]
+    elif "SLOT_2" not in done_today:
+        chosen_slot = "SLOT_2"
+        target_local_dt = dt_slot2_local
+        slot_desc = day_slots["SLOT_2"][1]
     else:
-        try:
-            days_active = max(0, (today_obj - date.fromisoformat(first_str)).days)
-        except Exception:
-            days_active = 0
+        chosen_slot = f"EXTRA_{len(done_today) + 1}"
+        target_local_dt = now_local + timedelta(minutes=3)
+        slot_desc = "Spot supplémentaire forcé manuellement"
 
-    weekday = today_obj.weekday()  # 0=Mon, 1=Tue, 2=Wed, 3=Thu, 4=Fri, 5=Sat, 6=Sun
+    if chosen_slot in done_today and not force_run and not dry_run:
+        return {
+            "should_run": False,
+            "slot_id": chosen_slot,
+            "active_services": set(),
+            "due_at_iso": None,
+            "schedule_note": f"Créneau {chosen_slot} du {today_str} déjà programmé.",
+            "today_str": today_str,
+        }
 
-    if mode == "daily":
-        return True, configured, "Mode Quotidien forcé (7j/7)"
+    # Compute exact Buffer `dueAt` UTC ISO-8601 string (or None = immediate `shareNow` if `publish_now=true` or target hour already passed!)
+    if dry_run:
+        due_at_iso = None
+        timing_lbl = "Brouillon Buffer (dry_run)"
+    elif pref_mode == "shareNow":
+        due_at_iso = None
+        timing_lbl = "Publication directe immédiate (shareNow)"
+    elif target_local_dt > (now_local + timedelta(minutes=4)):
+        due_at_utc = target_local_dt.astimezone(timezone.utc)
+        due_at_iso = due_at_utc.strftime("%Y-%m-%dT%H:%M:00.000Z")
+        timing_lbl = f"Programmé à l'heure optimale {target_local_dt.strftime('%Hh%M')} ({tz_name})"
+    else:
+        # Target slot hour already passed (e.g. manual catch-up run mid-morning): publish right away!
+        due_at_iso = None
+        timing_lbl = f"Rattrapage immédiat du créneau {target_local_dt.strftime('%Hh%M')} ({tz_name})"
 
-    if mode == "4_per_week" or (mode == "auto" and days_active < 21):
-        phase_lbl = f"Phase 1 Chauffe (Jour {days_active + 1}/21 • 4 vidéos/sem)"
-        if weekday in (0, 2, 4, 6):  # Mon, Wed, Fri, Sun
-            return True, configured, phase_lbl
-        return False, set(), f"{phase_lbl} — Jour de repos algorithmique (prochain spot demain)"
+    # Channel selection: TikTok gets 2/day 7/7; LinkedIn gets 1/weekday (SLOT_1 Mon..Fri) unless overridden or manual shareNow
+    active_services = set(configured)
+    if "linkedin" in active_services and not linkedin_all_slots and pref_mode != "shareNow" and not dry_run:
+        if weekday >= 5 or chosen_slot != "SLOT_1":
+            active_services.discard("linkedin")
 
-    # Phase 2 (`mode == 'auto'` and `days_active >= 21`): TikTok 7/7, LinkedIn 4 B2B weekdays/week (Mon, Tue, Thu, Fri)
-    active_today = set(configured)
-    if weekday not in (0, 1, 3, 4) and "linkedin" in active_today:
-        active_today.discard("linkedin")
-    # If only LinkedIn was configured and today is Wed/Sat/Sun, skip cleanly
-    if not active_today:
-        return False, set(), "Phase 2 Croisière — Pause LinkedIn hors créneau B2B"
+    if not active_services:
+        return {
+            "should_run": False,
+            "slot_id": chosen_slot,
+            "active_services": set(),
+            "due_at_iso": None,
+            "schedule_note": f"Aucun canal ciblé sur {chosen_slot}.",
+            "today_str": today_str,
+        }
 
-    ch_note = "TikTok + LinkedIn B2B" if "linkedin" in active_today else "TikTok (pause B2B LinkedIn)"
-    return True, active_today, f"Phase 2 Croisière (Jour {days_active + 1} • 1 vidéo/j TikTok • {ch_note})"
+    ch_summary = "+".join(sorted(s.upper() for s in active_services))
+    schedule_note = f"{chosen_slot} • {slot_desc} • {timing_lbl} [{ch_summary}]"
+    return {
+        "should_run": True,
+        "slot_id": chosen_slot,
+        "active_services": active_services,
+        "due_at_iso": due_at_iso,
+        "local_target_hm": target_local_dt.strftime("%Hh%M"),
+        "schedule_note": schedule_note,
+        "today_str": today_str,
+    }
 
 
 def pick_next_campaign_variation(repo_root: Path, market_code: str, market_cfg: dict, t_state: dict, dry_run: bool = False) -> dict:
     """
-    Guarantees maximum variety across days with ZERO repetitive loops:
-      1) Picks the least-recently-used profession across all 24+ `/metiers/` pages.
-      2) Pairs it with a marketing discourse axis (among 9) not used in the last 3 videos AND unused on this sector.
-      3) Selects a spoken hook formula (among 5) not used in the last 3 videos.
-      4) Alternates voice persona (Female UGC <-> Male Founder) and musical groove (3 pop progressions).
+    Calibrated for 2 videos/day (~61 videos/month) with zero same-day or same-week repetition:
+      1) Least-recently-used profession across all 30+ `/metiers/` pages (15+ days before any profession reappears!).
+      2) Discourse axis (among 9) avoiding the last 5 videos globally AND unused on this sector (270+ unique pairs!).
+      3) Spoken hook formula (among 5) avoiding the last 3 videos.
+      4) Strict alternation of Voice Persona (Slot 1 Female UGC <-> Slot 2 Male Founder), 4 Cover Layouts & 3 Music Moods!
     """
     all_sectors = discover_all_sectors(repo_root, market_cfg)
     raw_hist = list(t_state.get("history") or [])
     history = raw_hist if dry_run else [h for h in raw_hist if not h.get("dry_run")]
 
-    # 1. Least-recently-used sector (never repeats a profession until all others have been covered!)
     last_seen_sector: dict[str, int] = {}
     used_pairs: set[tuple[str, str]] = set()
     for idx, h in enumerate(history):
@@ -3149,15 +3350,14 @@ def pick_next_campaign_variation(repo_root: Path, market_code: str, market_cfg: 
         if s_slug and a_id:
             used_pairs.add((s_slug, a_id))
 
-    # Preserve curated priority order among never-seen sectors, then oldest-seen first
     all_sectors_ranked = sorted(
         enumerate(all_sectors),
         key=lambda pair: (last_seen_sector.get(pair[1]["slug"], 0), pair[0]),
     )
     sector = all_sectors_ranked[0][1]
 
-    # 2. Discourse axis: avoid last 3 axes globally AND prefer axes never paired with this sector
-    recent_axes = {str(h.get("angle") or "") for h in history[-3:]}
+    # Widen recent_axes window to 5 so across 2.5 days of 2x/day posting, no marketing angle repeats!
+    recent_axes = {str(h.get("angle") or "") for h in history[-5:]}
     axis_counts: dict[str, int] = {}
     for h in history:
         aid = str(h.get("angle") or "")
@@ -3174,7 +3374,6 @@ def pick_next_campaign_variation(repo_root: Path, market_code: str, market_cfg: 
     )
     angle = ranked_axes[0][1]
 
-    # 3. Spoken Hook Formula: avoid last 3 hook styles
     recent_hooks = {str(h.get("hook_style") or "") for h in history[-3:]}
     hook_counts: dict[str, int] = {}
     for h in history:
@@ -3186,15 +3385,14 @@ def pick_next_campaign_variation(repo_root: Path, market_code: str, market_cfg: 
     )
     hook_style = ranked_hooks[0][1]
 
-    # 4. Alternate Voice Persona & Music Mood cleanly every run
-    run_number = len(t_state.get("history") or [])
+    run_number = int(t_state.get("matrix_cursor", len(raw_hist)))
     personas = VOICE_PERSONAS.get(market_code, VOICE_PERSONAS["FR"])
     persona = personas[run_number % len(personas)]
     mood = MUSIC_MOODS[run_number % len(MUSIC_MOODS)]
 
     recent_openings = [
         str(h.get("opening_line") or "").strip()
-        for h in (t_state.get("history") or [])[-5:]
+        for h in raw_hist[-6:]
         if h.get("opening_line")
     ]
 
@@ -3210,7 +3408,7 @@ def pick_next_campaign_variation(repo_root: Path, market_code: str, market_cfg: 
 
 
 def main():
-    print("=== [SpinToKeep Autonomous Video Agent v4.0 — Feed Metiers + Vector Stars + Natural French] ===")
+    print("=== [SpinToKeep Autonomous Video Agent v4.1 — 2 Videos/Jour Heures Optimales + 30 Métiers + Vector UI] ===")
     repo_root = Path.cwd()
     market_code = os.environ.get("TARGET_MARKET", "FR").strip().upper()
     market_cfg = dict(MARKET_CONFIG.get(market_code, MARKET_CONFIG["FR"]))
@@ -3218,17 +3416,17 @@ def main():
     force_run = os.environ.get("FORCE_POST", "false").strip().lower() == "true"
 
     t_state = json.loads(TIKTOK_STATE_FILE.read_text(encoding="utf-8")) if TIKTOK_STATE_FILE.is_file() else {"matrix_cursor": 0, "history": []}
-    today_obj = date.today()
-    today_str = today_obj.isoformat()
 
-    if t_state.get("last_run_date") == today_str and not force_run and not dry_run:
-        print(f"[SpinToKeep Video Agent v4.0] Spot du {today_str} déjà généré — protection quotas.")
+    slot_plan = resolve_today_slot_and_due_time(t_state, market_code, force_run=force_run, dry_run=dry_run)
+    if not slot_plan["should_run"]:
+        print(f"[SpinToKeep Video Agent v4.1] {slot_plan['schedule_note']} (0 quota Gemini/Pixabay/Buffer consommé).")
         return
 
-    should_run, active_services, schedule_note = evaluate_today_schedule(t_state, today_obj, force_run, dry_run)
-    if not should_run:
-        print(f"[SpinToKeep Video Agent v4.0] {schedule_note} (0 quota Gemini/Pixabay/Buffer consommé).")
-        return
+    today_str = slot_plan["today_str"]
+    active_services = slot_plan["active_services"]
+    due_at_iso = slot_plan["due_at_iso"]
+    schedule_note = slot_plan["schedule_note"]
+    slot_id = slot_plan["slot_id"]
 
     variation = pick_next_campaign_variation(repo_root, market_code, market_cfg, t_state, dry_run=dry_run)
     sector = variation["sector"]
@@ -3237,7 +3435,6 @@ def main():
     persona = variation["persona"]
     mood = variation["mood"]
 
-    # Apply today's voice persona (Female UGC <-> Male Founder)
     market_cfg["gemini_voice"] = persona["gemini_voice"]
     market_cfg["edge_voices"] = persona["edge_voices"]
 
@@ -3247,7 +3444,7 @@ def main():
         avoid_block = f"\nINTERDICTION STRICTE de réutiliser la même première phrase ou tournure que ces vidéos récentes :\n{joined_op}\n"
 
     print(
-        f"[SpinToKeep v4.0] {schedule_note} | Métier={sector['label']} (1/{variation['pool_size']}) | "
+        f"[SpinToKeep v4.1] {schedule_note} | Métier={sector['label']} (1/{variation['pool_size']}) | "
         f"Axe={angle['id']} | Hook={hook_style['id']} | Voix={persona['id']} | Musique={mood['id']}"
     )
 
@@ -3299,20 +3496,35 @@ RÈGLES D'OR POUR UN PARLÉ 100 % HUMAIN ET NATUREL (ZÉRO STYLE PUB IA) :
 
     buffer_key = (os.environ.get("BUFFER_API_KEY") or "").strip() or DEFAULT_BUFFER_API_KEY
     pub_res = (
-        publish_video_via_buffer(buffer_key, OUTPUT_MP4_PATH, script, dry_run=dry_run, active_services=active_services)
+        publish_video_via_buffer(
+            buffer_key,
+            OUTPUT_MP4_PATH,
+            script,
+            dry_run=dry_run,
+            active_services=active_services,
+            target_due_at_iso=due_at_iso,
+        )
         if buffer_key
         else []
     )
 
-    if not dry_run:
+    any_ok = any(r.get("status") == "ok" for r in pub_res) or not buffer_key
+    if not dry_run and any_ok:
         t_state["last_run_date"] = today_str
         if not t_state.get("first_live_date"):
             t_state["first_live_date"] = today_str
+        prev_tracker = t_state.get("daily_slots_done") or {}
+        slots_list = list(prev_tracker.get("slots") or []) if prev_tracker.get("date") == today_str else []
+        if slot_id not in slots_list:
+            slots_list.append(slot_id)
+        t_state["daily_slots_done"] = {"date": today_str, "slots": slots_list}
 
     first_sentence = re.split(r"[.!?]", script.spoken_full_script.strip())[0].strip()[:110]
     t_state["matrix_cursor"] = int(t_state.get("matrix_cursor", 0)) + 1
     t_state.setdefault("history", []).append({
         "date": today_str,
+        "slot": slot_id,
+        "due_at_utc": due_at_iso or "immediate",
         "schedule_phase": schedule_note,
         "sector": sector["slug"],
         "angle": angle["id"],
@@ -3326,16 +3538,19 @@ RÈGLES D'OR POUR UN PARLÉ 100 % HUMAIN ET NATUREL (ZÉRO STYLE PUB IA) :
         "dry_run": dry_run,
         "buffer_results": pub_res,
     })
-    t_state["history"] = t_state["history"][-90:]
+    t_state["history"] = t_state["history"][-120:]
     atomic_write(TIKTOK_STATE_FILE, json.dumps(t_state, indent=2, ensure_ascii=False))
 
     summary_path = os.environ.get("GITHUB_STEP_SUMMARY")
     if summary_path:
-        ch_lines = "\n".join(f"  - `{r['service'].upper()}` ({r.get('channel')}) [{r.get('mode', r.get('status'))}] : `{r.get('post_id', r.get('error'))}`" for r in pub_res)
+        ch_lines = "\n".join(
+            f"  - `{r['service'].upper()}` ({r.get('channel')}) [{r.get('mode', r.get('status'))}] : `{r.get('post_id', r.get('error'))}`"
+            for r in pub_res
+        )
         with open(summary_path, "a", encoding="utf-8") as fp:
             fp.write(
-                f"## 🎬 Spot Vidéo Thématique v4.0 — SpinToKeep\n\n"
-                f"- **Cadence** : `{schedule_note}`\n"
+                f"## 🎬 Spot Vidéo Thématique v4.1 (2 Vidéos/Jour) — SpinToKeep\n\n"
+                f"- **Créneau & Horaire** : `{schedule_note}`\n"
                 f"- **Métier ciblé** : `{sector['label']}` (`1 / {variation['pool_size']}` métiers dans la rotation)\n"
                 f"- **Axe & Accroche** : `{angle['id']}` • `{hook_style['id']}`\n"
                 f"- **B-Roll Métier** : **{vid_meta['broll_mode']}**\n"
