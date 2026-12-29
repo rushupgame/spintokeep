@@ -1,5 +1,5 @@
 {
-  "matrix_cursor": 5,
+  "matrix_cursor": 6,
   "history": [
     {
       "date": "2026-12-28",
@@ -129,18 +129,50 @@
           "status": "ok"
         }
       ]
+    },
+    {
+      "date": "2026-12-29",
+      "schedule_phase": "Exécution manuelle / Test Brouillon",
+      "sector": "coiffeur",
+      "angle": "CADEAU_2E_VISITE_MARGE",
+      "hook_style": "SCENE_CLIENT_POV",
+      "voice_persona": "HOMME_FONDATEUR",
+      "music_mood": "UPBEAT_DRIVE_120",
+      "opening_line": "Au comptoir du salon, votre client lance la roue sur son smartphone les yeux écarquillés",
+      "broll_mode": "Pixabay Thematic HD (hairdresser) + Pixabay Thematic HD (hair styling)",
+      "voice_engine": "Microsoft Edge Neural HD (fr-FR-RemyMultilingualNeural)",
+      "size_mb": 4.71,
+      "dry_run": false,
+      "buffer_results": [
+        {
+          "service": "tiktok",
+          "channel": "spintokeep",
+          "mode": "shareNow",
+          "post_id": "6b33719a28d8733306f732bb",
+          "status": "ok"
+        },
+        {
+          "service": "linkedin",
+          "channel": "Spin To Keep",
+          "mode": "shareNow",
+          "post_id": "6b3371b028d8733306f73954",
+          "status": "ok"
+        }
+      ]
     }
   ],
   "used_broll_ids": [
-    "pixabay_1360",
-    "pixabay_233390",
-    "pixabay_1192",
+    "pixabay_149935",
     "pixabay_2339",
-    "pixabay_910",
+    "pixabay_1192",
     "pixabay_10808",
     "pixabay_59291",
-    "pixabay_149935"
+    "pixabay_1360",
+    "pixabay_233390",
+    "pixabay_910",
+    "pixabay_58444",
+    "pixabay_39763"
   ],
-  "last_run_date": "2026-12-28",
+  "last_run_date": "2026-12-29",
   "first_live_date": "2026-12-28"
 }
