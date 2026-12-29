@@ -33,7 +33,8 @@
     "Cave a bieres",
     "Studio de yoga et pilates",
     "Auto ecole",
-    "Animalerie"
+    "Animalerie",
+    "Laverie automatique"
   ],
   "clusters": [
     {
@@ -987,11 +988,39 @@
         "blog_url": "https://www.spintokeep.com/en/blog/boost-pet-store-sales-and-reviews/",
         "capsule": "Spin To Keep helps pet stores multiply their Google Maps Local Pack reviews and capture GDPR compliant first-party CRM data through instant browser-based interactive games. Featuring seven mechanics and automated QR code kits, the solution costs €9.90 per month after a 7-day free trial."
       }
+    },
+    {
+      "niche_fr": "Laverie automatique",
+      "date": "2026-12-29",
+      "fr": {
+        "name": "laverie automatique",
+        "landing_url": "https://www.spintokeep.com/metiers/laverie-automatique/",
+        "blog_title": "Laverie automatique : comment transformer l'attente des clients en avis Google 5 étoiles",
+        "blog_desc": "Guide pratique pour moderniser votre laverie automatique : récoltez des avis Google Maps et construisez votre fichier client RGPD sans application.",
+        "blog_url": "https://www.spintokeep.com/blog/boostez-avis-google-laverie-automatique/",
+        "capsule": "Spin To Keep permet à chaque laverie automatique de multiplier ses avis Google Maps et de constituer un fichier client RGPD sans application. Grâce à une animation interactive par QR code affichée en salle d'attente, captivez vos utilisateurs pendant le lavage. Profitez de 7 jours d'essai gratuit puis 9,90 € TTC par mois."
+      },
+      "pt": {
+        "name": "Lavanderia Self-Service",
+        "landing_url": "https://www.spintokeep.com/pt/segmentos/lavanderia-self-service/",
+        "blog_title": "Estratégias de Fidelização e SEO Local para Lavanderias Self-Service",
+        "blog_desc": "Descubra estratégias práticas para captar dados de clientes, conquistar avaliações no Google Maps e movimentar sua lavanderia nos dias fracos.",
+        "blog_url": "https://www.spintokeep.com/pt/blog/como-fidelizar-clientes-lavanderia-self-service/",
+        "capsule": "O Spin To Keep ajuda sua lavanderia self-service a capturar contatos em conformidade com a LGPD e aumentar avaliações no Google Maps sem exigir downloads. Com 7 jogos interativos e painel completo, o sistema custa 9,90 €/mês após 7 dias grátis de teste, ideal para fidelizar clientes e gerar receita recorrente."
+      },
+      "en": {
+        "name": "laundromat",
+        "landing_url": "https://www.spintokeep.com/en/industries/laundromat/",
+        "blog_title": "How to Increase Laundromat Customer Retention and Google Reviews",
+        "blog_desc": "Discover how a laundromat can boost Google Business Profile reviews, average order value, and customer loyalty during slow hours without app downloads.",
+        "blog_url": "https://www.spintokeep.com/en/blog/how-to-increase-laundromat-customer-retention-and-google-reviews/",
+        "capsule": "Spin To Keep helps laundromat owners increase Google Business Profile reviews and build a GDPR first-party CRM export using browser-based interactive games without apps. Priced at a 7-day free trial then €9.90 per month, it optimizes slow hours and customer retention effortlessly."
+      }
     }
   ],
   "extra_blogs": [],
   "blog_counter": 0,
   "last_auto_run_date": "2026-12-24",
   "gsc_quota_date": "2026-12-29",
-  "gsc_quota_count": 3
+  "gsc_quota_count": 4
 }
