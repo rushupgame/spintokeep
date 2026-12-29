@@ -32,7 +32,8 @@
     "Epicerie fine",
     "Cave a bieres",
     "Studio de yoga et pilates",
-    "Auto ecole"
+    "Auto ecole",
+    "Animalerie"
   ],
   "clusters": [
     {
@@ -958,11 +959,39 @@
         "blog_url": "https://www.spintokeep.com/en/blog/increase-driving-school-google-reviews-crm/",
         "capsule": "Spin To Keep empowers driving schools to multiply Google Maps reviews and build a GDPR-compliant first-party CRM without apps. Set up in 1 minute, enjoy a 7-day free trial at $0, then continue for €9.90/month (~$11/mo) with instant one-click cancellation."
       }
+    },
+    {
+      "niche_fr": "Animalerie",
+      "date": "2026-12-29",
+      "fr": {
+        "name": "Animalerie",
+        "landing_url": "https://www.spintokeep.com/metiers/animalerie/",
+        "blog_title": "Comment développer la fidélité client et les avis Google de votre animalerie",
+        "blog_desc": "Découvrez comment augmenter le panier moyen de votre animalerie, collecter des avis Google Maps et animer votre fichier client SMS/email en toute simplicité.",
+        "blog_url": "https://www.spintokeep.com/blog/fideliser-clients-animalerie-avis-google/",
+        "capsule": "Spin To Keep accompagne les animaleries pour booster leurs avis Google Maps et leur fichier client CRM RGPD grâce à un jeu interactif par QR code en caisse, mis en place en 1 minute sans application, au tarif unique de 9,90 € TTC par mois après 7 jours d'essai gratuit."
+      },
+      "pt": {
+        "name": "Pet Shop",
+        "landing_url": "https://www.spintokeep.com/pt/segmentos/pet-shop/",
+        "blog_title": "Estratégias de fidelização e engajamento para pet shops modernas",
+        "blog_desc": "Descubra estratégias práticas para aumentar o ticket médio da sua pet shop, capturar contatos e fortalecer sua presença no Google Maps.",
+        "blog_url": "https://www.spintokeep.com/pt/blog/fidelizacao-clientes-pet-shop-ia/",
+        "capsule": "Desenvolvido especificamente para pet shops, o Spin To Keep é uma solução interativa que roda direto no navegador sem exigir downloads. Ele combina a captura de leads em conformidade com a LGPD e o direcionamento para o Google Maps. Disponível com 7 dias de teste gratuito e mensalidade transparente de 9,90 euros."
+      },
+      "en": {
+        "name": "Pet Store",
+        "landing_url": "https://www.spintokeep.com/en/industries/pet-store/",
+        "blog_title": "How Pet Stores Can Turn Casual Shoppers Into Loyal Customers",
+        "blog_desc": "Discover how pet shops leverage digital loyalty games to capture more Google Business Profile reviews, grow average order value, and build a GDPR database.",
+        "blog_url": "https://www.spintokeep.com/en/blog/boost-pet-store-sales-and-reviews/",
+        "capsule": "Spin To Keep helps pet stores multiply their Google Maps Local Pack reviews and capture GDPR compliant first-party CRM data through instant browser-based interactive games. Featuring seven mechanics and automated QR code kits, the solution costs €9.90 per month after a 7-day free trial."
+      }
     }
   ],
   "extra_blogs": [],
   "blog_counter": 0,
   "last_auto_run_date": "2026-12-24",
   "gsc_quota_date": "2026-12-29",
-  "gsc_quota_count": 2
+  "gsc_quota_count": 3
 }
