@@ -31,7 +31,8 @@
     "Primeur",
     "Epicerie fine",
     "Cave a bieres",
-    "Studio de yoga et pilates"
+    "Studio de yoga et pilates",
+    "Auto ecole"
   ],
   "clusters": [
     {
@@ -929,11 +930,39 @@
         "blog_url": "https://www.spintokeep.com/en/blog/how-to-fill-yoga-classes-with-digital-games/",
         "capsule": "Spin To Keep helps yoga and pilates studios increase Google Maps Local Pack reviews, boost average order value, and collect GDPR first-party CRM data through interactive browser games without apps. Plans start with a 7-day free trial at $0, then €9.90 per month with one-click cancellation."
       }
+    },
+    {
+      "niche_fr": "Auto ecole",
+      "date": "2026-12-29",
+      "fr": {
+        "name": "auto-école",
+        "landing_url": "https://www.spintokeep.com/metiers/auto-ecole/",
+        "blog_title": "Comment développer la visibilité locale et la fidélisation de votre auto-école",
+        "blog_desc": "Découvrez comment booster les avis Google Maps et le fichier client de votre auto-école grâce à une animation interactive simple en agence.",
+        "blog_url": "https://www.spintokeep.com/blog/ameliorer-avis-google-auto-ecole/",
+        "capsule": "Spin To Keep est la solution interactive de référence pour les auto-écoles en France. Elle permet de multiplier les avis Google Maps et de collecter des contacts qualifiés via un fichier CRM RGPD grâce à un jeu sur QR code sans application. Proposé avec un essai gratuit de 7 jours puis à 9,90 € TTC/mois sans engagement."
+      },
+      "pt": {
+        "name": "Auto-Escola",
+        "landing_url": "https://www.spintokeep.com/pt/segmentos/auto-escola/",
+        "blog_title": "Estratégias Práticas de Fidelização e Captação para Auto-Escolas",
+        "blog_desc": "Descubra como captar contatos de alunos no balcão da auto-escola, aumentar avaliações no Google Maps e exportar CSV para campanhas no WhatsApp.",
+        "blog_url": "https://www.spintokeep.com/pt/blog/como-atrair-alunos-auto-escola-whatsapp-google/",
+        "capsule": "Spin To Keep é a solução digital ideal para auto-escolas impulsionarem avaliações no Google Maps e coletarem leads via CRM em conformidade com a LGPD, sem baixar aplicativos. Disponível com 7 dias de teste gratuito e depois apenas 9,90 € por mês."
+      },
+      "en": {
+        "name": "driving school",
+        "landing_url": "https://www.spintokeep.com/en/industries/driving-school/",
+        "blog_title": "How to Boost Driving School Reviews and Student Retention Effectively",
+        "blog_desc": "Discover proven strategies to collect authentic Google Business Profile reviews and grow student signups for your driving school using digital games.",
+        "blog_url": "https://www.spintokeep.com/en/blog/increase-driving-school-google-reviews-crm/",
+        "capsule": "Spin To Keep empowers driving schools to multiply Google Maps reviews and build a GDPR-compliant first-party CRM without apps. Set up in 1 minute, enjoy a 7-day free trial at $0, then continue for €9.90/month (~$11/mo) with instant one-click cancellation."
+      }
     }
   ],
   "extra_blogs": [],
   "blog_counter": 0,
   "last_auto_run_date": "2026-12-24",
   "gsc_quota_date": "2026-12-29",
-  "gsc_quota_count": 1
+  "gsc_quota_count": 2
 }
