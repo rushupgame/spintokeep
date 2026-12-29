@@ -1,5 +1,5 @@
 {
-  "matrix_cursor": 6,
+  "matrix_cursor": 7,
   "history": [
     {
       "date": "2026-12-28",
@@ -159,19 +159,51 @@
           "status": "ok"
         }
       ]
+    },
+    {
+      "date": "2026-12-29",
+      "schedule_phase": "Exécution manuelle / Test Brouillon",
+      "sector": "boulangerie",
+      "angle": "TOP3_GOOGLE_MAPS",
+      "hook_style": "QUESTION_SIMPLE",
+      "voice_persona": "FEMME_UGC",
+      "music_mood": "POP_SUNNY_116",
+      "opening_line": "Dans votre boulangerie, vos clients achètent leur pain avec le sourire mais oublient de laisser un avis Google",
+      "broll_mode": "Pixabay Thematic HD (bakery) + Pixabay Thematic HD (bread)",
+      "voice_engine": "Microsoft Edge Neural HD (fr-FR-VivienneMultilingualNeural)",
+      "size_mb": 5.23,
+      "dry_run": false,
+      "buffer_results": [
+        {
+          "service": "tiktok",
+          "channel": "spintokeep",
+          "mode": "shareNow",
+          "post_id": "6b337b33540cfa944396eb6b",
+          "status": "ok"
+        },
+        {
+          "service": "linkedin",
+          "channel": "Spin To Keep",
+          "mode": "shareNow",
+          "post_id": "6b337b49540cfa944396f98d",
+          "status": "ok"
+        }
+      ]
     }
   ],
   "used_broll_ids": [
     "pixabay_149935",
     "pixabay_2339",
-    "pixabay_1192",
-    "pixabay_10808",
-    "pixabay_59291",
-    "pixabay_1360",
-    "pixabay_233390",
-    "pixabay_910",
+    "pixabay_39763",
     "pixabay_58444",
-    "pixabay_39763"
+    "pixabay_233390",
+    "pixabay_59291",
+    "pixabay_10808",
+    "pixabay_43653",
+    "pixabay_1192",
+    "pixabay_910",
+    "pixabay_1360",
+    "pixabay_254753"
   ],
   "last_run_date": "2026-12-29",
   "first_live_date": "2026-12-28"
