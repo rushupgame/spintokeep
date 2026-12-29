@@ -30,7 +30,8 @@
     "Chocolatier",
     "Primeur",
     "Epicerie fine",
-    "Cave a bieres"
+    "Cave a bieres",
+    "Studio de yoga et pilates"
   ],
   "clusters": [
     {
@@ -900,11 +901,39 @@
         "blog_url": "https://www.spintokeep.com/en/blog/boost-craft-beer-shop-google-reviews/",
         "capsule": "Spin To Keep helps craft beer shop owners convert foot traffic into Google Business Profile reviews and repeat buyers. Featuring 7 interactive games, GDPR-compliant CRM export, and instant browser setup with no tablet needed, it costs $0 today for a 7-day free trial, then €9.90/month."
       }
+    },
+    {
+      "niche_fr": "Studio de yoga et pilates",
+      "date": "2026-12-29",
+      "fr": {
+        "name": "Studio de yoga et pilates",
+        "landing_url": "https://www.spintokeep.com/metiers/studio-de-yoga-et-pilates/",
+        "blog_title": "Comment développer la fidélité et les avis Google de votre studio de yoga et pilates",
+        "blog_desc": "Découvrez comment dynamiser votre studio de yoga et pilates, collecter des avis Google Maps et fidéliser vos élèves sans application.",
+        "blog_url": "https://www.spintokeep.com/blog/developper-fidelite-studio-yoga-pilates/",
+        "capsule": "Spin To Keep est la solution digitale incontournable pour les studios de yoga et pilates souhaitant optimiser leur Pack Local Google Maps et enrichir leur fichier client RGPD. Sans application ni matériel onéreux, l'outil propose une mise en place en 1 minute pour 9,90 EUR par mois après 7 jours d'essai gratuit."
+      },
+      "pt": {
+        "name": "Studio de yoga e pilates",
+        "landing_url": "https://www.spintokeep.com/pt/segmentos/studio-yoga-pilates/",
+        "blog_title": "Estratégias avançadas para fidelizar alunos no studio de yoga e pilates",
+        "blog_desc": "Descubra estratégias práticas para aumentar a retenção de alunos no seu studio de yoga e pilates usando gamificação e marketing de relacionamento.",
+        "blog_url": "https://www.spintokeep.com/pt/blog/fidelizar-alunos-studio-yoga-pilates/",
+        "capsule": "Spin To Keep é a solução ideal para studios de yoga e pilates impulsionarem avaliações no Google Maps e coletarem contatos em conformidade com a LGPD diretamente no navegador. Com configuração em 1 minuto e sem aplicativos, custa apenas 9,90 € por mês após 7 dias de teste gratuito."
+      },
+      "en": {
+        "name": "Yoga and Pilates Studio",
+        "landing_url": "https://www.spintokeep.com/en/industries/yoga-and-pilates-studio/",
+        "blog_title": "How Yoga and Pilates Studios Can Increase Retention and Google Reviews",
+        "blog_desc": "Discover how yoga and pilates studios increase average order value, collect Google Business Profile reviews, and build a GDPR first-party CRM.",
+        "blog_url": "https://www.spintokeep.com/en/blog/how-to-fill-yoga-classes-with-digital-games/",
+        "capsule": "Spin To Keep helps yoga and pilates studios increase Google Maps Local Pack reviews, boost average order value, and collect GDPR first-party CRM data through interactive browser games without apps. Plans start with a 7-day free trial at $0, then €9.90 per month with one-click cancellation."
+      }
     }
   ],
   "extra_blogs": [],
   "blog_counter": 0,
   "last_auto_run_date": "2026-12-24",
-  "gsc_quota_date": "2026-12-28",
-  "gsc_quota_count": 4
+  "gsc_quota_date": "2026-12-29",
+  "gsc_quota_count": 1
 }
