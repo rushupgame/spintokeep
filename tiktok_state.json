@@ -1,5 +1,5 @@
 {
-  "matrix_cursor": 7,
+  "matrix_cursor": 8,
   "history": [
     {
       "date": "2026-12-28",
@@ -189,22 +189,64 @@
           "status": "ok"
         }
       ]
+    },
+    {
+      "date": "2026-12-29",
+      "slot": "SLOT_2",
+      "due_at_utc": "2026-12-29T17:45:00.000Z",
+      "schedule_phase": "SLOT_2 • Mardi soir (sortie de caisse & pic soirée) • Programmé à l'heure optimale 18h45 (Europe/Paris) [INSTAGRAM+TIKTOK+YOUTUBE]",
+      "sector": "institut-de-beaute",
+      "angle": "ANTI_COMMISSION_PLATEFORMES",
+      "hook_style": "SCENE_COMPTOIR",
+      "voice_persona": "HOMME_FONDATEUR",
+      "music_mood": "GROOVE_WARM_112",
+      "opening_line": "Dans votre institut de beauté, les clientes adorent leurs soins mais oublient souvent de laisser un avis sur G",
+      "broll_mode": "Pixabay Thematic HD (facial spa) + Pixabay Thematic HD (cosmetics)",
+      "voice_engine": "Microsoft Edge Neural HD (fr-FR-RemyMultilingualNeural)",
+      "size_mb": 5.4,
+      "dry_run": false,
+      "buffer_results": [
+        {
+          "service": "tiktok",
+          "channel": "poulpytexplique",
+          "mode": "scheduled_2026-12-29T17:45:00.000Z",
+          "due_at": "2026-12-29T17:45:00.000Z",
+          "post_id": "6b33cc2383506ddaddc77a83",
+          "status": "ok"
+        },
+        {
+          "service": "tiktok",
+          "channel": "spintokeep",
+          "mode": "scheduled_2026-12-29T17:45:00.000Z",
+          "due_at": "2026-12-29T17:45:00.000Z",
+          "post_id": "6b33cc318c7ad6599fccb3c9",
+          "status": "ok"
+        }
+      ]
     }
   ],
   "used_broll_ids": [
-    "pixabay_149935",
-    "pixabay_2339",
-    "pixabay_39763",
     "pixabay_58444",
-    "pixabay_233390",
     "pixabay_59291",
-    "pixabay_10808",
-    "pixabay_43653",
+    "pixabay_254753",
     "pixabay_1192",
     "pixabay_910",
     "pixabay_1360",
-    "pixabay_254753"
+    "pixabay_129165",
+    "pixabay_233390",
+    "pixabay_10808",
+    "pixabay_39763",
+    "pixabay_103255",
+    "pixabay_43653",
+    "pixabay_2339",
+    "pixabay_149935"
   ],
   "last_run_date": "2026-12-29",
-  "first_live_date": "2026-12-28"
+  "first_live_date": "2026-12-28",
+  "daily_slots_done": {
+    "date": "2026-12-29",
+    "slots": [
+      "SLOT_2"
+    ]
+  }
 }
