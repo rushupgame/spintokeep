@@ -1,16 +1,20 @@
-name: SpinToKeep Autonomous TikTok & Reels Video Agent
+name: SpinToKeep Autonomous TikTok & Reels Video Agent (2x/Day)
 
 on:
   schedule:
-    # Réveil quotidien à 09:45 UTC (10h45 hiver / 11h45 été Paris) :
-    # En mode CADENCE_MODE='auto', l'agent gère tout seul sa montée en puissance :
-    # - Semaines 1 à 3 (chauffe compte neuf) : publie 4j/sem (Lun, Mer, Ven, Dim) sur TikTok + LinkedIn
-    # - Dès la Semaine 4 (croisière) : publie 1 vidéo/jour (7j/7) sur TikTok et 4j ouvrés/sem sur LinkedIn
-    - cron: '45 9 * * *'
+    # 2 réveils quotidiens (minutes :25 pour éviter l'embouteillage GitHub de pile/demie) :
+    # Python calcule ensuite l'heure exacte Europe/Paris optimale SELON LE JOUR DE LA SEMAINE
+    # (hiver CET comme été CEST) et programme la publication à la minute près dans Buffer (`customScheduled`) :
+    # - Lundi    : 11h15 & 19h15  |  Vendredi : 11h45 & 18h00
+    # - Mardi    : 08h30 & 18h45  |  Samedi   : 10h30 & 17h00
+    # - Mercredi : 14h30 & 21h00  |  Dimanche : 09h15 & 18h30
+    # - Jeudi    : 12h15 & 19h30
+    - cron: '25 5 * * *'
+    - cron: '25 13 * * *'
   workflow_dispatch:
     inputs:
       publish_now:
-        description: 'true = publie EN DIRECT immediatement sur TikTok + LinkedIn (shareNow) | false = place dans la file Queue Buffer'
+        description: 'true = publie EN DIRECT immediatement (shareNow) | false = programme sur le prochain creneau optimal du jour'
         required: false
         default: 'false'
       dry_run:
@@ -18,9 +22,9 @@ on:
         required: false
         default: 'false'
       force_post:
-        description: 'true = force une nouvelle video meme si une video a deja ete publiee aujourd hui'
+        description: 'true = autorise un spot supplementaire meme si les 2 spots du jour ont deja tourne'
         required: false
-        default: 'true'
+        default: 'false'
       target_market:
         description: 'Marche / langue de la video : FR (defaut), PT, EN ou ES'
         required: false
@@ -62,7 +66,7 @@ jobs:
       - name: Installer Gemini SDK, OpenCV Vidéo, Pillow, NumPy & Voix Neuronales HD
         run: pip install --upgrade --prefer-binary --quiet google-genai pydantic pillow numpy opencv-python-headless edge-tts piper-tts
 
-      - name: Assembler le Spot Vidéo Thématique v4.0 & envoyer sur Buffer
+      - name: Assembler le Spot Vidéo Thématique v4.1 & programmer sur Buffer
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           PIXABAY_API_KEY: ${{ secrets.PIXABAY_API_KEY }}
@@ -72,8 +76,9 @@ jobs:
           BUFFER_API_KEY: ${{ secrets.BUFFER_API_KEY }}
           ELEVENLABS_API_KEY: ${{ secrets.ELEVENLABS_API_KEY }}
           BUFFER_SERVICES: 'tiktok,linkedin,instagram,youtube'
-          BUFFER_POST_MODE: ${{ github.event.inputs.publish_now == 'true' && 'shareNow' || 'addToQueue' }}
-          CADENCE_MODE: 'auto'
+          BUFFER_POST_MODE: ${{ github.event.inputs.publish_now == 'true' && 'shareNow' || 'customScheduled' }}
+          CADENCE_MODE: '2_per_day'
+          LINKEDIN_ALL_SLOTS: 'false'
           TARGET_MARKET: ${{ github.event.inputs.target_market || 'FR' }}
           DRY_RUN: ${{ github.event.inputs.dry_run || 'false' }}
           FORCE_POST: ${{ github.event.inputs.force_post || 'false' }}
@@ -94,7 +99,7 @@ jobs:
           git config user.email "contact@spintokeep.com"
           git add -A agent_tiktok*.py tiktok_state.json 2>/dev/null || true
           if ! git diff --staged --quiet; then
-            git commit -m "chore(tiktok): journalisation curseur spot video v4.0"
+            git commit -m "chore(tiktok): journalisation curseur spot video v4.1 (2x/jour)"
             git pull --rebase -X theirs origin main
             git push origin main
           fi
