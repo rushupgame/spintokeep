@@ -1,5 +1,5 @@
 {
-  "matrix_cursor": 8,
+  "matrix_cursor": 9,
   "history": [
     {
       "date": "2026-12-28",
@@ -223,30 +223,74 @@
           "status": "ok"
         }
       ]
+    },
+    {
+      "date": "2026-12-30",
+      "slot": "SLOT_1",
+      "due_at_utc": "2026-12-30T13:30:00.000Z",
+      "schedule_phase": "SLOT_1 • Mercredi après-service (creux commerçants) • Programmé à l'heure optimale 14h30 (Europe/Paris) [INSTAGRAM+LINKEDIN+TIKTOK+YOUTUBE]",
+      "sector": "pizzeria-a-emporter",
+      "angle": "EXPERIENCE_ATTENTE_15S",
+      "hook_style": "PROMESSE_15_SECONDES",
+      "voice_persona": "FEMME_UGC",
+      "music_mood": "UPBEAT_DRIVE_120",
+      "opening_line": "Dans votre pizzeria, vos clients oublient souvent de laisser un avis Google au comptoir",
+      "broll_mode": "Pixabay Thematic HD (pizza) + Pixabay Thematic HD (eating pizza)",
+      "voice_engine": "Gemini Expressive TTS (gemini-2.5-flash-preview-tts • Aoede)",
+      "size_mb": 3.88,
+      "dry_run": false,
+      "buffer_results": [
+        {
+          "service": "tiktok",
+          "channel": "poulpytexplique",
+          "mode": "scheduled_2026-12-30T13:30:00.000Z",
+          "due_at": "2026-12-30T13:30:00.000Z",
+          "post_id": "6b34a87ff825697b22a144e3",
+          "status": "ok"
+        },
+        {
+          "service": "tiktok",
+          "channel": "spintokeep",
+          "mode": "scheduled_2026-12-30T13:30:00.000Z",
+          "due_at": "2026-12-30T13:30:00.000Z",
+          "post_id": "6b34a88a929979eff7a4acef",
+          "status": "ok"
+        },
+        {
+          "service": "linkedin",
+          "channel": "Spin To Keep",
+          "mode": "scheduled_2026-12-30T13:30:00.000Z",
+          "due_at": "2026-12-30T13:30:00.000Z",
+          "post_id": "6b34a895ea7c68aecbfd564d",
+          "status": "ok"
+        }
+      ]
     }
   ],
   "used_broll_ids": [
     "pixabay_58444",
-    "pixabay_59291",
-    "pixabay_254753",
     "pixabay_1192",
-    "pixabay_910",
-    "pixabay_1360",
     "pixabay_129165",
-    "pixabay_233390",
+    "pixabay_79570",
+    "pixabay_910",
     "pixabay_10808",
-    "pixabay_39763",
-    "pixabay_103255",
+    "pixabay_149935",
+    "pixabay_80139",
+    "pixabay_1360",
     "pixabay_43653",
+    "pixabay_103255",
+    "pixabay_254753",
+    "pixabay_39763",
     "pixabay_2339",
-    "pixabay_149935"
+    "pixabay_59291",
+    "pixabay_233390"
   ],
-  "last_run_date": "2026-12-29",
+  "last_run_date": "2026-12-30",
   "first_live_date": "2026-12-28",
   "daily_slots_done": {
-    "date": "2026-12-29",
+    "date": "2026-12-30",
     "slots": [
-      "SLOT_2"
+      "SLOT_1"
     ]
   }
 }
