@@ -56,6 +56,17 @@ OUTPUT_MP4_PATH = Path("/tmp/spintokeep_tiktok_latest.mp4")
 BUFFER_GRAPHQL_ENDPOINT = "https://api.buffer.com"
 BUFFER_TUS_UPLOAD_ENDPOINT = "https://uploads.buffer.com/uploads"
 
+# Isolation stricte des canaux Buffer SpinToKeep (empêche toute publication croisée sur Poulpy ou un autre projet)
+KNOWN_SPINTOKEEP_CHANNEL_IDS = {
+    "6b3239dcff36e1dda20f28fe",  # TikTok @spintokeep
+    "6b32394cff36e1dda20f22d2",  # LinkedIn Spin To Keep
+}
+EXCLUDED_BUFFER_CHANNEL_IDS = {
+    "6b33b013ff36e1dda228ec8f",  # TikTok @poulpytexplique
+}
+EXCLUDED_BUFFER_CHANNEL_KEYWORDS = ("poulpy",)
+ALLOWED_SPINTOKEEP_NAME_KEYWORDS = ("spintokeep",)
+
 DEFAULT_PIXABAY_API_KEY = "49930782-69db44879b710fc4fb6ec8f9e"
 DEFAULT_BUFFER_API_KEY = "dz0ZWpWz7aAXclFluuhZ6fonyTQFi5jF4mQgQxl2J3_"
 
@@ -3004,6 +3015,70 @@ def upload_mp4_to_buffer_tus(api_key: str, org_id: str, mp4_path: Path) -> str:
     return asset_id
 
 
+def filter_spintokeep_buffer_channels(channels: list[dict], allowed_services: set[str]) -> list[dict]:
+    """
+    Filtre strictement les canaux Buffer pour ne cibler QUE SpinToKeep :
+      1) Exclut systématiquement Poulpy (`6b33b013ff36e1dda228ec8f` / tout nom contenant `poulpy` ou `EXCLUDED_CHANNEL_IDS`).
+      2) Si `SPINTOKEEP_CHANNEL_IDS` est défini, restreint exclusivement à cette liste d'IDs.
+      3) Sinon, n'autorise que les canaux officiels SpinToKeep (IDs connus TikTok/LinkedIn, `CHANNEL_ID`,
+         ou nom de canal contenant `spintokeep` / `Spin To Keep`), afin qu'aucun autre projet sur le même
+         compte Buffer ne reçoive les vidéos SpinToKeep.
+    """
+    extra_excluded_ids = {
+        x.strip()
+        for x in os.environ.get("EXCLUDED_CHANNEL_IDS", "").split(",")
+        if x.strip()
+    }
+    blocked_ids = EXCLUDED_BUFFER_CHANNEL_IDS | extra_excluded_ids
+
+    strict_override_ids = {
+        x.strip()
+        for x in os.environ.get("SPINTOKEEP_CHANNEL_IDS", "").split(",")
+        if x.strip()
+    } - blocked_ids
+
+    env_channel_ids = {
+        x.strip()
+        for x in os.environ.get("CHANNEL_ID", "").split(",")
+        if x.strip()
+    } - blocked_ids
+
+    whitelist_ids = (KNOWN_SPINTOKEEP_CHANNEL_IDS | env_channel_ids) - blocked_ids
+
+    kept: list[dict] = []
+    for c in channels or []:
+        cid = str(c.get("id") or "").strip()
+        srv = str(c.get("service") or "").strip().lower()
+        raw_name = str(c.get("displayName") or "").strip()
+        compact_name = re.sub(r"[^a-z0-9]", "", raw_name.lower())
+
+        if srv not in allowed_services:
+            continue
+
+        # 1. Blocage absolu de Poulpy et des IDs exclus
+        if cid in blocked_ids or any(kw in compact_name for kw in EXCLUDED_BUFFER_CHANNEL_KEYWORDS):
+            print(f"  [Buffer Filtre] Canal exclu (autre projet) : {raw_name or srv} (id={cid})")
+            continue
+
+        # 2. Mode liste stricte si SPINTOKEEP_CHANNEL_IDS est fourni
+        if strict_override_ids:
+            if cid in strict_override_ids:
+                kept.append(c)
+            else:
+                print(f"  [Buffer Filtre] Canal ignoré (hors SPINTOKEEP_CHANNEL_IDS) : {raw_name or srv} (id={cid})")
+            continue
+
+        # 3. Validation d'appartenance à SpinToKeep (ID officiel/secret ou nom "SpinToKeep" / "Spin To Keep")
+        is_stk_id = cid in whitelist_ids
+        is_stk_name = any(kw in compact_name for kw in ALLOWED_SPINTOKEEP_NAME_KEYWORDS)
+        if is_stk_id or is_stk_name:
+            kept.append(c)
+        else:
+            print(f"  [Buffer Filtre] Canal ignoré (non-SpinToKeep) : {raw_name or srv} (id={cid})")
+
+    return kept
+
+
 def publish_video_via_buffer(
     api_key: str,
     mp4_path: Path,
@@ -3027,9 +3102,10 @@ def publish_video_via_buffer(
         if active_services is not None
         else {s.strip().lower() for s in os.environ.get("BUFFER_SERVICES", "tiktok,linkedin,instagram,youtube").split(",") if s.strip()}
     )
-    targets = [c for c in (ch_data.get("channels") or []) if str(c.get("service", "")).lower() in allowed]
+    targets = filter_spintokeep_buffer_channels(ch_data.get("channels") or [], allowed)
     if not targets:
-        raise RuntimeError(f"Aucun canal actif ({allowed}) trouvé dans Buffer.")
+        raise RuntimeError(f"Aucun canal SpinToKeep actif ({allowed}) trouvé dans Buffer.")
+    print("  [Buffer Cibles SpinToKeep] " + ", ".join(f"{c.get('service')}:{c.get('displayName')} ({c.get('id')})" for c in targets))
 
     pref_mode = os.environ.get("BUFFER_POST_MODE", "customScheduled").strip() or "customScheduled"
 
