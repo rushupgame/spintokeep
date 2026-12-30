@@ -1,5 +1,5 @@
 {
-  "matrix_cursor": 10,
+  "matrix_cursor": 11,
   "history": [
     {
       "date": "2026-12-28",
@@ -299,26 +299,62 @@
           "status": "ok"
         }
       ]
+    },
+    {
+      "date": "2026-12-30",
+      "slot": "EXTRA_3",
+      "due_at_utc": "immediate",
+      "schedule_phase": "EXTRA_3 • Spot supplémentaire forcé manuellement • Brouillon Buffer (dry_run) [INSTAGRAM+LINKEDIN+TIKTOK+YOUTUBE]",
+      "sector": "fleuriste",
+      "angle": "SOULAGER_EQUIPE_VENTE",
+      "hook_style": "CADEAU_PROCHAINE_VISITE",
+      "voice_persona": "FEMME_UGC",
+      "music_mood": "GROOVE_WARM_112",
+      "opening_line": "Vos clients adorent tourner la roue pour gagner une surprise dans votre boutique de fleurs",
+      "broll_mode": "Pixabay Thematic HD (florist) + Pixabay Thematic HD (roses bouquet)",
+      "voice_engine": "Microsoft Edge Neural HD (fr-FR-VivienneMultilingualNeural)",
+      "size_mb": 5.02,
+      "dry_run": true,
+      "buffer_results": [
+        {
+          "service": "tiktok",
+          "channel": "spintokeep",
+          "mode": "draft_with_thumb",
+          "due_at": "immediate/queue",
+          "post_id": "6b3526fc066df54c8291b31d",
+          "status": "ok"
+        },
+        {
+          "service": "linkedin",
+          "channel": "Spin To Keep",
+          "mode": "draft_with_thumb",
+          "due_at": "immediate/queue",
+          "post_id": "6b3526fdefeef029ca1ea957",
+          "status": "ok"
+        }
+      ]
     }
   ],
   "used_broll_ids": [
+    "pixabay_129165",
+    "pixabay_177412",
+    "pixabay_58444",
+    "pixabay_103255",
+    "pixabay_39763",
+    "pixabay_79570",
+    "pixabay_149935",
+    "pixabay_910",
+    "pixabay_2339",
+    "pixabay_209456",
+    "pixabay_10808",
+    "pixabay_59291",
+    "pixabay_162122",
     "pixabay_1192",
     "pixabay_233390",
-    "pixabay_79570",
-    "pixabay_129165",
-    "pixabay_149935",
-    "pixabay_1360",
-    "pixabay_2339",
-    "pixabay_910",
-    "pixabay_254753",
     "pixabay_177415",
-    "pixabay_59291",
-    "pixabay_58444",
-    "pixabay_10808",
-    "pixabay_39763",
-    "pixabay_103255",
+    "pixabay_1360",
+    "pixabay_254753",
     "pixabay_43653",
-    "pixabay_177412",
     "pixabay_80139"
   ],
   "last_run_date": "2026-12-30",
