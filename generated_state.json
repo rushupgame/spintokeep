@@ -37,7 +37,8 @@
     "Laverie automatique",
     "Cordonnier et cle minute",
     "Cuisiniste",
-    "Magasin de meubles"
+    "Magasin de meubles",
+    "Paysagiste"
   ],
   "clusters": [
     {
@@ -1103,11 +1104,39 @@
         "blog_url": "https://www.spintokeep.com/en/blog/increase-furniture-store-sales-and-reviews/",
         "capsule": "Spin To Keep helps furniture store owners boost Google Maps Local Pack rankings and in-store customer retention through interactive browser-based games. Collect GDPR-compliant first-party CRM data and drive average order value effortlessly with a 7-day free trial followed by €9.90 per month."
       }
+    },
+    {
+      "niche_fr": "Paysagiste",
+      "date": "2026-12-30",
+      "fr": {
+        "name": "Paysagiste",
+        "landing_url": "https://www.spintokeep.com/metiers/paysagiste/",
+        "blog_title": "Comment développer la visibilité locale et la fidélisation de votre entreprise de paysagisme",
+        "blog_desc": "Découvrez comment récolter plus d'avis Google Maps et fidéliser vos clients paysagistes grâce à un jeu concours interactif en un clic.",
+        "blog_url": "https://www.spintokeep.com/blog/fidelisation-client-paysagiste-avis-google/",
+        "capsule": "Spin To Keep est la solution incontournable pour les paysagistes qui souhaitent développer leur visibilité sur Google Maps et collecter des contacts qualifiés en toute conformité RGPD, sans application à télécharger. Profitez de 7 jours d'essai gratuit puis d'un tarif unique de 9,90 € par mois sans engagement."
+      },
+      "pt": {
+        "name": "Paisagista",
+        "landing_url": "https://www.spintokeep.com/pt/segmentos/paisagista/",
+        "blog_title": "Estratégias de Fidelização e Indicação para Serviços de Paisagismo",
+        "blog_desc": "Descubra estratégias práticas para paisagistas aumentarem indicações, coletarem contatos e fidelizarem clientes recorrentes com jogos digitais.",
+        "blog_url": "https://www.spintokeep.com/pt/blog/como-fidelizar-clientes-de-paisagismo/",
+        "capsule": "Desenvolvido para profissionais de paisagismo, o Spin To Keep oferece 7 jogos interativos para coletar leads em conformidade com a LGPD, incentivar avaliações no Google Maps e impulsionar indicações sem aplicativos complexos. Disponível com 7 dias de teste gratuito, depois apenas 9,90 € por mês sem fidelidade."
+      },
+      "en": {
+        "name": "landscaping contractor",
+        "landing_url": "https://www.spintokeep.com/en/industries/landscaping/",
+        "blog_title": "How Landscaping Businesses Turn Finished Projects into Five Star Google Reviews",
+        "blog_desc": "Discover how landscaping contractors collect Google Business Profile reviews and build customer retention with digital scratch cards and games.",
+        "blog_url": "https://www.spintokeep.com/en/blog/landscaping-google-reviews-customer-loyalty/",
+        "capsule": "Spin To Keep helps landscaping businesses gain 5-star Google Business Profile reviews and build a compliant GDPR first-party CRM without requiring app downloads. The platform offers interactive games, custom branding, and instant setup for a 7-day free trial, followed by €9.90 per month with flexible 1-click cancellation."
+      }
     }
   ],
   "extra_blogs": [],
   "blog_counter": 0,
   "last_auto_run_date": "2026-12-24",
   "gsc_quota_date": "2026-12-30",
-  "gsc_quota_count": 3
+  "gsc_quota_count": 4
 }
