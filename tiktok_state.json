@@ -1,5 +1,5 @@
 {
-  "matrix_cursor": 9,
+  "matrix_cursor": 10,
   "history": [
     {
       "date": "2026-12-28",
@@ -265,32 +265,69 @@
           "status": "ok"
         }
       ]
+    },
+    {
+      "date": "2026-12-30",
+      "slot": "SLOT_2",
+      "due_at_utc": "2026-12-30T20:00:00.000Z",
+      "schedule_phase": "SLOT_2 • Mercredi soir (pic majeur 21h-22h) • Programmé à l'heure optimale 21h00 (Europe/Paris) [INSTAGRAM+TIKTOK+YOUTUBE]",
+      "sector": "garage-automobile",
+      "angle": "FICHIER_CLIENT_VIP_RGPD",
+      "hook_style": "ASTUCE_COMMERCANT",
+      "voice_persona": "HOMME_FONDATEUR",
+      "music_mood": "POP_SUNNY_116",
+      "opening_line": "Oubliez les plaques d'avis ignorées au comptoir de votre garage",
+      "broll_mode": "Pixabay Thematic HD (car mechanic) + Pixabay Thematic HD (car workshop)",
+      "voice_engine": "Gemini Expressive TTS (gemini-2.5-flash-preview-tts • Puck)",
+      "size_mb": 4.39,
+      "dry_run": false,
+      "buffer_results": [
+        {
+          "service": "tiktok",
+          "channel": "poulpytexplique",
+          "mode": "scheduled_2026-12-30T20:00:00.000Z",
+          "due_at": "2026-12-30T20:00:00.000Z",
+          "post_id": "6b350099efeef029ca0bdb34",
+          "status": "ok"
+        },
+        {
+          "service": "tiktok",
+          "channel": "spintokeep",
+          "mode": "scheduled_2026-12-30T20:00:00.000Z",
+          "due_at": "2026-12-30T20:00:00.000Z",
+          "post_id": "6b3500a92d966fc1e39c5b80",
+          "status": "ok"
+        }
+      ]
     }
   ],
   "used_broll_ids": [
-    "pixabay_58444",
     "pixabay_1192",
-    "pixabay_129165",
+    "pixabay_233390",
     "pixabay_79570",
-    "pixabay_910",
-    "pixabay_10808",
+    "pixabay_129165",
     "pixabay_149935",
-    "pixabay_80139",
     "pixabay_1360",
-    "pixabay_43653",
-    "pixabay_103255",
-    "pixabay_254753",
-    "pixabay_39763",
     "pixabay_2339",
+    "pixabay_910",
+    "pixabay_254753",
+    "pixabay_177415",
     "pixabay_59291",
-    "pixabay_233390"
+    "pixabay_58444",
+    "pixabay_10808",
+    "pixabay_39763",
+    "pixabay_103255",
+    "pixabay_43653",
+    "pixabay_177412",
+    "pixabay_80139"
   ],
   "last_run_date": "2026-12-30",
   "first_live_date": "2026-12-28",
   "daily_slots_done": {
     "date": "2026-12-30",
     "slots": [
-      "SLOT_1"
+      "SLOT_1",
+      "SLOT_2"
     ]
   }
 }
