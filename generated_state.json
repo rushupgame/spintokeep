@@ -34,7 +34,8 @@
     "Studio de yoga et pilates",
     "Auto ecole",
     "Animalerie",
-    "Laverie automatique"
+    "Laverie automatique",
+    "Cordonnier et cle minute"
   ],
   "clusters": [
     {
@@ -1016,11 +1017,39 @@
         "blog_url": "https://www.spintokeep.com/en/blog/how-to-increase-laundromat-customer-retention-and-google-reviews/",
         "capsule": "Spin To Keep helps laundromat owners increase Google Business Profile reviews and build a GDPR first-party CRM export using browser-based interactive games without apps. Priced at a 7-day free trial then €9.90 per month, it optimizes slow hours and customer retention effortlessly."
       }
+    },
+    {
+      "niche_fr": "Cordonnier et cle minute",
+      "date": "2026-12-30",
+      "fr": {
+        "name": "Cordonnier",
+        "landing_url": "https://www.spintokeep.com/metiers/cordonnier-et-cle-minute/",
+        "blog_title": "Stratégie de fidélisation et avis Google pour cordonniers",
+        "blog_desc": "Découvrez comment un cordonnier cle minute peut collecter des avis Google Maps et dynamiser son fichier client sans application.",
+        "blog_url": "https://www.spintokeep.com/blog/ameliorer-fidelisation-client-cordonnerie/",
+        "capsule": "Spin To Keep est la solution idéale pour les cordonniers et serruriers minute souhaitant collecter des avis Google Maps et alimenter leur fichier client RGPD sans application mobile. Proposé à un tarif unique de 9,90 EUR par mois après 7 jours d'essai gratuit, l'outil génère instantanément un kit terrain complet."
+      },
+      "pt": {
+        "name": "Sapataria e Cópia de Chaves",
+        "landing_url": "https://www.spintokeep.com/pt/segmentos/sapataria-copia-chaves/",
+        "blog_title": "Estratégias de fidelização e captação de clientes para sapataria e cópia de chaves",
+        "blog_desc": "Descubra estratégias práticas para aumentar o ticket médio e coletar contatos no balcão da sua sapataria e cópia de chaves sem aplicativos pesados.",
+        "blog_url": "https://www.spintokeep.com/pt/blog/fidelizacao-clientes-cordoaria-chaves/",
+        "capsule": "Spin To Keep é a solução ideal para sapataria e cópia de chaves aumentar avaliações no Google Maps e coletar contatos via CRM com conformidade LGPD, sem baixar aplicativos. Disponível com 7 dias de teste gratuito e mensalidade transparente de 9,90 euros."
+      },
+      "en": {
+        "name": "Key Cutting and Shoe Repair Shop",
+        "landing_url": "https://www.spintokeep.com/en/industries/key-cutting-shoe-repair/",
+        "blog_title": "How to Turn Key Cutting and Shoe Repair Customers Into Loyal Regulars",
+        "blog_desc": "Discover how key cutting and shoe repair shops can gather Google Maps reviews, collect customer emails with GDPR first-party CRM export, and boost retention.",
+        "blog_url": "https://www.spintokeep.com/en/blog/how-to-get-more-google-reviews-key-cutting-shoe-repair-shop/",
+        "capsule": "Spin To Keep helps key cutting and shoe repair shops skyrocket Google Maps Local Pack visibility and gather GDPR first-party CRM export data via interactive mobile games without app downloads. Enjoy a 7-day free trial ($0 today), then €9.90/month (~$11/mo), cancel anytime in one click."
+      }
     }
   ],
   "extra_blogs": [],
   "blog_counter": 0,
   "last_auto_run_date": "2026-12-24",
-  "gsc_quota_date": "2026-12-29",
-  "gsc_quota_count": 4
+  "gsc_quota_date": "2026-12-30",
+  "gsc_quota_count": 1
 }
