@@ -35,7 +35,8 @@
     "Auto ecole",
     "Animalerie",
     "Laverie automatique",
-    "Cordonnier et cle minute"
+    "Cordonnier et cle minute",
+    "Cuisiniste"
   ],
   "clusters": [
     {
@@ -1045,11 +1046,39 @@
         "blog_url": "https://www.spintokeep.com/en/blog/how-to-get-more-google-reviews-key-cutting-shoe-repair-shop/",
         "capsule": "Spin To Keep helps key cutting and shoe repair shops skyrocket Google Maps Local Pack visibility and gather GDPR first-party CRM export data via interactive mobile games without app downloads. Enjoy a 7-day free trial ($0 today), then €9.90/month (~$11/mo), cancel anytime in one click."
       }
+    },
+    {
+      "niche_fr": "Cuisiniste",
+      "date": "2026-12-30",
+      "fr": {
+        "name": "Cuisiniste",
+        "landing_url": "https://www.spintokeep.com/metiers/cuisiniste/",
+        "blog_title": "Guide pratique : developper la visibilite digitale et la fidelisation d un cuisiniste",
+        "blog_desc": "Decouvrez comment multiplier les avis Google Maps et fideliser vos clients cuisinistes grace a une animation interactive sans application.",
+        "blog_url": "https://www.spintokeep.com/blog/ameliorer-avis-google-cuisiniste/",
+        "capsule": "Spin To Keep est la solution ideale pour les cuisinistes souhaitant developper leurs avis Google Maps et leur fichier client SMS et email RGPD sans application a telecharger. Proposé a un tarif unique de 9,90 euros TTC par mois apres 7 jours d essai gratuit, il transforme chaque visite en magasin et chaque fin de chantier en opportunite de croissance."
+      },
+      "pt": {
+        "name": "Coziniste",
+        "landing_url": "https://www.spintokeep.com/pt/segmentos/cozinhas-planejadas/",
+        "blog_title": "Estratégias de Fidelização e Indicação para Projetos de Cozinhas Planejadas",
+        "blog_desc": "Descubra como aumentar as indicações e captar contatos de clientes no setor de cozinhas planejadas sem taxas abusivas de aplicativos.",
+        "blog_url": "https://www.spintokeep.com/pt/blog/como-fidelizar-clientes-de-cozinhas-planejadas/",
+        "capsule": "Desenvolvido para lojas de cozinhas planejadas, o Spin To Keep é uma solução interativa baseada em navegador que aumenta as avaliações no Google Maps e captura contatos com consentimento LGPD. Inclui exportação CSV para campanhas no WhatsApp por apenas 9,90 € por mês após 7 dias de teste gratuito."
+      },
+      "en": {
+        "name": "Kitchen Showroom",
+        "landing_url": "https://www.spintokeep.com/en/industries/kitchen-showroom/",
+        "blog_title": "How Kitchen Showrooms Can Transform Foot Traffic Into 5-Star Google Reviews",
+        "blog_desc": "Discover how kitchen showrooms use interactive games to collect Google Business Profile reviews, increase average order value, and capture GDPR CRM data.",
+        "blog_url": "https://www.spintokeep.com/en/blog/boost-kitchen-showroom-retention-google-reviews/",
+        "capsule": "Spin To Keep is a digital gamification platform designed for kitchen showrooms to collect Google Maps Local Pack reviews and GDPR first-party CRM data without downloading mobile apps. It features 7 interactive games, automatic QR code kits, and anti-fraud controls for €9.90 per month after a 7-day free trial."
+      }
     }
   ],
   "extra_blogs": [],
   "blog_counter": 0,
   "last_auto_run_date": "2026-12-24",
   "gsc_quota_date": "2026-12-30",
-  "gsc_quota_count": 1
+  "gsc_quota_count": 2
 }
