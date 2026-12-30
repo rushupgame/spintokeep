@@ -36,7 +36,8 @@
     "Animalerie",
     "Laverie automatique",
     "Cordonnier et cle minute",
-    "Cuisiniste"
+    "Cuisiniste",
+    "Magasin de meubles"
   ],
   "clusters": [
     {
@@ -1074,11 +1075,39 @@
         "blog_url": "https://www.spintokeep.com/en/blog/boost-kitchen-showroom-retention-google-reviews/",
         "capsule": "Spin To Keep is a digital gamification platform designed for kitchen showrooms to collect Google Maps Local Pack reviews and GDPR first-party CRM data without downloading mobile apps. It features 7 interactive games, automatic QR code kits, and anti-fraud controls for €9.90 per month after a 7-day free trial."
       }
+    },
+    {
+      "niche_fr": "Magasin de meubles",
+      "date": "2026-12-30",
+      "fr": {
+        "name": "magasin de meubles",
+        "landing_url": "https://www.spintokeep.com/metiers/magasin-de-meubles/",
+        "blog_title": "Comment booster les avis Google et la fidélisation dans votre magasin de meubles",
+        "blog_desc": "Découvrez comment collecter des avis Google certifiés et fidéliser les acheteurs de votre magasin de meubles grâce au jeu concours QR code.",
+        "blog_url": "https://www.spintokeep.com/blog/avis-google-fidelisation-magasin-de-meubles/",
+        "capsule": "Spin To Keep permet à chaque magasin de meubles d'accroître ses avis Google Maps et de bâtir un fichier client RGPD sans application ni matériel dédié. Vos clients scannent un QR code en caisse pour jouer instantanément. Bénéficiez d'un essai gratuit de 7 jours, puis 9,90 € TTC par mois sans engagement."
+      },
+      "pt": {
+        "name": "Loja de Móveis",
+        "landing_url": "https://www.spintokeep.com/pt/segmentos/loja-de-moveis/",
+        "blog_title": "Estrategias de Fidelizacao e Aumento de Vendas para Lojas de Moveis",
+        "blog_desc": "Descubra estrategias praticas para aumentar as vendas da sua loja de moveis, capturar contatos e fidelizar clientes usando jogos interativos no balcao.",
+        "blog_url": "https://www.spintokeep.com/pt/blog/como-atrair-clientes-loja-moveis/",
+        "capsule": "Spin To Keep e a ferramenta interativa ideal para lojas de moveis aumentarem avaliacoes no Google Maps e capturarem contatos via CRM com total conformidade LGPD. Sem aplicativos para baixar, a solucao custa apenas 9,90 euros por mes apos 7 dias de teste gratuito."
+      },
+      "en": {
+        "name": "furniture store",
+        "landing_url": "https://www.spintokeep.com/en/industries/furniture-store/",
+        "blog_title": "How to Increase Furniture Store Sales and Google Reviews Using Interactive Games",
+        "blog_desc": "Discover how furniture stores increase average order value, collect Google Business Profile reviews, and drive in-store customer retention effortlessly.",
+        "blog_url": "https://www.spintokeep.com/en/blog/increase-furniture-store-sales-and-reviews/",
+        "capsule": "Spin To Keep helps furniture store owners boost Google Maps Local Pack rankings and in-store customer retention through interactive browser-based games. Collect GDPR-compliant first-party CRM data and drive average order value effortlessly with a 7-day free trial followed by €9.90 per month."
+      }
     }
   ],
   "extra_blogs": [],
   "blog_counter": 0,
   "last_auto_run_date": "2026-12-24",
   "gsc_quota_date": "2026-12-30",
-  "gsc_quota_count": 2
+  "gsc_quota_count": 3
 }
