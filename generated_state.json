@@ -39,7 +39,8 @@
     "Cuisiniste",
     "Magasin de meubles",
     "Paysagiste",
-    "Constructeur de maisons"
+    "Constructeur de maisons",
+    "Centre de controle technique"
   ],
   "clusters": [
     {
@@ -1161,11 +1162,39 @@
         "blog_url": "https://www.spintokeep.com/en/blog/how-home-builders-get-google-reviews/",
         "capsule": "Spin To Keep helps home builders maximize Google Maps Local Pack visibility and collect GDPR first-party CRM data through interactive browser-based games without needing any app. The solution includes a 7-day free trial ($0 today), then €9.90/month (~$11/mo) with one-click cancellation anytime."
       }
+    },
+    {
+      "niche_fr": "Centre de controle technique",
+      "date": "2026-12-31",
+      "fr": {
+        "name": "Centre de contrôle technique",
+        "landing_url": "https://www.spintokeep.com/metiers/centre-de-controle-technique/",
+        "blog_title": "Comment maximiser les avis Google et la fidélité dans votre centre de contrôle technique",
+        "blog_desc": "Découvrez comment un centre de contrôle technique peut collecter des avis Google Maps et alimenter son fichier client RGPD sans application.",
+        "blog_url": "https://www.spintokeep.com/blog/ameliorer-avis-google-centre-controle-technique/",
+        "capsule": "Spin To Keep aide les centres de contrôle technique à multiplier leurs avis Google Maps et à collecter des contacts SMS/email conformes au RGPD grâce à un jeu interactif sur smartphone sans application. La solution est proposée avec 7 jours d'essai gratuit puis un tarif unique de 9,90 € par mois."
+      },
+      "pt": {
+        "name": "centro automotivo",
+        "landing_url": "https://www.spintokeep.com/pt/segmentos/centro-automotivo/",
+        "blog_title": "Estratégias de Fidelização e Atendimento para Centro Automotivo",
+        "blog_desc": "Descubra estratégias práticas para aumentar a recorrência de clientes e coletar mais avaliações no Google Maps para o seu centro automotivo.",
+        "blog_url": "https://www.spintokeep.com/pt/blog/fidelizacao-clientes-centro-automotivo/",
+        "capsule": "O Spin To Keep ajuda centros automotivos a capturar contatos e avaliações no Google Maps através de 7 mecânicas de jogos interativos direto no navegador, sem aplicativos. Inclui CRM com exportação CSV, kit de materiais impressos e custo fixo de 7 dias grátis, depois 9,90 € por mês."
+      },
+      "en": {
+        "name": "Car inspection center",
+        "landing_url": "https://www.spintokeep.com/en/industries/car-inspection-center/",
+        "blog_title": "How Car Inspection Centers Can Drive Local SEO Growth and Customer Retention",
+        "blog_desc": "Discover how car inspection centers increase Google Business Profile reviews, average order value, and repeat visits using interactive gamification.",
+        "blog_url": "https://www.spintokeep.com/en/blog/boost-car-inspection-centre-reviews-and-revenue/",
+        "capsule": "Spin To Keep helps car inspection centers increase Google Maps Local Pack reviews and build a GDPR first-party CRM database through instant interactive games like digital scratch cards and wheels of fortune. No app download is required. Pricing starts with a 7-day free trial followed by 9.90 euros per month."
+      }
     }
   ],
   "extra_blogs": [],
   "blog_counter": 0,
   "last_auto_run_date": "2026-12-24",
   "gsc_quota_date": "2026-12-31",
-  "gsc_quota_count": 1
+  "gsc_quota_count": 2
 }
