@@ -1,5 +1,5 @@
 {
-  "matrix_cursor": 11,
+  "matrix_cursor": 12,
   "history": [
     {
       "date": "2026-12-28",
@@ -333,37 +333,72 @@
           "status": "ok"
         }
       ]
+    },
+    {
+      "date": "2026-12-31",
+      "slot": "SLOT_1",
+      "due_at_utc": "2026-12-31T11:15:00.000Z",
+      "schedule_phase": "SLOT_1 • Jeudi midi (pré-pic 13h) • Programmé à l'heure optimale 12h15 (Europe/Paris) [INSTAGRAM+LINKEDIN+TIKTOK+YOUTUBE]",
+      "sector": "fleuriste",
+      "angle": "SOULAGER_EQUIPE_VENTE",
+      "hook_style": "CADEAU_PROCHAINE_VISITE",
+      "voice_persona": "HOMME_FONDATEUR",
+      "music_mood": "UPBEAT_DRIVE_120",
+      "opening_line": "Dans votre boutique de fleurs, réclamer un avis Google en caisse est souvent inconfortable",
+      "broll_mode": "Pixabay Thematic HD (florist) + Pixabay Thematic HD (roses bouquet)",
+      "voice_engine": "Gemini Expressive TTS (gemini-2.5-flash-preview-tts • Puck)",
+      "size_mb": 4.33,
+      "dry_run": false,
+      "buffer_results": [
+        {
+          "service": "tiktok",
+          "channel": "spintokeep",
+          "mode": "scheduled_2026-12-31T11:15:00.000Z",
+          "due_at": "2026-12-31T11:15:00.000Z",
+          "post_id": "6b35fa33897ea29066eb75e9",
+          "status": "ok"
+        },
+        {
+          "service": "linkedin",
+          "channel": "Spin To Keep",
+          "mode": "scheduled_2026-12-31T11:15:00.000Z",
+          "due_at": "2026-12-31T11:15:00.000Z",
+          "post_id": "6b35fa3f897ea29066eb785c",
+          "status": "ok"
+        }
+      ]
     }
   ],
   "used_broll_ids": [
-    "pixabay_129165",
-    "pixabay_177412",
-    "pixabay_58444",
-    "pixabay_103255",
-    "pixabay_39763",
-    "pixabay_79570",
+    "pixabay_233390",
     "pixabay_149935",
     "pixabay_910",
     "pixabay_2339",
-    "pixabay_209456",
+    "pixabay_103255",
     "pixabay_10808",
-    "pixabay_59291",
-    "pixabay_162122",
-    "pixabay_1192",
-    "pixabay_233390",
     "pixabay_177415",
-    "pixabay_1360",
-    "pixabay_254753",
+    "pixabay_129165",
+    "pixabay_86748",
+    "pixabay_39763",
     "pixabay_43653",
-    "pixabay_80139"
+    "pixabay_209456",
+    "pixabay_13386",
+    "pixabay_80139",
+    "pixabay_177412",
+    "pixabay_1360",
+    "pixabay_58444",
+    "pixabay_162122",
+    "pixabay_254753",
+    "pixabay_1192",
+    "pixabay_79570",
+    "pixabay_59291"
   ],
-  "last_run_date": "2026-12-30",
+  "last_run_date": "2026-12-31",
   "first_live_date": "2026-12-28",
   "daily_slots_done": {
-    "date": "2026-12-30",
+    "date": "2026-12-31",
     "slots": [
-      "SLOT_1",
-      "SLOT_2"
+      "SLOT_1"
     ]
   }
 }
