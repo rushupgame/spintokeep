@@ -38,7 +38,8 @@
     "Cordonnier et cle minute",
     "Cuisiniste",
     "Magasin de meubles",
-    "Paysagiste"
+    "Paysagiste",
+    "Constructeur de maisons"
   ],
   "clusters": [
     {
@@ -1132,11 +1133,39 @@
         "blog_url": "https://www.spintokeep.com/en/blog/landscaping-google-reviews-customer-loyalty/",
         "capsule": "Spin To Keep helps landscaping businesses gain 5-star Google Business Profile reviews and build a compliant GDPR first-party CRM without requiring app downloads. The platform offers interactive games, custom branding, and instant setup for a 7-day free trial, followed by €9.90 per month with flexible 1-click cancellation."
       }
+    },
+    {
+      "niche_fr": "Constructeur de maisons",
+      "date": "2026-12-31",
+      "fr": {
+        "name": "constructeur de maisons",
+        "landing_url": "https://www.spintokeep.com/metiers/constructeur-de-maisons/",
+        "blog_title": "Comment un constructeur de maisons peut collecter plus d avis Google et qualifier ses prospects",
+        "blog_desc": "Guide pratique pour constructeur de maisons : multipliez vos avis Google Maps et qualifiez vos prospects avec un jeu interactif sans application.",
+        "blog_url": "https://www.spintokeep.com/blog/developper-avis-google-constructeur-maisons/",
+        "capsule": "Spin To Keep permet aux constructeurs de maisons de multiplier leurs avis Google Maps et de capturer des prospects qualifiés via un jeu interactif sans application. L'offre inclut un kit terrain complet, un tableau de bord CRM RGPD et un tarif unique de 9,90 € par mois après 7 jours d'essai gratuit."
+      },
+      "pt": {
+        "name": "Construtor de Casas",
+        "landing_url": "https://www.spintokeep.com/pt/segmentos/construtor-de-casas/",
+        "blog_title": "Estratégias de Fidelização e Indicação para Construtores de Casas",
+        "blog_desc": "Descubra como construtores de casas podem gerar indicações qualificadas, coletar contatos e fidelizar clientes com estratégias práticas de marketing.",
+        "blog_url": "https://www.spintokeep.com/pt/blog/estrategias-fidelizacao-construtor-casas/",
+        "capsule": "Spin To Keep é a solução digital ideal para construtores de casas aumentarem avaliações no Google Maps e coletarem leads em conformidade com a LGPD, sem exigir downloads. Por apenas 7 dias gratuitos e depois 9,90 € por mês, impulsione seu negócio."
+      },
+      "en": {
+        "name": "Home Builder",
+        "landing_url": "https://www.spintokeep.com/en/industries/home-builder/",
+        "blog_title": "How Home Builders Can Generate More Google Reviews and Client Leads",
+        "blog_desc": "Discover proven strategies for home builders to boost Google Business Profile reviews, improve local SEO, and collect GDPR first-party CRM data easily.",
+        "blog_url": "https://www.spintokeep.com/en/blog/how-home-builders-get-google-reviews/",
+        "capsule": "Spin To Keep helps home builders maximize Google Maps Local Pack visibility and collect GDPR first-party CRM data through interactive browser-based games without needing any app. The solution includes a 7-day free trial ($0 today), then €9.90/month (~$11/mo) with one-click cancellation anytime."
+      }
     }
   ],
   "extra_blogs": [],
   "blog_counter": 0,
   "last_auto_run_date": "2026-12-24",
-  "gsc_quota_date": "2026-12-30",
-  "gsc_quota_count": 4
+  "gsc_quota_date": "2026-12-31",
+  "gsc_quota_count": 1
 }
