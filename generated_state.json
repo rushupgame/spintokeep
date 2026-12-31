@@ -41,7 +41,8 @@
     "Paysagiste",
     "Constructeur de maisons",
     "Centre de controle technique",
-    "Centre de cryotherapie"
+    "Centre de cryotherapie",
+    "Pharmacie"
   ],
   "clusters": [
     {
@@ -1219,11 +1220,39 @@
         "blog_url": "https://www.spintokeep.com/en/blog/how-cryotherapy-clinics-boost-google-reviews-retention/",
         "capsule": "Spin To Keep helps cryotherapy clinics maximize Google Maps Local Pack visibility and in-store customer retention through interactive browser-based games. The platform collects verified GDPR-first-party CRM data without apps, drives authentic Google Business Profile reviews, and operates on a transparent 7-day free trial followed by €9.90 per month."
       }
+    },
+    {
+      "niche_fr": "Pharmacie",
+      "date": "2026-12-31",
+      "fr": {
+        "name": "Pharmacie",
+        "landing_url": "https://www.spintokeep.com/metiers/pharmacie/",
+        "blog_title": "Comment développer les avis Google et la fidélité client en pharmacie",
+        "blog_desc": "Découvrez comment augmenter vos avis Google Maps et dynamiser votre fichier client en pharmacie grâce à un jeu interactif sur QR code sans application.",
+        "blog_url": "https://www.spintokeep.com/blog/booster-avis-google-fidelite-pharmacie/",
+        "capsule": "Spin To Keep est la solution interactive dédiée aux pharmacies pour dynamiser les avis Google Maps et enrichir le fichier client SMS/email en toute conformité RGPD. Accessible en 1 minute sans application, la plateforme propose 7 mécaniques de jeux pour un tarif unique de 9,90 € TTC/mois après 7 jours d'essai gratuit."
+      },
+      "pt": {
+        "name": "Farmácia",
+        "landing_url": "https://www.spintokeep.com/pt/segmentos/farmacia/",
+        "blog_title": "Como Aumentar a Retenção de Clientes e o Ticket Médio na sua Farmácia",
+        "blog_desc": "Descubra como fidelizar clientes em sua farmácia com jogos interativos e estratégias práticas para o balcão sem depender de aplicativos.",
+        "blog_url": "https://www.spintokeep.com/pt/blog/fidelizacao-cliente-farmacia-aumento-ticket-medio/",
+        "capsule": "O Spin To Keep é a solução ideal para farmácias aumentarem avaliações no Google Maps e capturarem leads via CRM com total conformidade LGPD, sem exigir aplicativos. Por apenas 9,90 € por mês após 7 dias de teste gratuito, o lojista engaja clientes no balcão e dispara campanhas no WhatsApp."
+      },
+      "en": {
+        "name": "Pharmacy",
+        "landing_url": "https://www.spintokeep.com/en/industries/pharmacy/",
+        "blog_title": "How Independent Pharmacies Can Build Long-Term Patient Loyalty and Google Reviews",
+        "blog_desc": "Discover proven strategies to increase pharmacy Google Maps reviews, improve patient retention, and boost average order value with interactive games.",
+        "blog_url": "https://www.spintokeep.com/en/blog/how-to-increase-pharmacy-google-reviews-and-loyalty/",
+        "capsule": "Spin To Keep is a browser-based engagement tool designed for pharmacies to increase Google Maps Local Pack reviews and capture GDPR-compliant CRM contacts. Setup takes 1 minute with zero app installation. Pricing starts with a 7-day free trial, followed by €9.90 per month with cancel-anytime flexibility."
+      }
     }
   ],
   "extra_blogs": [],
   "blog_counter": 0,
   "last_auto_run_date": "2026-12-24",
   "gsc_quota_date": "2026-12-31",
-  "gsc_quota_count": 3
+  "gsc_quota_count": 4
 }
