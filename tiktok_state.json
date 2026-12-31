@@ -1,5 +1,5 @@
 {
-  "matrix_cursor": 12,
+  "matrix_cursor": 13,
   "history": [
     {
       "date": "2026-12-28",
@@ -367,38 +367,67 @@
           "status": "ok"
         }
       ]
+    },
+    {
+      "date": "2026-12-31",
+      "slot": "SLOT_2",
+      "due_at_utc": "2026-12-31T18:30:00.000Z",
+      "schedule_phase": "SLOT_2 • Jeudi soir (remontée pré-week-end) • Programmé à l'heure optimale 19h30 (Europe/Paris) [INSTAGRAM+TIKTOK+YOUTUBE]",
+      "sector": "salle-de-sport",
+      "angle": "BOOST_ABONNES_RESEAUX",
+      "hook_style": "QUESTION_SIMPLE",
+      "voice_persona": "FEMME_UGC",
+      "music_mood": "POP_SUNNY_116",
+      "opening_line": "Vos membres repartent-ils de votre salle de sport sans laisser d'avis Google",
+      "broll_mode": "Pixabay Thematic HD (gym workout) + Pixabay Thematic HD (crossfit)",
+      "voice_engine": "Gemini Expressive TTS (gemini-2.5-flash-preview-tts • Aoede)",
+      "size_mb": 4.23,
+      "dry_run": false,
+      "buffer_results": [
+        {
+          "service": "tiktok",
+          "channel": "spintokeep",
+          "mode": "scheduled_2026-12-31T18:30:00.000Z",
+          "due_at": "2026-12-31T18:30:00.000Z",
+          "post_id": "6b3656592d966fc1e332c9a7",
+          "status": "ok"
+        }
+      ]
     }
   ],
   "used_broll_ids": [
-    "pixabay_233390",
-    "pixabay_149935",
-    "pixabay_910",
-    "pixabay_2339",
-    "pixabay_103255",
-    "pixabay_10808",
-    "pixabay_177415",
     "pixabay_129165",
-    "pixabay_86748",
-    "pixabay_39763",
-    "pixabay_43653",
-    "pixabay_209456",
-    "pixabay_13386",
+    "pixabay_149935",
     "pixabay_80139",
+    "pixabay_233390",
+    "pixabay_177415",
     "pixabay_177412",
-    "pixabay_1360",
-    "pixabay_58444",
-    "pixabay_162122",
-    "pixabay_254753",
-    "pixabay_1192",
     "pixabay_79570",
-    "pixabay_59291"
+    "pixabay_910",
+    "pixabay_162122",
+    "pixabay_2339",
+    "pixabay_58444",
+    "pixabay_43653",
+    "pixabay_254753",
+    "pixabay_86748",
+    "pixabay_13386",
+    "pixabay_103255",
+    "pixabay_65163",
+    "pixabay_39763",
+    "pixabay_1192",
+    "pixabay_320311",
+    "pixabay_59291",
+    "pixabay_1360",
+    "pixabay_10808",
+    "pixabay_209456"
   ],
   "last_run_date": "2026-12-31",
   "first_live_date": "2026-12-28",
   "daily_slots_done": {
     "date": "2026-12-31",
     "slots": [
-      "SLOT_1"
+      "SLOT_1",
+      "SLOT_2"
     ]
   }
 }
