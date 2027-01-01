@@ -5,9 +5,16 @@
     <link>https://www.spintokeep.com/blog/</link>
     <description>Guides pratiques et stratégies terrain pour commerçants : récolter plus d&#x27;avis Google Maps, choisir des lots rentables et fidéliser vos clients en boutique par QR code.</description>
     <language>fr</language>
-    <lastBuildDate>Fri, 01 Jan 2027 11:35:58 GMT</lastBuildDate>
+    <lastBuildDate>Fri, 01 Jan 2027 11:45:05 GMT</lastBuildDate>
     <atom:link href="https://www.spintokeep.com/blog/feed.xml" rel="self" type="application/rss+xml"/>
     <atom:link href="https://pubsubhubbub.appspot.com/" rel="hub"/>
+    <item>
+      <title>Comment moderniser l&#x27;accueil et collecter des avis Google dans votre laboratoire d&#x27;analyses</title>
+      <link>https://www.spintokeep.com/blog/ameliorer-avis-google-laboratoire-analyses/</link>
+      <guid isPermaLink="true">https://www.spintokeep.com/blog/ameliorer-avis-google-laboratoire-analyses/</guid>
+      <description>Découvrez comment optimiser vos avis Google Maps et dynamiser votre salle d&#x27;attente en laboratoire d&#x27;analyses grâce au jeu interactif en ligne.</description>
+      <pubDate>Fri, 01 Jan 2027 06:00:00 GMT</pubDate>
+    </item>
     <item>
       <title>Guide complet : optimiser la e-réputation et l&#x27;expérience patient en clinique vétérinaire</title>
       <link>https://www.spintokeep.com/blog/ameliorer-avis-google-clinique-veterinaire/</link>
@@ -244,13 +251,6 @@
       <link>https://www.spintokeep.com/blog/developper-fichiers-clients-centre-epilation-laser/</link>
       <guid isPermaLink="true">https://www.spintokeep.com/blog/developper-fichiers-clients-centre-epilation-laser/</guid>
       <description>Découvrez comment booster les avis Google Maps et collecter des e-mails RGPD dans votre centre d&#x27;épilation laser sans application à télécharger.</description>
-      <pubDate>Thu, 24 Dec 2026 06:00:00 GMT</pubDate>
-    </item>
-    <item>
-      <title>Strategies pour developper la visibilite locale et la fidelisation d un salon de tatouage</title>
-      <link>https://www.spintokeep.com/blog/developper-avis-google-salon-tatouage/</link>
-      <guid isPermaLink="true">https://www.spintokeep.com/blog/developper-avis-google-salon-tatouage/</guid>
-      <description>Guide expert pour collecter des avis Google Maps et fidéliser vos clients en salon de tatouage grâce à une animation QR code interactive et conforme RGPD.</description>
       <pubDate>Thu, 24 Dec 2026 06:00:00 GMT</pubDate>
     </item>
   </channel>

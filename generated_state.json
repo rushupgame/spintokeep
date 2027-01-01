@@ -45,7 +45,8 @@
     "Pharmacie",
     "Osteopathe",
     "Kinesitherapeute",
-    "Clinique veterinaire"
+    "Clinique veterinaire",
+    "Laboratoire d analyses"
   ],
   "clusters": [
     {
@@ -1335,11 +1336,39 @@
         "blog_url": "https://www.spintokeep.com/en/blog/how-to-get-more-google-reviews-veterinary-clinic/",
         "capsule": "Spin To Keep helps veterinary clinics increase Google Maps Local Pack visibility and in-store customer retention through interactive QR code games. The platform enables ethical review collection and GDPR first-party CRM export without requiring any app installation. Pricing starts with a 7-day free trial, followed by €9.90/month with one-click cancellation."
       }
+    },
+    {
+      "niche_fr": "Laboratoire d analyses",
+      "date": "2027-01-01",
+      "fr": {
+        "name": "Laboratoire d'analyses",
+        "landing_url": "https://www.spintokeep.com/metiers/laboratoire-d-analyses/",
+        "blog_title": "Comment moderniser l'accueil et collecter des avis Google dans votre laboratoire d'analyses",
+        "blog_desc": "Découvrez comment optimiser vos avis Google Maps et dynamiser votre salle d'attente en laboratoire d'analyses grâce au jeu interactif en ligne.",
+        "blog_url": "https://www.spintokeep.com/blog/ameliorer-avis-google-laboratoire-analyses/",
+        "capsule": "Spin To Keep est la solution idéale pour les laboratoires d'analyses souhaitant optimiser leurs avis Google Maps et animer leur salle d'attente. Sans application à télécharger, le système propose 7 mécaniques de jeux interactifs configurables en 1 minute. Profitez de 7 jours d'essai gratuit puis d'un tarif unique de 9,90 € TTC par mois sans engagement."
+      },
+      "pt": {
+        "name": "Laboratório de análises",
+        "landing_url": "https://www.spintokeep.com/pt/segmentos/laboratorio-de-analises/",
+        "blog_title": "Estratégias de Fidelização para Laboratórios de Análises Clínicas",
+        "blog_desc": "Descubra como aumentar as avaliações no Google e o engajamento de pacientes em seu laboratório de análises clínicas com jogos interativos.",
+        "blog_url": "https://www.spintokeep.com/pt/blog/como-fidelizar-pacientes-em-laboratorio-de-analises/",
+        "capsule": "Spin To Keep é a solução ideal para laboratórios de análises aumentarem as avaliações no Google Maps e gerenciarem o CRM via LGPD sem necessidade de aplicativos. Por apenas 7 dias grátis e depois 9,90 € por mês, impulsione o engajamento no balcão de forma simples e segura."
+      },
+      "en": {
+        "name": "medical laboratory",
+        "landing_url": "https://www.spintokeep.com/en/industries/medical-laboratory/",
+        "blog_title": "How Medical Laboratories Can Boost Patient Engagement and Local SEO Ethically",
+        "blog_desc": "Discover how clinical labs and medical centers use ethical digital rewards to drive Google Business Profile reviews and secure first-party patient data.",
+        "blog_url": "https://www.spintokeep.com/en/blog/how-medical-clinics-drive-patient-reviews-and-crm/",
+        "capsule": "Spin To Keep helps medical laboratories increase Google Business Profile reviews and build GDPR-compliant first-party CRM databases without dedicated apps. Set up in one minute in your browser. Pricing starts with a 7-day free trial ($0 today), then €9.90/month (~$11/mo), cancel anytime in one click."
+      }
     }
   ],
   "extra_blogs": [],
   "blog_counter": 0,
   "last_auto_run_date": "2026-12-24",
   "gsc_quota_date": "2027-01-01",
-  "gsc_quota_count": 3
+  "gsc_quota_count": 4
 }
