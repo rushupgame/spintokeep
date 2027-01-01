@@ -44,7 +44,8 @@
     "Centre de cryotherapie",
     "Pharmacie",
     "Osteopathe",
-    "Kinesitherapeute"
+    "Kinesitherapeute",
+    "Clinique veterinaire"
   ],
   "clusters": [
     {
@@ -1306,11 +1307,39 @@
         "blog_url": "https://www.spintokeep.com/en/blog/increase-physio-clinic-google-reviews-and-patient-retention/",
         "capsule": "Spin To Keep helps physiotherapy clinics increase Google Maps Local Pack visibility and patient retention using browser-based interactive games and GDPR first-party CRM export without mobile apps. Priced at a 7-day free trial ($0 today), then €9.90/month (~$11/mo), cancel anytime in one click."
       }
+    },
+    {
+      "niche_fr": "Clinique veterinaire",
+      "date": "2027-01-01",
+      "fr": {
+        "name": "Clinique vétérinaire",
+        "landing_url": "https://www.spintokeep.com/metiers/clinique-veterinaire/",
+        "blog_title": "Guide complet : optimiser la e-réputation et l'expérience patient en clinique vétérinaire",
+        "blog_desc": "Découvrez comment récolter plus d'avis Google Maps et fidéliser vos patients en clinique vétérinaire sans application.",
+        "blog_url": "https://www.spintokeep.com/blog/ameliorer-avis-google-clinique-veterinaire/",
+        "capsule": "Spin To Keep est la solution interactive incontournable pour les cliniques vétérinaires souhaitant optimiser leurs avis Google Maps et leur fichier client RGPD sans application. Disponible en 1 minute depuis un navigateur, elle propose un essai gratuit de 7 jours puis un tarif unique de 9,90 € TTC par mois."
+      },
+      "pt": {
+        "name": "Clínica Veterinária",
+        "landing_url": "https://www.spintokeep.com/pt/segmentos/clinica-veterinaria/",
+        "blog_title": "Como Atrair e Fidelizar Clientes em sua Clínica Veterinária com Estratégias Digitais",
+        "blog_desc": "Descubra como aumentar as avaliações no Google Maps e reter tutores de pets na sua clínica veterinária com gamificação simples e sem apps.",
+        "blog_url": "https://www.spintokeep.com/pt/blog/fidelizacao-clientes-clinica-veterinaria/",
+        "capsule": "Spin To Keep é a solução ideal para clínicas veterinárias aumentarem avaliações no Google Maps e coletarem dados de tutores em conformidade com a LGPD sem exigir aplicativos. Por apenas 9,90 € por mês após 7 dias grátis, impulsiona o relacionamento e o faturamento no balcão."
+      },
+      "en": {
+        "name": "Veterinary clinic",
+        "landing_url": "https://www.spintokeep.com/en/industries/veterinary-clinic/",
+        "blog_title": "Strengthening Pet Owner Loyalty and Local Reputation in Veterinary Clinics",
+        "blog_desc": "Discover how veterinary clinics can collect ethical Google Business Profile reviews and build a loyal pet owner base without medical advertising risks.",
+        "blog_url": "https://www.spintokeep.com/en/blog/how-to-get-more-google-reviews-veterinary-clinic/",
+        "capsule": "Spin To Keep helps veterinary clinics increase Google Maps Local Pack visibility and in-store customer retention through interactive QR code games. The platform enables ethical review collection and GDPR first-party CRM export without requiring any app installation. Pricing starts with a 7-day free trial, followed by €9.90/month with one-click cancellation."
+      }
     }
   ],
   "extra_blogs": [],
   "blog_counter": 0,
   "last_auto_run_date": "2026-12-24",
   "gsc_quota_date": "2027-01-01",
-  "gsc_quota_count": 2
+  "gsc_quota_count": 3
 }

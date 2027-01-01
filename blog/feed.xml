@@ -5,9 +5,16 @@
     <link>https://www.spintokeep.com/blog/</link>
     <description>Guides pratiques et stratégies terrain pour commerçants : récolter plus d&#x27;avis Google Maps, choisir des lots rentables et fidéliser vos clients en boutique par QR code.</description>
     <language>fr</language>
-    <lastBuildDate>Fri, 01 Jan 2027 07:35:48 GMT</lastBuildDate>
+    <lastBuildDate>Fri, 01 Jan 2027 11:35:58 GMT</lastBuildDate>
     <atom:link href="https://www.spintokeep.com/blog/feed.xml" rel="self" type="application/rss+xml"/>
     <atom:link href="https://pubsubhubbub.appspot.com/" rel="hub"/>
+    <item>
+      <title>Guide complet : optimiser la e-réputation et l&#x27;expérience patient en clinique vétérinaire</title>
+      <link>https://www.spintokeep.com/blog/ameliorer-avis-google-clinique-veterinaire/</link>
+      <guid isPermaLink="true">https://www.spintokeep.com/blog/ameliorer-avis-google-clinique-veterinaire/</guid>
+      <description>Découvrez comment récolter plus d&#x27;avis Google Maps et fidéliser vos patients en clinique vétérinaire sans application.</description>
+      <pubDate>Fri, 01 Jan 2027 06:00:00 GMT</pubDate>
+    </item>
     <item>
       <title>Comment développer les avis Google Maps et le lien patient en kinésithérapie</title>
       <link>https://www.spintokeep.com/blog/ameliorer-avis-google-cabinet-kinesitherapie/</link>
@@ -244,13 +251,6 @@
       <link>https://www.spintokeep.com/blog/developper-avis-google-salon-tatouage/</link>
       <guid isPermaLink="true">https://www.spintokeep.com/blog/developper-avis-google-salon-tatouage/</guid>
       <description>Guide expert pour collecter des avis Google Maps et fidéliser vos clients en salon de tatouage grâce à une animation QR code interactive et conforme RGPD.</description>
-      <pubDate>Thu, 24 Dec 2026 06:00:00 GMT</pubDate>
-    </item>
-    <item>
-      <title>Stratégie de fidélisation et avis Google pour boutique de bubble tea</title>
-      <link>https://www.spintokeep.com/blog/booster-avis-google-bubble-tea/</link>
-      <guid isPermaLink="true">https://www.spintokeep.com/blog/booster-avis-google-bubble-tea/</guid>
-      <description>Guide pratique pour augmenter vos avis Google Maps et dynamiser la fidélité client de votre boutique de bubble tea sans application complexe.</description>
       <pubDate>Thu, 24 Dec 2026 06:00:00 GMT</pubDate>
     </item>
   </channel>
