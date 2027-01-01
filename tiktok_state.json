@@ -1,5 +1,5 @@
 {
-  "matrix_cursor": 13,
+  "matrix_cursor": 14,
   "history": [
     {
       "date": "2026-12-28",
@@ -393,41 +393,76 @@
           "status": "ok"
         }
       ]
+    },
+    {
+      "date": "2027-01-01",
+      "slot": "SLOT_1",
+      "due_at_utc": "2027-01-01T10:45:00.000Z",
+      "schedule_phase": "SLOT_1 • Vendredi avant-rush de midi • Programmé à l'heure optimale 11h45 (Europe/Paris) [INSTAGRAM+LINKEDIN+TIKTOK+YOUTUBE]",
+      "sector": "bar-a-ongles",
+      "angle": "ROI_1_CLIENT_REMBOURSE",
+      "hook_style": "SCENE_COMPTOIR",
+      "voice_persona": "HOMME_FONDATEUR",
+      "music_mood": "GROOVE_WARM_112",
+      "opening_line": "Au moment de payer dans votre salon de manucure, vos clientes tournent cette roue sur leur téléphone",
+      "broll_mode": "Pixabay Thematic HD (manicure) + Pixabay Thematic HD (hands manicure)",
+      "voice_engine": "Gemini Expressive TTS (gemini-2.5-flash-preview-tts • Puck)",
+      "size_mb": 4.46,
+      "dry_run": false,
+      "buffer_results": [
+        {
+          "service": "tiktok",
+          "channel": "spintokeep",
+          "mode": "scheduled_2027-01-01T10:45:00.000Z",
+          "due_at": "2027-01-01T10:45:00.000Z",
+          "post_id": "6b374bc6bb0f54f22d4883aa",
+          "status": "ok"
+        },
+        {
+          "service": "linkedin",
+          "channel": "Spin To Keep",
+          "mode": "scheduled_2027-01-01T10:45:00.000Z",
+          "due_at": "2027-01-01T10:45:00.000Z",
+          "post_id": "6b374bd2bb0f54f22d48853a",
+          "status": "ok"
+        }
+      ]
     }
   ],
   "used_broll_ids": [
-    "pixabay_129165",
-    "pixabay_149935",
-    "pixabay_80139",
-    "pixabay_233390",
-    "pixabay_177415",
-    "pixabay_177412",
-    "pixabay_79570",
-    "pixabay_910",
-    "pixabay_162122",
-    "pixabay_2339",
     "pixabay_58444",
-    "pixabay_43653",
-    "pixabay_254753",
     "pixabay_86748",
+    "pixabay_121286",
+    "pixabay_121298",
+    "pixabay_129165",
+    "pixabay_320311",
+    "pixabay_233390",
+    "pixabay_10808",
+    "pixabay_80139",
+    "pixabay_43653",
+    "pixabay_1360",
     "pixabay_13386",
-    "pixabay_103255",
+    "pixabay_2339",
+    "pixabay_177412",
+    "pixabay_209456",
     "pixabay_65163",
+    "pixabay_254753",
+    "pixabay_103255",
+    "pixabay_59291",
+    "pixabay_177415",
+    "pixabay_79570",
+    "pixabay_162122",
     "pixabay_39763",
     "pixabay_1192",
-    "pixabay_320311",
-    "pixabay_59291",
-    "pixabay_1360",
-    "pixabay_10808",
-    "pixabay_209456"
+    "pixabay_149935",
+    "pixabay_910"
   ],
-  "last_run_date": "2026-12-31",
+  "last_run_date": "2027-01-01",
   "first_live_date": "2026-12-28",
   "daily_slots_done": {
-    "date": "2026-12-31",
+    "date": "2027-01-01",
     "slots": [
-      "SLOT_1",
-      "SLOT_2"
+      "SLOT_1"
     ]
   }
 }
