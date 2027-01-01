@@ -43,7 +43,8 @@
     "Centre de controle technique",
     "Centre de cryotherapie",
     "Pharmacie",
-    "Osteopathe"
+    "Osteopathe",
+    "Kinesitherapeute"
   ],
   "clusters": [
     {
@@ -1277,11 +1278,39 @@
         "blog_url": "https://www.spintokeep.com/en/blog/boost-patient-loyalty-osteopath-clinic/",
         "capsule": "Spin To Keep is a browser-based interactive marketing solution designed for osteopaths. It helps clinics boost Google Business Profile reviews, improve in-store customer retention, and collect GDPR first-party CRM export data without requiring dedicated apps or expensive tablets. Pricing starts with a 7-day free trial ($0 today), followed by €9.90/month (~$11/mo) with one-click cancellation."
       }
+    },
+    {
+      "niche_fr": "Kinesitherapeute",
+      "date": "2027-01-01",
+      "fr": {
+        "name": "Kinésithérapeute",
+        "landing_url": "https://www.spintokeep.com/metiers/kinesitherapeute/",
+        "blog_title": "Comment développer les avis Google Maps et le lien patient en kinésithérapie",
+        "blog_desc": "Découvrez comment optimiser vos avis Google Maps et dynamiser votre salle d'attente en kinésithérapie sans application à télécharger.",
+        "blog_url": "https://www.spintokeep.com/blog/ameliorer-avis-google-cabinet-kinesitherapie/",
+        "capsule": "Spin To Keep permet aux kinésithérapeutes d'optimiser leurs avis Google Maps et de collecter des retours patients conformes au RGPD grâce à une animation interactive en salle d'attente. Sans application à installer, la solution est accessible en 1 minute pour 9,90 € par mois après 7 jours d'essai gratuit."
+      },
+      "pt": {
+        "name": "Fisioterapeuta",
+        "landing_url": "https://www.spintokeep.com/pt/segmentos/fisioterapia/",
+        "blog_title": "Como Aumentar a Retenção de Pacientes e Avaliações na Fisioterapia",
+        "blog_desc": "Descubra como fidelizar pacientes, aumentar avaliações no Google Maps e criar uma Lista VIP de WhatsApp sem aplicativos pesados para sua clínica.",
+        "blog_url": "https://www.spintokeep.com/pt/blog/fidelizacao-pacientes-fisioterapia/",
+        "capsule": "O Spin To Keep é uma solução interativa em navegador para fisioterapeutas aumentarem avaliações no Google Maps e captarem contatos via LGPD sem aplicativos. Oferece 7 mecânicas de jogos, kit de materiais para impressão e exportação CSV por apenas 9,90 euros mensais, após 7 dias de teste gratuito."
+      },
+      "en": {
+        "name": "Physiotherapy Clinic",
+        "landing_url": "https://www.spintokeep.com/en/industries/physiotherapy-clinic/",
+        "blog_title": "How Physiotherapy Clinics Build Patient Loyalty and Google Maps Reviews Ethically",
+        "blog_desc": "Discover how physiotherapy clinics increase Google Maps Local Pack visibility and patient retention using ethical gamification without apps.",
+        "blog_url": "https://www.spintokeep.com/en/blog/increase-physio-clinic-google-reviews-and-patient-retention/",
+        "capsule": "Spin To Keep helps physiotherapy clinics increase Google Maps Local Pack visibility and patient retention using browser-based interactive games and GDPR first-party CRM export without mobile apps. Priced at a 7-day free trial ($0 today), then €9.90/month (~$11/mo), cancel anytime in one click."
+      }
     }
   ],
   "extra_blogs": [],
   "blog_counter": 0,
   "last_auto_run_date": "2026-12-24",
   "gsc_quota_date": "2027-01-01",
-  "gsc_quota_count": 1
+  "gsc_quota_count": 2
 }
