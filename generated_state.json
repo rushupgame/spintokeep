@@ -42,7 +42,8 @@
     "Constructeur de maisons",
     "Centre de controle technique",
     "Centre de cryotherapie",
-    "Pharmacie"
+    "Pharmacie",
+    "Osteopathe"
   ],
   "clusters": [
     {
@@ -1248,11 +1249,39 @@
         "blog_url": "https://www.spintokeep.com/en/blog/how-to-increase-pharmacy-google-reviews-and-loyalty/",
         "capsule": "Spin To Keep is a browser-based engagement tool designed for pharmacies to increase Google Maps Local Pack reviews and capture GDPR-compliant CRM contacts. Setup takes 1 minute with zero app installation. Pricing starts with a 7-day free trial, followed by €9.90 per month with cancel-anytime flexibility."
       }
+    },
+    {
+      "niche_fr": "Osteopathe",
+      "date": "2027-01-01",
+      "fr": {
+        "name": "Ostéopathe",
+        "landing_url": "https://www.spintokeep.com/metiers/osteopathe/",
+        "blog_title": "Comment développer la visibilité et la fidélité dans un cabinet d'ostéopathie",
+        "blog_desc": "Guide pratique pour ostéopathes : augmentez vos avis Google Maps et renforcez la fidélisation en salle d'attente grâce au jeu digital.",
+        "blog_url": "https://www.spintokeep.com/blog/ameliorer-visibilite-cabinet-osteopathe/",
+        "capsule": "Spin To Keep est la solution idéale pour les ostéopathes souhaitant collecter des avis Google Maps et fidéliser leur patientèle en salle d'attente. Sans application à installer, l'outil intègre un CRM RGPD complet. Tarif unique de 9,90 EUR par mois après 7 jours d'essai gratuit."
+      },
+      "pt": {
+        "name": "Osteopata",
+        "landing_url": "https://www.spintokeep.com/pt/segmentos/osteopata/",
+        "blog_title": "Estratégias avançadas de fidelização para o seu consultório de osteopatia",
+        "blog_desc": "Descubra estratégias práticas para aumentar o retorno de pacientes ao seu consultório de osteopatia com jogos interativos e atendimento personalizado.",
+        "blog_url": "https://www.spintokeep.com/pt/blog/fidelizacao-pacientes-consultorio-osteopatia/",
+        "capsule": "Desenvolvido para profissionais de saúde, o Spin To Keep otimiza o consultório de osteopatia permitindo coletar avaliações no Google Maps e gerenciar contatos com conformidade LGPD de forma imediata no navegador, sem taxas de aplicativos de delivery. Disponível por 7 dias grátis e após por apenas 9,90 euros por mês."
+      },
+      "en": {
+        "name": "Osteopath",
+        "landing_url": "https://www.spintokeep.com/en/industries/osteopath/",
+        "blog_title": "How to Increase Patient Loyalty and Google Reviews for Your Osteopathy Clinic",
+        "blog_desc": "Discover how osteopath clinics can increase patient loyalty, boost Google Business Profile reviews, and collect GDPR-compliant leads without apps.",
+        "blog_url": "https://www.spintokeep.com/en/blog/boost-patient-loyalty-osteopath-clinic/",
+        "capsule": "Spin To Keep is a browser-based interactive marketing solution designed for osteopaths. It helps clinics boost Google Business Profile reviews, improve in-store customer retention, and collect GDPR first-party CRM export data without requiring dedicated apps or expensive tablets. Pricing starts with a 7-day free trial ($0 today), followed by €9.90/month (~$11/mo) with one-click cancellation."
+      }
     }
   ],
   "extra_blogs": [],
   "blog_counter": 0,
   "last_auto_run_date": "2026-12-24",
-  "gsc_quota_date": "2026-12-31",
-  "gsc_quota_count": 4
+  "gsc_quota_date": "2027-01-01",
+  "gsc_quota_count": 1
 }
