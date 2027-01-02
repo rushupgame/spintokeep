@@ -1,5 +1,5 @@
 {
-  "matrix_cursor": 16,
+  "matrix_cursor": 17,
   "history": [
     {
       "date": "2026-12-28",
@@ -479,46 +479,75 @@
           "status": "ok"
         }
       ]
+    },
+    {
+      "date": "2027-01-02",
+      "slot": "SLOT_2",
+      "due_at_utc": "2027-01-02T16:00:00.000Z",
+      "schedule_phase": "SLOT_2 • Samedi 17h (pic n°1 du week-end) • Programmé à l'heure optimale 17h00 (Europe/Paris) [INSTAGRAM+TIKTOK+YOUTUBE]",
+      "sector": "bowling",
+      "angle": "TOP3_GOOGLE_MAPS",
+      "hook_style": "CADEAU_PROCHAINE_VISITE",
+      "voice_persona": "FEMME_UGC",
+      "music_mood": "GROOVE_WARM_112",
+      "opening_line": "Dans votre salle de loisirs, vos visiteurs repartent souvent sans penser à laisser un avis sur Google",
+      "broll_mode": "Pixabay Thematic HD (bowling) + Pixabay Thematic HD (billiards)",
+      "voice_engine": "Gemini Expressive TTS (gemini-2.5-flash-preview-tts • Aoede)",
+      "size_mb": 3.97,
+      "dry_run": false,
+      "buffer_results": [
+        {
+          "service": "tiktok",
+          "channel": "spintokeep",
+          "mode": "scheduled_2027-01-02T16:00:00.000Z",
+          "due_at": "2027-01-02T16:00:00.000Z",
+          "post_id": "6b38edf15491fab350b54f68",
+          "status": "ok"
+        }
+      ]
     }
   ],
   "used_broll_ids": [
-    "pixabay_121286",
-    "pixabay_59291",
-    "pixabay_79570",
-    "pixabay_149935",
-    "pixabay_39763",
+    "pixabay_184829",
     "pixabay_162122",
-    "pixabay_80139",
+    "pixabay_58444",
+    "pixabay_2339",
+    "pixabay_39763",
+    "pixabay_121298",
+    "pixabay_86748",
+    "pixabay_254753",
+    "pixabay_43",
+    "pixabay_65163",
+    "pixabay_209456",
+    "pixabay_59291",
+    "pixabay_177412",
+    "pixabay_177415",
+    "pixabay_149935",
     "pixabay_13386",
-    "pixabay_233390",
-    "pixabay_103255",
+    "pixabay_10808",
+    "pixabay_51212",
     "pixabay_43653",
     "pixabay_21114",
+    "pixabay_233390",
     "pixabay_1192",
+    "pixabay_103255",
     "pixabay_133988",
-    "pixabay_121298",
-    "pixabay_58444",
-    "pixabay_177412",
-    "pixabay_320311",
-    "pixabay_86748",
-    "pixabay_51212",
-    "pixabay_10808",
+    "pixabay_165080",
     "pixabay_129165",
-    "pixabay_43",
-    "pixabay_254753",
-    "pixabay_2339",
-    "pixabay_65163",
-    "pixabay_177415",
-    "pixabay_209456",
     "pixabay_1360",
-    "pixabay_910"
+    "pixabay_910",
+    "pixabay_80139",
+    "pixabay_121286",
+    "pixabay_79570",
+    "pixabay_320311"
   ],
   "last_run_date": "2027-01-02",
   "first_live_date": "2026-12-28",
   "daily_slots_done": {
     "date": "2027-01-02",
     "slots": [
-      "SLOT_1"
+      "SLOT_1",
+      "SLOT_2"
     ]
   }
 }
