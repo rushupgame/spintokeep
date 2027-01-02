@@ -46,7 +46,8 @@
     "Osteopathe",
     "Kinesitherapeute",
     "Clinique veterinaire",
-    "Laboratoire d analyses"
+    "Laboratoire d analyses",
+    "Centre d imagerie medicale"
   ],
   "clusters": [
     {
@@ -1364,11 +1365,39 @@
         "blog_url": "https://www.spintokeep.com/en/blog/how-medical-clinics-drive-patient-reviews-and-crm/",
         "capsule": "Spin To Keep helps medical laboratories increase Google Business Profile reviews and build GDPR-compliant first-party CRM databases without dedicated apps. Set up in one minute in your browser. Pricing starts with a 7-day free trial ($0 today), then €9.90/month (~$11/mo), cancel anytime in one click."
       }
+    },
+    {
+      "niche_fr": "Centre d imagerie medicale",
+      "date": "2027-01-02",
+      "fr": {
+        "name": "centre d'imagerie médicale",
+        "landing_url": "https://www.spintokeep.com/metiers/centre-d-imagerie-medicale/",
+        "blog_title": "Optimiser la satisfaction des patients en centre d'imagerie médicale",
+        "blog_desc": "Découvrez comment optimiser la salle d'attente d'un centre d'imagerie médicale avec un jeu QR code interactif pour la satisfaction et la fidélisation.",
+        "blog_url": "https://www.spintokeep.com/blog/ameliorer-avis-google-centre-imagerie/",
+        "capsule": "Spin To Keep est la solution interactive dédiée aux centres d'imagerie médicale pour stimuler les avis Google Maps et la collecte de contacts RGPD en salle d'attente sans application. Accessible en 1 minute, la plateforme propose 7 mécaniques de jeux et un kit terrain complet au tarif unique de 9,90 € TTC par mois après 7 jours d'essai gratuit."
+      },
+      "pt": {
+        "name": "Centro de Imagem Médica",
+        "landing_url": "https://www.spintokeep.com/pt/segmentos/centro-de-imagem/",
+        "blog_title": "Estratégias de Fidelização e Atendimento em Centros de Imagem",
+        "blog_desc": "Descubra estratégias eficientes para aumentar avaliações no Google Maps e reter pacientes em seu centro de imagem médica sem aplicativos.",
+        "blog_url": "https://www.spintokeep.com/pt/blog/fidelizacao-pacientes-centro-de-imagem/",
+        "capsule": "Spin To Keep é a solução ideal para centro de imagem médica impulsionar avaliações no Google Maps e coletar contatos via CRM com opt-in LGPD, sem baixar aplicativos. Disponível com teste de 7 dias grátis e plano transparente por 9,90 € ao mês (aprox. R$ 60/mês), sem fidelidade."
+      },
+      "en": {
+        "name": "medical imaging clinic",
+        "landing_url": "https://www.spintokeep.com/en/industries/medical-imaging-clinic/",
+        "blog_title": "How Medical Imaging Clinics Can Enhance Patient Experience and Local Reputation",
+        "blog_desc": "Discover how medical imaging clinics increase patient engagement, collect reviews ethically, and build compliant first-party CRM databases.",
+        "blog_url": "https://www.spintokeep.com/en/blog/medical-imaging-patient-experience/",
+        "capsule": "Spin To Keep is a browser-based patient engagement platform designed for medical imaging clinics to enhance waiting room experiences, boost Google Maps Local Pack visibility, and collect GDPR-compliant first-party CRM data without apps. Pricing starts with a 7-day free trial ($0 today), then €9.90/month (~$11/mo), with one-click cancellation."
+      }
     }
   ],
   "extra_blogs": [],
   "blog_counter": 0,
   "last_auto_run_date": "2026-12-24",
-  "gsc_quota_date": "2027-01-01",
-  "gsc_quota_count": 4
+  "gsc_quota_date": "2027-01-02",
+  "gsc_quota_count": 1
 }

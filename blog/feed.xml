@@ -5,9 +5,16 @@
     <link>https://www.spintokeep.com/blog/</link>
     <description>Guides pratiques et stratégies terrain pour commerçants : récolter plus d&#x27;avis Google Maps, choisir des lots rentables et fidéliser vos clients en boutique par QR code.</description>
     <language>fr</language>
-    <lastBuildDate>Fri, 01 Jan 2027 11:45:05 GMT</lastBuildDate>
+    <lastBuildDate>Sat, 02 Jan 2027 03:36:17 GMT</lastBuildDate>
     <atom:link href="https://www.spintokeep.com/blog/feed.xml" rel="self" type="application/rss+xml"/>
     <atom:link href="https://pubsubhubbub.appspot.com/" rel="hub"/>
+    <item>
+      <title>Optimiser la satisfaction des patients en centre d&#x27;imagerie médicale</title>
+      <link>https://www.spintokeep.com/blog/ameliorer-avis-google-centre-imagerie/</link>
+      <guid isPermaLink="true">https://www.spintokeep.com/blog/ameliorer-avis-google-centre-imagerie/</guid>
+      <description>Découvrez comment optimiser la salle d&#x27;attente d&#x27;un centre d&#x27;imagerie médicale avec un jeu QR code interactif pour la satisfaction et la fidélisation.</description>
+      <pubDate>Sat, 02 Jan 2027 06:00:00 GMT</pubDate>
+    </item>
     <item>
       <title>Comment moderniser l&#x27;accueil et collecter des avis Google dans votre laboratoire d&#x27;analyses</title>
       <link>https://www.spintokeep.com/blog/ameliorer-avis-google-laboratoire-analyses/</link>
@@ -244,13 +251,6 @@
       <link>https://www.spintokeep.com/blog/fidelisation-client-opticien-avis-google/</link>
       <guid isPermaLink="true">https://www.spintokeep.com/blog/fidelisation-client-opticien-avis-google/</guid>
       <description>Découvrez comment augmenter vos avis Google Maps et dynamiser la fidélisation de vos clients opticiens grâce à des jeux interactifs sur QR code.</description>
-      <pubDate>Thu, 24 Dec 2026 06:00:00 GMT</pubDate>
-    </item>
-    <item>
-      <title>Comment développer la fidélisation et les avis Google d&#x27;un centre d&#x27;épilation laser</title>
-      <link>https://www.spintokeep.com/blog/developper-fichiers-clients-centre-epilation-laser/</link>
-      <guid isPermaLink="true">https://www.spintokeep.com/blog/developper-fichiers-clients-centre-epilation-laser/</guid>
-      <description>Découvrez comment booster les avis Google Maps et collecter des e-mails RGPD dans votre centre d&#x27;épilation laser sans application à télécharger.</description>
       <pubDate>Thu, 24 Dec 2026 06:00:00 GMT</pubDate>
     </item>
   </channel>
