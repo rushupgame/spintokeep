@@ -1,5 +1,5 @@
 {
-  "matrix_cursor": 15,
+  "matrix_cursor": 16,
   "history": [
     {
       "date": "2026-12-28",
@@ -453,45 +453,72 @@
           "status": "ok"
         }
       ]
+    },
+    {
+      "date": "2027-01-02",
+      "slot": "SLOT_1",
+      "due_at_utc": "2027-01-02T09:30:00.000Z",
+      "schedule_phase": "SLOT_1 • Samedi matin (avant l'affluence boutique) • Programmé à l'heure optimale 10h30 (Europe/Paris) [INSTAGRAM+TIKTOK+YOUTUBE]",
+      "sector": "cafe-coffee-shop",
+      "angle": "CADEAU_2E_VISITE_MARGE",
+      "hook_style": "ASTUCE_COMMERCANT",
+      "voice_persona": "HOMME_FONDATEUR",
+      "music_mood": "POP_SUNNY_116",
+      "opening_line": "Dans votre café, demander un avis Google au moment de l'addition n'est jamais très évident",
+      "broll_mode": "Pixabay Thematic HD (barista) + Pixabay Thematic HD (drinking coffee)",
+      "voice_engine": "Microsoft Edge Neural HD (fr-FR-RemyMultilingualNeural)",
+      "size_mb": 4.85,
+      "dry_run": false,
+      "buffer_results": [
+        {
+          "service": "tiktok",
+          "channel": "spintokeep",
+          "mode": "scheduled_2027-01-02T09:30:00.000Z",
+          "due_at": "2027-01-02T09:30:00.000Z",
+          "post_id": "6b389d7785d68a419ca1d6be",
+          "status": "ok"
+        }
+      ]
     }
   ],
   "used_broll_ids": [
-    "pixabay_209456",
-    "pixabay_39763",
-    "pixabay_121298",
-    "pixabay_177412",
-    "pixabay_320311",
-    "pixabay_129165",
-    "pixabay_65163",
-    "pixabay_1360",
-    "pixabay_10808",
-    "pixabay_177415",
-    "pixabay_79570",
-    "pixabay_59291",
-    "pixabay_43",
     "pixabay_121286",
-    "pixabay_910",
-    "pixabay_86748",
-    "pixabay_80139",
+    "pixabay_59291",
+    "pixabay_79570",
     "pixabay_149935",
+    "pixabay_39763",
     "pixabay_162122",
-    "pixabay_254753",
+    "pixabay_80139",
+    "pixabay_13386",
     "pixabay_233390",
     "pixabay_103255",
-    "pixabay_21114",
-    "pixabay_2339",
-    "pixabay_1192",
     "pixabay_43653",
+    "pixabay_21114",
+    "pixabay_1192",
+    "pixabay_133988",
+    "pixabay_121298",
     "pixabay_58444",
-    "pixabay_13386"
+    "pixabay_177412",
+    "pixabay_320311",
+    "pixabay_86748",
+    "pixabay_51212",
+    "pixabay_10808",
+    "pixabay_129165",
+    "pixabay_43",
+    "pixabay_254753",
+    "pixabay_2339",
+    "pixabay_65163",
+    "pixabay_177415",
+    "pixabay_209456",
+    "pixabay_1360",
+    "pixabay_910"
   ],
-  "last_run_date": "2027-01-01",
+  "last_run_date": "2027-01-02",
   "first_live_date": "2026-12-28",
   "daily_slots_done": {
-    "date": "2027-01-01",
+    "date": "2027-01-02",
     "slots": [
-      "SLOT_1",
-      "SLOT_2"
+      "SLOT_1"
     ]
   }
 }
